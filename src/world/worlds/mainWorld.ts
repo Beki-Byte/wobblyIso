@@ -10,7 +10,8 @@ import type { WorldDefinition } from '../WorldDefinition';
  *
  * Positionen aus den Küstenumrissen berechnet: Ostküste der Stadt bei x ≈ 282,
  * Hafen (380 × 240 m) mit Mitte bei x = 590, Westküste bei x ≈ 404 → Brücke von x = 270 bis 405,
- * ca. 120 m offenes Wasser zwischen den Inseln. Die Strandinsel ist noch die alte Testinsel.
+ * ca. 120 m offenes Wasser zwischen den Inseln. Strandinsel (480 × 360 m) mit Mitte (−200, −780),
+ * Südküste bei z ≈ −605 → ca. 380 m Wasser bis zur Stadt.
  */
 export const mainWorld: WorldDefinition = {
   id: 'main',

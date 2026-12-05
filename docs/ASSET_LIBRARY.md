@@ -43,12 +43,19 @@ Platzierung: `src/world/islands/cityDetails.ts` (aus Straßen- und Grundstücksd
 - **Fehlt bei Kenney** (geprüft): Parkbänke, Picknicktische, Spielplatzgeräte, kleine Mülleimer, Briefkästen, Poller, Brunnen.
   Eine Park-Datei mit diesen Objekten (model.glb, „Riverside Park and Playground“) liegt vor, wird aber erst nach Klärung der Lizenz eingebaut.
 
-### Strandinsel – Nature Kit ✅ eingebaut
-- Palmen `tree_palmTall/DetailedTall/Bend/Short` (Skalierung 6 → 6–9 m): **eingebaut**, 26 Stück.
-- Felsen `rock_large*`, `rock_tallA` (Skalierung 5): **eingebaut** am Rand und auf dem Aussichtshügel.
-- Büsche, Gras, Blumen (Skalierung 4): **eingebaut**, ohne Kollision.
-- Lagerplatz: `tent_detailedOpen`, `campfire_stones`, `log_large`, Schilder `sign`: **eingebaut**.
-- Fehlt: Sonnenschirme, Liegen, Strandbar, Rettungsturm.
+### Strandinsel – Nature Kit, Coaster Kit, City Kits ✅ eingebaut
+Die Strandinsel (ca. 480 × 360 m, Mitte (−200, −780)) nutzt dasselbe Gelände-System wie Stadt und Hafen.
+- **Badebucht** mit breitem Sandstrand, Sonnenschirmen (`detail-parasol-a/b`) und Strandsteg (Gelände-Steg) mit Ruderboot und Bojen.
+- **Strandpromenade:** Bänke `bench` (Skalierung 2,2) mit Blick aufs Meer, Mülleimer `trash`, Kioske `stall-drinks/food`
+  (Skalierung 3), Info-Kiosk `stall-information`, Toiletten `stall-toilets` – alles aus dem **Coaster Kit** (CC0);
+  Laternen und Palmen.
+- **Strandsiedlung und Café-Zeile:** Häuser und Geschäfte wie in der Stadt (Suburban/Commercial Kit), Straßenmöbel.
+- **Palmenbucht** (Osten) mit Palmenhain, Kanus `canoe`/`canoe_paddle`, Steg und Ruderboot.
+- **Aussichtshügel** (ca. 25 m) mit Kiefernwald (`tree_pineTallA_detailed`, `tree_pineRoundC`, `tree_pineSmallB`),
+  gepflastertem Gipfelplatz mit Bänken, Holzstapeln `log_stack`, Pilzen und Baumstümpfen.
+- **Zeltplatz** am Weststrand: `tent_detailedOpen`, `tent_smallOpen`, Lagerfeuer, Baumstämme, Kanu.
+- **Felsküsten** im Norden/Nordosten: `rock_tallC`, `rock_largeC/E`, `rock_smallFlatA` und vorhandene Felsen.
+- Noch nicht vorhanden: Strandliegen, Rettungsturm, Strandbar als Gebäude.
 
 ### Hafeninsel – Watercraft Pack + City Kits ✅ eingebaut
 Die Hafeninsel (ca. 380 × 240 m, Mitte x = 590) nutzt dasselbe Gelände-System wie die Stadt.
@@ -83,16 +90,31 @@ Die Hafeninsel (ca. 380 × 240 m, Mitte x = 590) nutzt dasselbe Gelände-System 
 - Space Station Kit: Wände, Böden, Türen, Treppen, Möbel, Computer für das Innere einer Raumstation.
 - Für den Geburtstag nicht eingebaut (Weltraum kommt später).
 
-## Was in der Bibliothek fehlt (separat beschaffen)
-| Bedarf | Schlüssel | Priorität |
+## Neu hochgeladene Pakete (geprüft, Stand Strandinsel)
+| Paket | Lizenz | Inhalt / Eignung | Status |
+|---|---|---|---|
+| Kenney **Car Kit** | CC0 | `sedan`, `taxi`, `suv`, `van`, `truck`, `delivery`, `delivery-flat`, `police`, `ambulance`, `firetruck`, `garbage-truck`, `tractor`, Rennwagen, Pylonen, Kisten | **Kandidaten für Auto und LKW** – noch nicht eingebaut (Freigabe ausstehend) |
+| Kenney **City Kit Industrial** | CC0 | 20 Industriegebäude; `building-h/i/j/k/s` sind Hallen mit Sattel-/Tonnendach (**Lagerhallen-Kandidaten**), Tanks, Schornsteine, Wasserturm, Container | für den Hafen vorgemerkt |
+| Kenney **Factory Kit** | CC0 | Fabrik-Innenausstattung; `crane` ist ein kleiner Werkstatt-Schwenkkran (kein echter Hafenkran) | nur bedingt geeignet |
+| Kenney **Coaster Kit** | CC0 | Achterbahnteile, **Bank, Mülleimer, Kioske, Toiletten** | Bank/Mülleimer/Kioske **eingebaut** (Strandinsel) |
+| `nature-flower-kit.glb`, `nature-fern-kit.glb`, `nature-mushroom-kit.glb` | **unbekannt** (keine Lizenzangabe in der Datei) | Blumen, Farne, Pilze (Blender-Export) | **nicht eingebaut** – Herkunft/Lizenz klären |
+| `water-lily.glb` | CC BY 4.0 (vinish.dev, Namensnennung nötig) | Seerose, realistisch texturiert | nicht eingebaut (Stil und Namensnennung klären) |
+| `model.glb` (Park/Spielplatz) | unklar | 41 Objekttypen | **nicht eingebaut** – Lizenz wird geklärt |
+
+## Was noch fehlt (nicht vergessen!)
+| Bedarf | Schlüssel | Stand |
 |---|---|---|
-| Flugzeugträger | `vehicle.ship.carrier` | hoch (Geburtstag) |
-| Hubschrauber | `vehicle.heli.light` | hoch (Geburtstag) |
-| Auto, LKW | `vehicle.car.starter`, `vehicle.truck.delivery` | hoch |
-| Inselgelände (Boden, Straßen, Kai, Strand) | `island.city/harbor/beach` | hoch – der graue Rasterboden ist noch Platzhalter |
-| Spielfigur Iso | `character.iso` | wird separat abgestimmt |
+| **Spielfigur Iso** | `character.iso` | Platzhalter (Kapsel) – richtiges Modell nötig, wird separat abgestimmt |
+| **Auto, LKW** | `vehicle.car.starter`, `vehicle.truck.delivery` | Platzhalter – Car Kit liefert passende Modelle, Einbau nach Freigabe |
+| **Hubschrauber** | `vehicle.heli.light` | Platzhalter – kein Modell in den Paketen |
+| **Flugzeugträger** | `vehicle.ship.carrier` | Platzhalter – kein Modell in den Paketen |
 | Jet | `vehicle.jet.*` | nur wenn Qualität stimmt |
-| Lagerhalle, Hafenkran, Poller, Leuchtturm, Riesenrad | `prop.*` | mittel – im Hafen sichtbar |
+| **Hafen: Lagerhallen** | `prop.harbor.warehouse-*` | Kandidaten im City Kit Industrial (Hallen h/i/j/k/s) – Einbau später |
+| **Hafen: Hafenkräne** (Container-/Drehkran) | `prop.harbor.crane-*` | fehlt in allen Paketen |
+| **Hafen: Poller** | `prop.harbor.bollard` | fehlt in allen Paketen |
+| **Hafen: Leuchtturm** | `prop.harbor.lighthouse` | fehlt in allen Paketen |
+| Inselgelände als Modell | `island.city/harbor/beach` | wird prozedural erzeugt (Gelände-System) |
+| Riesenrad | `prop.*` | fehlt |
 
 ## Eingebaute Schlüssel
 Alle stehen in `public/assets/manifest.json` (Präfixe `prop.city.*`, `prop.nature.*`, `prop.harbor.*`, `vehicle.boat.small`).
