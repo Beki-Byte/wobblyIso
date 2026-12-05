@@ -204,26 +204,30 @@ export class Island {
     });
     this.root.updateWorldMatrix(true, true);
     props.forEach((p, i) => this.propColliders.push(...colliderFor(models[i].scene, p.collider ?? 'mesh')));
-    // Kleinkram (Gras, Blumen, Büsche) getrennt zusammenfassen – wird nur in der Nähe gezeichnet
-    const small = new THREE.Group();
-    props.forEach((p, i) => {
-      if (SMALL.test(p.asset)) small.add(models[i].scene);
-    });
+    // Nach Größe gestaffelt zusammenfassen: Kleinkram (Blumen, Gras) nur in der Nähe,
+    // Straßenmöbel (Laternen, Schilder, Tische, Zäune) auf mittlere Distanz ohne Schatten,
+    // Gebäude und Bäume weit sichtbar
+    const tiers: { test: RegExp; cell: number; draw: number; shadow: boolean; group: THREE.Group }[] = [
+      { test: SMALL, cell: 60, draw: 120, shadow: false, group: new THREE.Group() },
+      { test: MID, cell: 80, draw: 220, shadow: false, group: new THREE.Group() },
+    ];
+    props.forEach((p, i) => tiers.find((t) => t.test.test(p.asset))?.group.add(models[i].scene));
     this.full.remove(group);
     const big = mergeStatic(group, this.terrain ? 80 : Infinity);
     big.userData.collider = 'none';
     big.children.forEach((m) => (m.userData.drawDistance = 430));
     this.full.add(big);
-    if (small.children.length) {
-      this.full.add(small);
-      const near = mergeStatic(small, this.terrain ? 60 : Infinity);
-      this.full.remove(small);
-      near.userData.collider = 'none';
-      near.children.forEach((m) => {
-        m.userData.drawDistance = 120;
-        (m as THREE.Mesh).castShadow = false;
+    for (const tier of tiers) {
+      if (!tier.group.children.length) continue;
+      this.full.add(tier.group);
+      const merged = mergeStatic(tier.group, this.terrain ? tier.cell : Infinity);
+      this.full.remove(tier.group);
+      merged.userData.collider = 'none';
+      merged.children.forEach((m) => {
+        m.userData.drawDistance = tier.draw;
+        (m as THREE.Mesh).castShadow = tier.shadow;
       });
-      this.full.add(near);
+      this.full.add(merged);
     }
     this.cullables = [];
     this.full.traverse((o) => {
@@ -257,7 +261,8 @@ export class Island {
 
 const WORLD_GROUPS = groups(Groups.WORLD, 0xffff);
 /** Kleine Deko ohne Kollision, die nur in der Nähe gezeichnet wird */
-const SMALL = /flower|grass|bush|campfire/;
+const SMALL = /flower|grass|bush|campfire|mushroom|stump|rock-small|pot-|plant-tall/;
+const MID = /prop\.street\.|parasol|awning|fence|statue/;
 
 /** Kollisionsformen eines platzierten Props in Weltkoordinaten (die Insel bewegt sich nie). */
 function colliderFor(obj: THREE.Object3D, kind: PropCollider): RAPIER.ColliderDesc[] {

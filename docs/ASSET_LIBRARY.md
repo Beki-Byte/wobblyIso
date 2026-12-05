@@ -1,6 +1,6 @@
 # Asset-Bibliothek: Kenney-Pakete (geprüft)
 
-Fünf Pakete von Kenney (kenney.nl), alle **CC0 1.0** (frei nutzbar, keine Namensnennung nötig – wir nennen
+Sieben Pakete von Kenney (kenney.nl), alle **CC0 1.0** (frei nutzbar, keine Namensnennung nötig – wir nennen
 Kenney trotzdem im Manifest). Lizenztexte liegen unter `public/assets/models/kenney/LICENSE-*.txt`.
 
 | Paket | GLB-Modelle | Format / Material | Dreiecke je Modell | Einheit (gemessen) |
@@ -9,6 +9,8 @@ Kenney trotzdem im Manifest). Lizenztexte liegen unter `public/assets/models/ken
 | Nature Kit | 329 | GLB, nur Materialfarben (in sRGB gespeichert) | 16–720, Ø 110 | 1 Einheit ≈ 4–6 m |
 | Watercraft Pack | 46 | GLB + `Textures/colormap.png` | 40–2 800 | 1 Einheit ≈ 1,4–7 m (je Modell) |
 | Space Kit | 153 | GLB, nur Materialfarben | bis 876, Ø 183 | 1 Einheit ≈ 4–6 m |
+| City Kit Roads | 105 | GLB + `Textures/colormap.png` | klein | 1 Einheit ≈ 8 m (Laterne 5,4 m) |
+| City Kit Commercial | 41 | GLB + `Textures/colormap.png` | ~1 000–3 000 | 1 Einheit ≈ 6–12 m (auf Grundstück eingepasst) |
 | Space Station Kit | 97 | GLB + `Textures/colormap.png` | bis 272, Ø 90 | 1 Einheit ≈ 3 m (Wandmodul) |
 
 **Optik im Spiel geprüft** (Screenshots Stadt, Hafen, Strand): sauberer, weicher Low-Poly-Stil mit klaren,
@@ -20,12 +22,26 @@ frischen Farben; passt zur gewünschten bunten Cartoon-Welt. Korrekturen beim La
 
 ## Eignung je Spielbereich
 
-### Stadtinsel – City Kit Suburban ✅ eingebaut
-- `building-type-a … u` (21 Häuser, Skalierung 8 → 7–15 m breit, Türhöhe passt zur Figur): **eingebaut**, ein Haus je Block, Vorderseite zum Marktplatz, exakte Kollision (man kann aufs Dach klettern).
-- `tree-large`, `tree-small` (Skalierung 8): **eingebaut** an den Blockecken, Kollision nur am Stamm.
-- `planter` (Skalierung 6): **eingebaut** rund um den Marktplatz.
-- `fence-*`, `driveway-*`, `path-*`: im Manifest bzw. später für Vorgärten/Gehwege; Wege brauchen erst ein echtes Stadtgelände.
-- Fehlt: Geschäfte, Hochhäuser, Straßen/Gehwege als Gelände, Straßenlaternen, Ampeln.
+### Stadtinsel – City Kit Suburban, Roads, Commercial, Nature ✅ eingebaut
+Platzierung: `src/world/islands/cityDetails.ts` (aus Straßen- und Grundstücksdaten abgeleitet).
+- **Häuser** `building-type-a … u` (Skalierung 8) auf allen Wohngrundstücken, in den offiziellen Farbvarianten des Pakets:
+  Original (weiß/grün), `variation-a` (beige/blau), `variation-b` (Backstein/orange). `variation-c` (dunkelgrau) bewusst nicht verwendet.
+  Umsetzung: Manifest-Option `texture` (Farbtextur tauschen), Schlüssel `prop.city.house-<x>.a/.b`.
+- **Vorgärten** (4 Varianten): Blumen an der Fassade, Hecken an den Ecken, kleiner Baum, bepflanzte Töpfe, Gräser; hinten Zaun und/oder Baum.
+  Wege zur Haustür gibt es nicht, weil die Tür je nach Haustyp an einer anderen Stelle sitzt.
+- **Geschäftshäuser** `building-a … l, n` (Commercial) auf den Ladengrundstücken, passend skaliert; Markisen `detail-awning(-wide)` an 70 %,
+  bepflanzte Töpfe am Eingang, Müllcontainer `dumpster` (Roads) hinter einigen Läden. Hochhäuser (`skyscraper`, `building-m`) nicht verwendet.
+- **Straßenlaternen** `light-curved` (Hauptstraßen, Promenade, Park, Marktplatz) und `light-square` (Wohnstraßen) an der Bordsteinkante, alle 32 m.
+- **Kreuzungen**: Ampeln `traffic-light` an Kreuzungen mit Hauptstraßen, Straßennamenschilder `road-sign-street` und
+  Stoppschilder `road-sign-stop` an Wohnstraßen-Einmündungen.
+- **Marktplatz**: Café-Tische mit Sonnenschirm `detail-parasol-a/b` (20), Laternen, Säule `statue_column` (Nature), bepflanzte Töpfe.
+- **Natur** (Nature Kit): weitere Bäume (`tree_cone`, `tree_pineDefaultA`, dunkle Varianten), Blumen B/C, `plant_bushSmall`, `grass_leafs`,
+  `plant_flatTall`; Waldboden mit Pilzen, Baumstümpfen, kleinen Steinen; Blumeninseln einer Farbe im Park und auf Wiesen.
+- Farbangleichung Nature Kit über Manifest-Option `colors` (u. a. `leafsGreen`, `leafsDark`, `woodBark`, `woodBarkDark`).
+- Leistung: einfarbige Materialien werden beim Zusammenfassen in Vertexfarben umgewandelt (`StaticBatch.ts`) → ein Aufruf je Zelle;
+  Straßenmöbel ohne Schatten und nur bis 220 m sichtbar, Kleinkram bis 120 m.
+- **Fehlt bei Kenney** (geprüft): Parkbänke, Picknicktische, Spielplatzgeräte, kleine Mülleimer, Briefkästen, Poller, Brunnen.
+  Eine Park-Datei mit diesen Objekten (model.glb, „Riverside Park and Playground“) liegt vor, wird aber erst nach Klärung der Lizenz eingebaut.
 
 ### Strandinsel – Nature Kit ✅ eingebaut
 - Palmen `tree_palmTall/DetailedTall/Bend/Short` (Skalierung 6 → 6–9 m): **eingebaut**, 26 Stück.

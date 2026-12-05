@@ -1,6 +1,7 @@
 import type { TerrainDef, V2 } from '../terrain/TerrainDef';
 import type { TerrainModel } from '../terrain/TerrainModel';
 import type { IslandDefinition, PropPlacement } from './IslandDefinition';
+import { cityDetails } from './cityDetails';
 import { rng, scatterTerrain } from './scatter';
 
 /*
@@ -15,8 +16,6 @@ import { rng, scatterTerrain } from './scatter';
  *
  * Koordinaten lokal: x = Osten, z = Süden (−z = Norden). Höhen in den Daten = über dem Boden.
  */
-
-const HOUSES = 'abcdefghijklmnopqrstu'.split('').map((c) => `prop.city.house-${c}`);
 
 /** Kreis als Straßenpunkte (Kreisverkehr) */
 function circle(cx: number, cz: number, r: number, n = 28): [number, number][] {
@@ -168,18 +167,8 @@ const terrain: TerrainDef = {
 function cityProps(t: TerrainModel): PropPlacement[] {
   const rand = rng(77);
   const props: PropPlacement[] = [];
-  // Häuser auf den Grundstücken (Vorderseite zur Straße)
-  for (const p of t.plots) {
-    props.push({ asset: HOUSES[Math.floor(rand() * HOUSES.length)], position: [p.x, -0.05, p.z], heading: p.heading, scale: p.kind === 'shops' ? 0.9 : 1, collider: 'mesh' });
-  }
-  // Gartenzaun an der Rückseite der Wohnhäuser (macht die Grundstücke lesbar)
-  for (const p of t.plots) {
-    if (p.kind !== 'houses' || rand() < 0.35) continue;
-    for (const u of [-4.2, 4.2]) {
-      const [bx, bz] = t.plotPoint(p, u, -p.d / 2 - 0.3);
-      props.push({ asset: 'prop.city.fence-4', position: [bx, -0.02, bz], heading: p.heading, scale: 0.55, collider: 'box' });
-    }
-  }
+  // Häuser, Geschäfte, Vorgärten, Laternen, Ampeln, Schilder, Cafés
+  props.push(...cityDetails(t, rand, { minX: -28, maxX: 28, minZ: -52, maxZ: -2 }));
   // Alleebäume am Gehwegrand
   for (const road of t.roads) {
     if (!road.def.trees) continue;
@@ -207,7 +196,9 @@ function cityProps(t: TerrainModel): PropPlacement[] {
     for (let f = 0; f < 5; f++) props.push({ asset: ['prop.nature.flower-red', 'prop.nature.flower-yellow', 'prop.nature.flower-purple'][f % 3], position: [x + (rand() - 0.5) * 4, 0.02, z + (rand() - 0.5) * 3], heading: rand() * 360, collider: 'none' });
   }
   // Wald am Aussichtshügel
-  props.push(...scatterTerrain(t, { seed: 5, count: 150, within: FOREST, assets: ['prop.nature.tree-oak', 'prop.nature.tree-detailed', 'prop.nature.tree-round', 'prop.nature.tree-fat'], collider: 'trunk', scale: [0.9, 1.4], spacing: 7, maxSlope: 0.4 }));
+  props.push(...scatterTerrain(t, { seed: 5, count: 150, within: FOREST, assets: ['prop.nature.tree-oak', 'prop.nature.tree-detailed', 'prop.nature.tree-round', 'prop.nature.tree-fat', 'prop.nature.tree-pine', 'prop.nature.tree-cone', 'prop.nature.tree-detailed-dark', 'prop.nature.tree-oak-dark'], collider: 'trunk', scale: [0.9, 1.4], spacing: 7, maxSlope: 0.4 }));
+  // Waldboden: Pilze, Baumstümpfe, kleine Steine, Farne
+  props.push(...scatterTerrain(t, { seed: 7, count: 70, within: FOREST, assets: ['prop.nature.mushrooms-red', 'prop.nature.mushrooms-tan', 'prop.nature.stump-round', 'prop.nature.stump-old', 'prop.nature.rock-small-a', 'prop.nature.rock-small-c', 'prop.nature.plant-tall', 'prop.nature.grass-leafs'], collider: 'none', spacing: 3, maxSlope: 0.6 }));
   props.push(...scatterTerrain(t, { seed: 6, count: 40, within: FOREST, assets: ['prop.nature.bush-detailed', 'prop.nature.bush-large', 'prop.nature.rock-tall-a', 'prop.nature.rock-b'], collider: 'none', spacing: 5, maxSlope: 0.6 }));
   // Aussichtspunkt
   props.push({ asset: 'prop.nature.sign', position: [-180, 0, -142], heading: 135, collider: 'box' });
@@ -215,19 +206,45 @@ function cityProps(t: TerrainModel): PropPlacement[] {
   props.push({ asset: 'prop.nature.sign', position: [-166, 0, -64], heading: 180, collider: 'box' });
   // Stadtpark
   props.push(...scatterTerrain(t, { seed: 9, count: 26, within: PARK, assets: ['prop.nature.tree-round', 'prop.nature.tree-oak', 'prop.nature.tree-fat'], collider: 'trunk', spacing: 9, road: 3 }));
-  props.push(...scatterTerrain(t, { seed: 10, count: 40, within: PARK, assets: ['prop.nature.flower-red', 'prop.nature.flower-yellow', 'prop.nature.flower-purple', 'prop.nature.bush-detailed', 'prop.nature.grass'], collider: 'none', spacing: 3, road: 1 }));
+  props.push(...scatterTerrain(t, { seed: 10, count: 40, within: PARK, assets: ['prop.nature.flower-red', 'prop.nature.flower-yellow', 'prop.nature.flower-purple', 'prop.nature.bush-detailed', 'prop.nature.grass', 'prop.nature.bush-small'], collider: 'none', spacing: 3, road: 1 }));
+  // Blumenwiesen im Park: Gruppen gleicher Farbe statt Einzelblumen
+  props.push(...flowerPatches(t, rand, PARK, 9));
   // Paketlager: Container und Frachtgut auf der gepflasterten Fläche
   for (let i = 0; i < 6; i++) props.push({ asset: `prop.harbor.container-${'abc'[i % 3]}`, position: [214 + (i % 3) * 3.6, 0, -46 + Math.floor(i / 3) * 0.01], heading: 0, collider: 'box' });
   props.push({ asset: 'prop.harbor.container-b', position: [217.6, 2.42, -46], heading: 0, collider: 'box' });
   props.push({ asset: 'prop.harbor.cargo-pile-a', position: [186, 0, -44], heading: 90, collider: 'mesh' });
   props.push({ asset: 'prop.harbor.cargo-pile-b', position: [190, 0, -22], heading: 0, collider: 'mesh' });
   // Grün in der ganzen Stadt (Gärten, Ränder, Küste) – meidet Straßen und Grundstücke
-  props.push(...scatterTerrain(t, { seed: 21, count: 140, within: [-280, -220, 285, 215], assets: ['prop.nature.tree-round', 'prop.nature.tree-oak', 'prop.nature.tree-detailed', 'prop.nature.bush-large'], collider: 'trunk', spacing: 10, road: 4, coast: 16 }));
-  props.push(...scatterTerrain(t, { seed: 22, count: 220, within: [-280, -220, 285, 215], assets: ['prop.nature.grass', 'prop.nature.flower-yellow', 'prop.nature.flower-red', 'prop.nature.bush-detailed', 'prop.nature.flower-purple'], collider: 'none', spacing: 3, road: 1.5, coast: 12 }));
+  props.push(...scatterTerrain(t, { seed: 21, count: 140, within: [-280, -220, 285, 215], assets: ['prop.nature.tree-round', 'prop.nature.tree-oak', 'prop.nature.tree-detailed', 'prop.nature.bush-large', 'prop.nature.tree-cone', 'prop.nature.tree-oak-dark'], collider: 'trunk', spacing: 10, road: 4, coast: 16 }));
+  props.push(...scatterTerrain(t, { seed: 22, count: 220, within: [-280, -220, 285, 215], assets: ['prop.nature.grass', 'prop.nature.flower-yellow', 'prop.nature.flower-red', 'prop.nature.bush-detailed', 'prop.nature.flower-purple', 'prop.nature.grass-leafs', 'prop.nature.bush-small', 'prop.nature.flower-yellow-b', 'prop.nature.flower-red-c', 'prop.nature.rock-small-a'], collider: 'none', spacing: 3, road: 1.5, coast: 12 }));
+  props.push(...flowerPatches(t, rand, [-280, -220, 285, 215], 14));
   // Strände: Palmen, Felsen
   props.push(...scatterTerrain(t, { seed: 31, count: 22, within: [-200, 110, 160, 215], assets: ['prop.nature.palm-tall', 'prop.nature.palm-bend', 'prop.nature.palm-detailed'], collider: 'trunk', spacing: 9, coast: 4, maxHeight: 3.6, road: 2 }));
   props.push(...scatterTerrain(t, { seed: 32, count: 30, within: [-285, -225, 285, 215], assets: ['prop.nature.rock-a', 'prop.nature.rock-d', 'prop.nature.rock-f', 'prop.nature.rock-tall-b'], collider: 'mesh', spacing: 10, coast: 1, maxSlope: 0.8, road: 4 }).filter((p) => t.coastDistance(p.position[0], p.position[2]) < 10));
   return props;
+}
+
+/** Blumeninseln: kleine Gruppen einer Farbe auf freien Wiesen */
+function flowerPatches(t: TerrainModel, rand: () => number, within: V2[] | [number, number, number, number], count: number): PropPlacement[] {
+  const colours = [
+    ['prop.nature.flower-red', 'prop.nature.flower-red-b', 'prop.nature.flower-red-c'],
+    ['prop.nature.flower-yellow', 'prop.nature.flower-yellow-b', 'prop.nature.flower-yellow-c'],
+    ['prop.nature.flower-purple', 'prop.nature.flower-purple-b', 'prop.nature.flower-purple-c'],
+  ];
+  const centres = scatterTerrain(t, { seed: Math.floor(rand() * 1e6), count, within, assets: ['x'], spacing: 20, road: 4, coast: 14, maxSlope: 0.25 });
+  const out: PropPlacement[] = [];
+  for (const c of centres) {
+    const set = colours[Math.floor(rand() * 3)];
+    for (let k = 0; k < 9; k++) {
+      const a = rand() * Math.PI * 2;
+      const r = Math.sqrt(rand()) * 2.6;
+      const x = c.position[0] + Math.cos(a) * r;
+      const z = c.position[2] + Math.sin(a) * r;
+      if (t.roadClearance(x, z) < 1 || t.plotAt(x, z)) continue;
+      out.push({ asset: set[Math.floor(rand() * 3)], position: [x, 0.02, z], heading: rand() * 360, collider: 'none' });
+    }
+  }
+  return out;
 }
 
 export const cityIsland: IslandDefinition = {

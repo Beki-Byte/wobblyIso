@@ -24,6 +24,8 @@ export interface AssetEntry {
   srgbColors?: boolean;
   /** Farben einzelner Materialien (Name → sRGB-Hex) an die Landschaft angleichen */
   colors?: Record<string, string>;
+  /** Andere Farbtextur statt der aus der Datei (z. B. offizielle Farbvarianten eines Pakets), Pfad relativ zu public/assets/ */
+  texture?: string;
   /** Lizenzangaben – Pflicht, siehe docs/ASSETS.md */
   license: string;
   author: string;
@@ -54,6 +56,7 @@ export class AssetManager {
   /** Gemeinsame Materialien über Dateien hinweg → weniger Zeichenaufrufe nach dem Zusammenfassen */
   private readonly materials = new Map<string, THREE.Material>();
   private readonly loader = new GLTFLoader();
+  private readonly textures = new Map<string, THREE.Texture>();
   private readonly base = `${import.meta.env.BASE_URL}assets/`;
   readonly missing: string[] = [];
 
@@ -138,7 +141,7 @@ export class AssetManager {
       const m = o as THREE.Mesh;
       if (!m.isMesh || Array.isArray(m.material)) return;
       const mat = m.material as THREE.MeshStandardMaterial;
-      const key = `${dir}|${mat.name}|${mat.color?.getHexString()}|${mat.map ? 'tex' : ''}|${entry.metalness ?? ''}|${entry.roughness ?? ''}|${entry.srgbColors ? 's' : ''}|${entry.colors?.[mat.name] ?? ''}`;
+      const key = `${dir}|${mat.name}|${mat.color?.getHexString()}|${mat.map ? 'tex' : ''}|${entry.metalness ?? ''}|${entry.roughness ?? ''}|${entry.srgbColors ? 's' : ''}|${entry.colors?.[mat.name] ?? ''}|${mat.map ? (entry.texture ?? '') : ''}`;
       let shared = this.materials.get(key) as THREE.MeshStandardMaterial | undefined;
       if (!shared) {
         shared = mat;
@@ -147,6 +150,7 @@ export class AssetManager {
         if (entry.srgbColors && shared.color) shared.color.convertSRGBToLinear();
         const override = entry.colors?.[shared.name];
         if (override && shared.color) shared.color.set(override);
+        if (entry.texture && shared.map) shared.map = this.variantTexture(entry.texture, shared.map);
         this.materials.set(key, shared);
       } else if (shared !== mat) {
         mat.map?.dispose();
@@ -154,6 +158,23 @@ export class AssetManager {
       }
       m.material = shared;
     });
+  }
+
+  /** Farbvariante laden; übernimmt Abtastung und Ausrichtung der Originaltextur */
+  private variantTexture(path: string, original: THREE.Texture): THREE.Texture {
+    let tex = this.textures.get(path);
+    if (!tex) {
+      tex = new THREE.TextureLoader().load(`${this.base}${path}`);
+      tex.flipY = original.flipY;
+      tex.colorSpace = original.colorSpace;
+      tex.wrapS = original.wrapS;
+      tex.wrapT = original.wrapT;
+      tex.magFilter = original.magFilter;
+      tex.minFilter = original.minFilter;
+      tex.channel = original.channel;
+      this.textures.set(path, tex);
+    }
+    return tex;
   }
 
   /** Schatten aktivieren, Kollisions-Hilfsmeshes ausblenden. */

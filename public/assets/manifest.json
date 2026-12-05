@@ -250,7 +250,10 @@
         "dirt": "#8f7458",
         "stone": "#c4c9c9",
         "wood": "#7d5639",
-        "woodDark": "#6a4a33"
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
       }
     },
     "prop.nature.palm-detailed": {
@@ -269,7 +272,10 @@
         "dirt": "#8f7458",
         "stone": "#c4c9c9",
         "wood": "#7d5639",
-        "woodDark": "#6a4a33"
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
       }
     },
     "prop.nature.palm-bend": {
@@ -288,7 +294,10 @@
         "dirt": "#8f7458",
         "stone": "#c4c9c9",
         "wood": "#7d5639",
-        "woodDark": "#6a4a33"
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
       }
     },
     "prop.nature.palm-short": {
@@ -307,7 +316,10 @@
         "dirt": "#8f7458",
         "stone": "#c4c9c9",
         "wood": "#7d5639",
-        "woodDark": "#6a4a33"
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
       }
     },
     "prop.nature.tree-round": {
@@ -326,7 +338,10 @@
         "dirt": "#8f7458",
         "stone": "#c4c9c9",
         "wood": "#7d5639",
-        "woodDark": "#6a4a33"
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
       }
     },
     "prop.nature.tree-oak": {
@@ -345,7 +360,10 @@
         "dirt": "#8f7458",
         "stone": "#c4c9c9",
         "wood": "#7d5639",
-        "woodDark": "#6a4a33"
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
       }
     },
     "prop.nature.tree-detailed": {
@@ -364,7 +382,10 @@
         "dirt": "#8f7458",
         "stone": "#c4c9c9",
         "wood": "#7d5639",
-        "woodDark": "#6a4a33"
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
       }
     },
     "prop.nature.tree-fat": {
@@ -383,7 +404,10 @@
         "dirt": "#8f7458",
         "stone": "#c4c9c9",
         "wood": "#7d5639",
-        "woodDark": "#6a4a33"
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
       }
     },
     "prop.nature.rock-a": {
@@ -402,7 +426,10 @@
         "dirt": "#8f7458",
         "stone": "#c4c9c9",
         "wood": "#7d5639",
-        "woodDark": "#6a4a33"
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
       }
     },
     "prop.nature.rock-b": {
@@ -421,7 +448,10 @@
         "dirt": "#8f7458",
         "stone": "#c4c9c9",
         "wood": "#7d5639",
-        "woodDark": "#6a4a33"
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
       }
     },
     "prop.nature.rock-d": {
@@ -440,7 +470,10 @@
         "dirt": "#8f7458",
         "stone": "#c4c9c9",
         "wood": "#7d5639",
-        "woodDark": "#6a4a33"
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
       }
     },
     "prop.nature.rock-f": {
@@ -459,7 +492,10 @@
         "dirt": "#8f7458",
         "stone": "#c4c9c9",
         "wood": "#7d5639",
-        "woodDark": "#6a4a33"
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
       }
     },
     "prop.nature.rock-tall-a": {
@@ -478,7 +514,10 @@
         "dirt": "#8f7458",
         "stone": "#c4c9c9",
         "wood": "#7d5639",
-        "woodDark": "#6a4a33"
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
       }
     },
     "prop.nature.rock-tall-b": {
@@ -497,7 +536,10 @@
         "dirt": "#8f7458",
         "stone": "#c4c9c9",
         "wood": "#7d5639",
-        "woodDark": "#6a4a33"
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
       }
     },
     "prop.nature.bush-detailed": {
@@ -516,7 +558,10 @@
         "dirt": "#8f7458",
         "stone": "#c4c9c9",
         "wood": "#7d5639",
-        "woodDark": "#6a4a33"
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
       }
     },
     "prop.nature.bush-large": {
@@ -535,7 +580,10 @@
         "dirt": "#8f7458",
         "stone": "#c4c9c9",
         "wood": "#7d5639",
-        "woodDark": "#6a4a33"
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
       }
     },
     "prop.nature.grass": {
@@ -554,7 +602,10 @@
         "dirt": "#8f7458",
         "stone": "#c4c9c9",
         "wood": "#7d5639",
-        "woodDark": "#6a4a33"
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
       }
     },
     "prop.nature.flower-red": {
@@ -573,7 +624,10 @@
         "dirt": "#8f7458",
         "stone": "#c4c9c9",
         "wood": "#7d5639",
-        "woodDark": "#6a4a33"
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
       }
     },
     "prop.nature.flower-yellow": {
@@ -592,7 +646,10 @@
         "dirt": "#8f7458",
         "stone": "#c4c9c9",
         "wood": "#7d5639",
-        "woodDark": "#6a4a33"
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
       }
     },
     "prop.nature.flower-purple": {
@@ -611,7 +668,10 @@
         "dirt": "#8f7458",
         "stone": "#c4c9c9",
         "wood": "#7d5639",
-        "woodDark": "#6a4a33"
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
       }
     },
     "prop.nature.log": {
@@ -630,7 +690,10 @@
         "dirt": "#8f7458",
         "stone": "#c4c9c9",
         "wood": "#7d5639",
-        "woodDark": "#6a4a33"
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
       }
     },
     "prop.nature.tent": {
@@ -649,7 +712,10 @@
         "dirt": "#8f7458",
         "stone": "#c4c9c9",
         "wood": "#7d5639",
-        "woodDark": "#6a4a33"
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
       }
     },
     "prop.nature.campfire": {
@@ -668,7 +734,10 @@
         "dirt": "#8f7458",
         "stone": "#c4c9c9",
         "wood": "#7d5639",
-        "woodDark": "#6a4a33"
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
       }
     },
     "prop.nature.sign": {
@@ -687,7 +756,10 @@
         "dirt": "#8f7458",
         "stone": "#c4c9c9",
         "wood": "#7d5639",
-        "woodDark": "#6a4a33"
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
       }
     },
     "vehicle.boat.small": {
@@ -775,6 +847,1202 @@
       "metalness": 0,
       "roughness": 0.6,
       "source": "https://kenney.nl/assets/watercraft-pack"
+    },
+    "prop.city.house-a.a": {
+      "file": "models/kenney/city/building-type-a.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "texture": "models/kenney/city/Textures/variation-a.png"
+    },
+    "prop.city.house-a.b": {
+      "file": "models/kenney/city/building-type-a.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "texture": "models/kenney/city/Textures/variation-b.png"
+    },
+    "prop.city.house-b.a": {
+      "file": "models/kenney/city/building-type-b.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "texture": "models/kenney/city/Textures/variation-a.png"
+    },
+    "prop.city.house-b.b": {
+      "file": "models/kenney/city/building-type-b.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "texture": "models/kenney/city/Textures/variation-b.png"
+    },
+    "prop.city.house-c.a": {
+      "file": "models/kenney/city/building-type-c.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "texture": "models/kenney/city/Textures/variation-a.png"
+    },
+    "prop.city.house-c.b": {
+      "file": "models/kenney/city/building-type-c.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "texture": "models/kenney/city/Textures/variation-b.png"
+    },
+    "prop.city.house-d.a": {
+      "file": "models/kenney/city/building-type-d.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "texture": "models/kenney/city/Textures/variation-a.png"
+    },
+    "prop.city.house-d.b": {
+      "file": "models/kenney/city/building-type-d.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "texture": "models/kenney/city/Textures/variation-b.png"
+    },
+    "prop.city.house-e.a": {
+      "file": "models/kenney/city/building-type-e.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "texture": "models/kenney/city/Textures/variation-a.png"
+    },
+    "prop.city.house-e.b": {
+      "file": "models/kenney/city/building-type-e.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "texture": "models/kenney/city/Textures/variation-b.png"
+    },
+    "prop.city.house-f.a": {
+      "file": "models/kenney/city/building-type-f.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "texture": "models/kenney/city/Textures/variation-a.png"
+    },
+    "prop.city.house-f.b": {
+      "file": "models/kenney/city/building-type-f.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "texture": "models/kenney/city/Textures/variation-b.png"
+    },
+    "prop.city.house-g.a": {
+      "file": "models/kenney/city/building-type-g.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "texture": "models/kenney/city/Textures/variation-a.png"
+    },
+    "prop.city.house-g.b": {
+      "file": "models/kenney/city/building-type-g.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "texture": "models/kenney/city/Textures/variation-b.png"
+    },
+    "prop.city.house-h.a": {
+      "file": "models/kenney/city/building-type-h.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "texture": "models/kenney/city/Textures/variation-a.png"
+    },
+    "prop.city.house-h.b": {
+      "file": "models/kenney/city/building-type-h.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "texture": "models/kenney/city/Textures/variation-b.png"
+    },
+    "prop.city.house-i.a": {
+      "file": "models/kenney/city/building-type-i.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "texture": "models/kenney/city/Textures/variation-a.png"
+    },
+    "prop.city.house-i.b": {
+      "file": "models/kenney/city/building-type-i.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "texture": "models/kenney/city/Textures/variation-b.png"
+    },
+    "prop.city.house-j.a": {
+      "file": "models/kenney/city/building-type-j.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "texture": "models/kenney/city/Textures/variation-a.png"
+    },
+    "prop.city.house-j.b": {
+      "file": "models/kenney/city/building-type-j.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "texture": "models/kenney/city/Textures/variation-b.png"
+    },
+    "prop.city.house-k.a": {
+      "file": "models/kenney/city/building-type-k.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "texture": "models/kenney/city/Textures/variation-a.png"
+    },
+    "prop.city.house-k.b": {
+      "file": "models/kenney/city/building-type-k.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "texture": "models/kenney/city/Textures/variation-b.png"
+    },
+    "prop.city.house-l.a": {
+      "file": "models/kenney/city/building-type-l.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "texture": "models/kenney/city/Textures/variation-a.png"
+    },
+    "prop.city.house-l.b": {
+      "file": "models/kenney/city/building-type-l.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "texture": "models/kenney/city/Textures/variation-b.png"
+    },
+    "prop.city.house-m.a": {
+      "file": "models/kenney/city/building-type-m.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "texture": "models/kenney/city/Textures/variation-a.png"
+    },
+    "prop.city.house-m.b": {
+      "file": "models/kenney/city/building-type-m.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "texture": "models/kenney/city/Textures/variation-b.png"
+    },
+    "prop.city.house-n.a": {
+      "file": "models/kenney/city/building-type-n.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "texture": "models/kenney/city/Textures/variation-a.png"
+    },
+    "prop.city.house-n.b": {
+      "file": "models/kenney/city/building-type-n.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "texture": "models/kenney/city/Textures/variation-b.png"
+    },
+    "prop.city.house-o.a": {
+      "file": "models/kenney/city/building-type-o.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "texture": "models/kenney/city/Textures/variation-a.png"
+    },
+    "prop.city.house-o.b": {
+      "file": "models/kenney/city/building-type-o.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "texture": "models/kenney/city/Textures/variation-b.png"
+    },
+    "prop.city.house-p.a": {
+      "file": "models/kenney/city/building-type-p.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "texture": "models/kenney/city/Textures/variation-a.png"
+    },
+    "prop.city.house-p.b": {
+      "file": "models/kenney/city/building-type-p.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "texture": "models/kenney/city/Textures/variation-b.png"
+    },
+    "prop.city.house-q.a": {
+      "file": "models/kenney/city/building-type-q.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "texture": "models/kenney/city/Textures/variation-a.png"
+    },
+    "prop.city.house-q.b": {
+      "file": "models/kenney/city/building-type-q.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "texture": "models/kenney/city/Textures/variation-b.png"
+    },
+    "prop.city.house-r.a": {
+      "file": "models/kenney/city/building-type-r.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "texture": "models/kenney/city/Textures/variation-a.png"
+    },
+    "prop.city.house-r.b": {
+      "file": "models/kenney/city/building-type-r.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "texture": "models/kenney/city/Textures/variation-b.png"
+    },
+    "prop.city.house-s.a": {
+      "file": "models/kenney/city/building-type-s.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "texture": "models/kenney/city/Textures/variation-a.png"
+    },
+    "prop.city.house-s.b": {
+      "file": "models/kenney/city/building-type-s.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "texture": "models/kenney/city/Textures/variation-b.png"
+    },
+    "prop.city.house-t.a": {
+      "file": "models/kenney/city/building-type-t.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "texture": "models/kenney/city/Textures/variation-a.png"
+    },
+    "prop.city.house-t.b": {
+      "file": "models/kenney/city/building-type-t.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "texture": "models/kenney/city/Textures/variation-b.png"
+    },
+    "prop.city.house-u.a": {
+      "file": "models/kenney/city/building-type-u.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "texture": "models/kenney/city/Textures/variation-a.png"
+    },
+    "prop.city.house-u.b": {
+      "file": "models/kenney/city/building-type-u.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "texture": "models/kenney/city/Textures/variation-b.png"
+    },
+    "prop.city.fence-low": {
+      "file": "models/kenney/city/fence-low.glb",
+      "scale": 5,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban"
+    },
+    "prop.city.path-stones": {
+      "file": "models/kenney/city/path-stones-short.glb",
+      "scale": 5,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban"
+    },
+    "prop.city.path-stones-long": {
+      "file": "models/kenney/city/path-stones-long.glb",
+      "scale": 5,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban"
+    },
+    "prop.shop.building-a": {
+      "file": "models/kenney/commercial/building-a.glb",
+      "scale": 12,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial"
+    },
+    "prop.shop.building-b": {
+      "file": "models/kenney/commercial/building-b.glb",
+      "scale": 12,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial"
+    },
+    "prop.shop.building-c": {
+      "file": "models/kenney/commercial/building-c.glb",
+      "scale": 12,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial"
+    },
+    "prop.shop.building-d": {
+      "file": "models/kenney/commercial/building-d.glb",
+      "scale": 12,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial"
+    },
+    "prop.shop.building-e": {
+      "file": "models/kenney/commercial/building-e.glb",
+      "scale": 12,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial"
+    },
+    "prop.shop.building-f": {
+      "file": "models/kenney/commercial/building-f.glb",
+      "scale": 12,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial"
+    },
+    "prop.shop.building-g": {
+      "file": "models/kenney/commercial/building-g.glb",
+      "scale": 12,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial"
+    },
+    "prop.shop.building-h": {
+      "file": "models/kenney/commercial/building-h.glb",
+      "scale": 12,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial"
+    },
+    "prop.shop.building-i": {
+      "file": "models/kenney/commercial/building-i.glb",
+      "scale": 12,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial"
+    },
+    "prop.shop.building-j": {
+      "file": "models/kenney/commercial/building-j.glb",
+      "scale": 12,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial"
+    },
+    "prop.shop.building-k": {
+      "file": "models/kenney/commercial/building-k.glb",
+      "scale": 12,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial"
+    },
+    "prop.shop.building-l": {
+      "file": "models/kenney/commercial/building-l.glb",
+      "scale": 12,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial"
+    },
+    "prop.shop.building-m": {
+      "file": "models/kenney/commercial/building-m.glb",
+      "scale": 12,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial"
+    },
+    "prop.shop.building-n": {
+      "file": "models/kenney/commercial/building-n.glb",
+      "scale": 12,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial"
+    },
+    "prop.shop.awning": {
+      "file": "models/kenney/commercial/detail-awning.glb",
+      "scale": 12,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial"
+    },
+    "prop.shop.awning-wide": {
+      "file": "models/kenney/commercial/detail-awning-wide.glb",
+      "scale": 12,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial"
+    },
+    "prop.shop.parasol-a": {
+      "file": "models/kenney/commercial/detail-parasol-a.glb",
+      "scale": 6,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial"
+    },
+    "prop.shop.parasol-b": {
+      "file": "models/kenney/commercial/detail-parasol-b.glb",
+      "scale": 6,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial"
+    },
+    "prop.street.light-curved": {
+      "file": "models/kenney/roads/light-curved.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-roads"
+    },
+    "prop.street.light-curved-double": {
+      "file": "models/kenney/roads/light-curved-double.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-roads"
+    },
+    "prop.street.light-square": {
+      "file": "models/kenney/roads/light-square.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-roads"
+    },
+    "prop.street.light-square-double": {
+      "file": "models/kenney/roads/light-square-double.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-roads"
+    },
+    "prop.street.traffic-light": {
+      "file": "models/kenney/roads/traffic-light.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-roads"
+    },
+    "prop.street.road-sign-stop": {
+      "file": "models/kenney/roads/road-sign-stop.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-roads"
+    },
+    "prop.street.road-sign-street": {
+      "file": "models/kenney/roads/road-sign-street.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-roads"
+    },
+    "prop.street.road-sign-warning": {
+      "file": "models/kenney/roads/road-sign-warning.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-roads"
+    },
+    "prop.street.dumpster": {
+      "file": "models/kenney/roads/dumpster.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-roads"
+    },
+    "prop.nature.flower-red-b": {
+      "file": "models/kenney/nature/flower_redB.glb",
+      "scale": 4,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
+      }
+    },
+    "prop.nature.flower-red-c": {
+      "file": "models/kenney/nature/flower_redC.glb",
+      "scale": 4,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
+      }
+    },
+    "prop.nature.flower-yellow-b": {
+      "file": "models/kenney/nature/flower_yellowB.glb",
+      "scale": 4,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
+      }
+    },
+    "prop.nature.flower-yellow-c": {
+      "file": "models/kenney/nature/flower_yellowC.glb",
+      "scale": 4,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
+      }
+    },
+    "prop.nature.flower-purple-b": {
+      "file": "models/kenney/nature/flower_purpleB.glb",
+      "scale": 4,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
+      }
+    },
+    "prop.nature.flower-purple-c": {
+      "file": "models/kenney/nature/flower_purpleC.glb",
+      "scale": 4,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
+      }
+    },
+    "prop.nature.bush-small": {
+      "file": "models/kenney/nature/plant_bushSmall.glb",
+      "scale": 4,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
+      }
+    },
+    "prop.nature.plant-tall": {
+      "file": "models/kenney/nature/plant_flatTall.glb",
+      "scale": 4,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
+      }
+    },
+    "prop.nature.grass-leafs": {
+      "file": "models/kenney/nature/grass_leafs.glb",
+      "scale": 4,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
+      }
+    },
+    "prop.nature.mushrooms-red": {
+      "file": "models/kenney/nature/mushroom_redGroup.glb",
+      "scale": 4,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
+      }
+    },
+    "prop.nature.mushrooms-tan": {
+      "file": "models/kenney/nature/mushroom_tanGroup.glb",
+      "scale": 4,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
+      }
+    },
+    "prop.nature.stump-round": {
+      "file": "models/kenney/nature/stump_round.glb",
+      "scale": 4,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
+      }
+    },
+    "prop.nature.stump-old": {
+      "file": "models/kenney/nature/stump_old.glb",
+      "scale": 4,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
+      }
+    },
+    "prop.nature.rock-small-a": {
+      "file": "models/kenney/nature/rock_smallA.glb",
+      "scale": 4,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
+      }
+    },
+    "prop.nature.rock-small-c": {
+      "file": "models/kenney/nature/rock_smallC.glb",
+      "scale": 4,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
+      }
+    },
+    "prop.nature.pot-large": {
+      "file": "models/kenney/nature/pot_large.glb",
+      "scale": 4,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
+      }
+    },
+    "prop.nature.pot-small": {
+      "file": "models/kenney/nature/pot_small.glb",
+      "scale": 4,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
+      }
+    },
+    "prop.nature.statue-column": {
+      "file": "models/kenney/nature/statue_column.glb",
+      "scale": 5,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
+      }
+    },
+    "prop.nature.tree-cone": {
+      "file": "models/kenney/nature/tree_cone.glb",
+      "scale": 6,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
+      }
+    },
+    "prop.nature.tree-pine": {
+      "file": "models/kenney/nature/tree_pineDefaultA.glb",
+      "scale": 6,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
+      }
+    },
+    "prop.nature.tree-detailed-dark": {
+      "file": "models/kenney/nature/tree_detailed_dark.glb",
+      "scale": 6,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
+      }
+    },
+    "prop.nature.tree-oak-dark": {
+      "file": "models/kenney/nature/tree_oak_dark.glb",
+      "scale": 6,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
+      }
+    },
+    "prop.nature.fence-simple": {
+      "file": "models/kenney/nature/fence_simple.glb",
+      "scale": 4,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33",
+        "leafsDark": "#2f7a3e",
+        "woodBarkDark": "#6a4a33",
+        "stoneDark": "#a3a7a6"
+      }
     }
   }
 }
