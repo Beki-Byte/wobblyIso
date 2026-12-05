@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { AssetManager, type LoadedModel } from '../assets/AssetManager';
-import { mergeStatic } from '../assets/StaticBatch';
+import { instanceStatic, mergeStatic } from '../assets/StaticBatch';
 import { Groups, groups, RAPIER, type Physics } from '../core/Physics';
 import type { IslandDefinition, PropCollider, PropPlacement } from './islands/IslandDefinition';
 import { buildTerrain, buildTerrainProxy } from './terrain/TerrainBuilder';
@@ -210,7 +210,9 @@ export class Island {
     // Nach Größe gestaffelt zusammenfassen: Kleinkram (Blumen, Gras) nur in der Nähe,
     // Straßenmöbel (Laternen, Schilder, Tische, Zäune) auf mittlere Distanz ohne Schatten,
     // Gebäude und Bäume weit sichtbar
-    const tiers: { test: RegExp; cell: number; draw: number; shadow: boolean; group: THREE.Group }[] = [
+    const tiers: { test: RegExp; cell: number; draw: number; shadow: boolean; group: THREE.Group; instanced?: boolean }[] = [
+      // echte Blumen und Pilze sind fein modelliert → als Instanzen (wenig Speicher), nur in der Nähe zeichnen
+      { test: PLANT, cell: 60, draw: 70, shadow: false, group: new THREE.Group(), instanced: true },
       { test: SMALL, cell: 60, draw: 120, shadow: false, group: new THREE.Group() },
       { test: MID, cell: 80, draw: 220, shadow: false, group: new THREE.Group() },
     ];
@@ -223,7 +225,7 @@ export class Island {
     for (const tier of tiers) {
       if (!tier.group.children.length) continue;
       this.full.add(tier.group);
-      const merged = mergeStatic(tier.group, this.terrain ? tier.cell : Infinity);
+      const merged = tier.instanced ? instanceStatic(tier.group, tier.cell) : mergeStatic(tier.group, this.terrain ? tier.cell : Infinity);
       this.full.remove(tier.group);
       merged.userData.collider = 'none';
       merged.children.forEach((m) => {
@@ -245,7 +247,7 @@ export class Island {
   updateVisibility(camera: THREE.Vector3): void {
     if (this.state !== 'loaded') return;
     for (const m of this.cullables) {
-      const bs = m.geometry.boundingSphere!;
+      const bs = m instanceof THREE.InstancedMesh ? m.boundingSphere! : m.geometry.boundingSphere!;
       this.cullTmp.copy(bs.center).applyMatrix4(this.root.matrixWorld);
       m.visible = this.cullTmp.distanceTo(camera) - bs.radius < m.userData.drawDistance;
     }
@@ -264,7 +266,8 @@ export class Island {
 
 const WORLD_GROUPS = groups(Groups.WORLD, 0xffff);
 /** Kleine Deko ohne Kollision, die nur in der Nähe gezeichnet wird */
-const SMALL = /flower|grass|bush|campfire|mushroom|stump|rock-small|pot-|plant-tall/;
+const PLANT = /plant\.(flower|mushroom)/;
+const SMALL = /flower|fern|grass|bush|campfire|mushroom|stump|rock-small|pot-|plant-tall/;
 const MID = /prop\.street\.|parasol|awning|fence|statue/;
 
 /** Kollisionsformen eines platzierten Props in Weltkoordinaten (die Insel bewegt sich nie). */

@@ -55,6 +55,7 @@ export const VEHICLES: Record<string, VehicleDef> = {
     maxSteer: 0.45,
     maxSpeed: 17,
     suspension: { restLength: 0.45, stiffness: 30, damping: 3, travel: 0.35 },
+    boxInertia: true,
     friction: 2.0,
   },
   'boat.small': {

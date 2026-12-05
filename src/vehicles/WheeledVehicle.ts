@@ -96,9 +96,13 @@ export class WheeledVehicle extends Vehicle {
         .setCanSleep(true),
     );
     // Schwerpunkt tief legen → kippt nicht so leicht, wackelt aber sichtbar
+    const m = this.def.mass;
+    const inertia = this.def.boxInertia
+      ? { x: (m * (4 * hy * hy + 4 * hz * hz)) / 12, y: (m * (4 * hx * hx + 4 * hz * hz)) / 12, z: (m * (4 * hx * hx + 4 * hy * hy)) / 12 }
+      : { x: m * 0.6, y: m * 0.8, z: m * 0.4 };
     w.createCollider(
       RAPIER.ColliderDesc.cuboid(hx, hy, hz)
-        .setMassProperties(this.def.mass, { x: 0, y: -hy * 0.9, z: 0 }, { x: this.def.mass * 0.6, y: this.def.mass * 0.8, z: this.def.mass * 0.4 }, { x: 0, y: 0, z: 0, w: 1 })
+        .setMassProperties(m, { x: 0, y: -hy * 0.9, z: 0 }, inertia, { x: 0, y: 0, z: 0, w: 1 })
         .setFriction(0.4)
         .setCollisionGroups(groups(Groups.VEHICLE, 0xffff & ~Groups.SENSOR)),
       this.body,
@@ -119,6 +123,11 @@ export class WheeledVehicle extends Vehicle {
       this.controller.setWheelSuspensionCompression(i, s.damping);
       this.controller.setWheelSuspensionRelaxation(i, s.damping * 1.2);
       this.controller.setWheelMaxSuspensionTravel(i, s.travel);
+      // Rapier begrenzt die Federkraft je Rad auf 6000 N. Bei unserer Schwerkraft trägt das den LKW
+      // (~15600 N Radlast) nicht: der Rumpf setzt auf und klebt am Boden. Nur Fahrzeuge, die mit dem
+      // Standardwert nicht einmal stehen könnten, bekommen mehr Reserve – das Auto bleibt unverändert.
+      const load = (this.def.mass * Math.abs(w.gravity.y)) / this.def.wheels.length;
+      if (load > 6000) this.controller.setWheelMaxSuspensionForce(i, load * 2.5);
       this.controller.setWheelFrictionSlip(i, this.def.friction);
       this.controller.setWheelSideFrictionStiffness(i, 1);
     });

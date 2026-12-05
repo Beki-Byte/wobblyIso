@@ -2,6 +2,7 @@ import type { TerrainDef, V2 } from '../terrain/TerrainDef';
 import type { TerrainModel } from '../terrain/TerrainModel';
 import { housesOnPlots, plantedPot, shopsOnPlots, streetFurniture, type Put } from './cityDetails';
 import { flowerPatches } from './cityIsland';
+import { FOREST_FLOOR, realPlants } from './plants';
 import type { IslandDefinition, PropPlacement } from './IslandDefinition';
 import { rng, scatterTerrain } from './scatter';
 
@@ -188,7 +189,8 @@ function beachProps(t: TerrainModel): PropPlacement[] {
 
   // ---------- Kiefernwald auf dem Hügel ----------
   props.push(...scatterTerrain(t, { seed: 52, count: 150, within: FOREST, assets: ['prop.nature.pine-tall', 'prop.nature.pine-round', 'prop.nature.tree-pine', 'prop.nature.pine-small', 'prop.nature.tree-cone', 'prop.nature.tree-detailed-dark'], collider: 'trunk', spacing: 7, road: 3, coast: 10, maxSlope: 0.6 }));
-  props.push(...scatterTerrain(t, { seed: 53, count: 90, within: FOREST, assets: ['prop.nature.bush-large', 'prop.nature.plant-tall', 'prop.nature.mushrooms-red', 'prop.nature.mushrooms-tan', 'prop.nature.stump-old', 'prop.nature.grass-leafs', 'prop.nature.bush-detailed'], collider: 'none', spacing: 3, road: 1, coast: 8, maxSlope: 0.6 }));
+  props.push(...scatterTerrain(t, { seed: 53, count: 90, within: FOREST, assets: ['prop.nature.bush-large', 'prop.plant.fern-bracken', 'prop.nature.mushrooms-red', 'prop.nature.mushrooms-tan', 'prop.nature.stump-old', 'prop.nature.grass-leafs', 'prop.nature.bush-detailed'], collider: 'none', spacing: 3, road: 1, coast: 8, maxSlope: 0.6 }));
+  props.push(...scatterTerrain(t, { seed: 54, count: 110, within: FOREST, assets: FOREST_FLOOR, collider: 'none', spacing: 2.5, road: 1, coast: 8, maxSlope: 0.6 }));
   for (const [x, z, h] of [[-120, -70, 30], [70, -118, 100], [-60, -130, 160]] as const) put('prop.nature.log-stack', x, z, h, 'box');
 
   // ---------- Grün und Natur überall sonst ----------
@@ -199,7 +201,7 @@ function beachProps(t: TerrainModel): PropPlacement[] {
   props.push(...scatterTerrain(t, { seed: 56, count: 30, within: [-240, -100, 240, 175], assets: ['prop.nature.palm-tall', 'prop.nature.palm-bend', 'prop.nature.palm-detailed', 'prop.nature.palm-detailed-short'], collider: 'trunk', spacing: 10, coast: 6, maxHeight: 2.2, road: 3 }).filter((p) => !BAYS(p.position[0], p.position[2])));
   // Felsen an Steil- und Felsküsten
   props.push(...scatterTerrain(t, { seed: 57, count: 60, within: [-245, -185, 245, 180], assets: ['prop.nature.rock-a', 'prop.nature.rock-d', 'prop.nature.rock-f', 'prop.nature.rock-tall-b', 'prop.nature.rock-tall-c', 'prop.nature.rock-large-c', 'prop.nature.rock-large-e', 'prop.nature.rock-flat'], collider: 'mesh', spacing: 8, coast: 0, maxSlope: 0.9, road: 4 }).filter((p) => t.coastDistance(p.position[0], p.position[2]) < 8 && !BAYS(p.position[0], p.position[2])));
-  return props;
+  return realPlants(props);
 }
 
 /** Badebucht und Palmenbucht bleiben frei von Felsen und Strandpalmen (dort ist der Sand) */

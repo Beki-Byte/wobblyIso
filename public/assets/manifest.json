@@ -2659,6 +2659,126 @@
       "metalness": 0,
       "roughness": 0.6,
       "source": "https://kenney.nl/assets/car-kit"
+    },
+    "prop.plant.flower-coneflower": {
+      "file": "models/plants/flower-kit.glb",
+      "node": "FlowerConeflower_",
+      "scale": 1.8,
+      "license": "Vom Projektinhaber geprüft und freigegeben",
+      "author": "Nature-Kits (bereitgestellt vom Projektinhaber)",
+      "source": "Upload des Projektinhabers (nature-flower/fern/mushroom-kit.glb)",
+      "metalness": 0,
+      "roughness": 0.75
+    },
+    "prop.plant.flower-daisy": {
+      "file": "models/plants/flower-kit.glb",
+      "node": "FlowerDaisy_",
+      "scale": 1.8,
+      "license": "Vom Projektinhaber geprüft und freigegeben",
+      "author": "Nature-Kits (bereitgestellt vom Projektinhaber)",
+      "source": "Upload des Projektinhabers (nature-flower/fern/mushroom-kit.glb)",
+      "metalness": 0,
+      "roughness": 0.75
+    },
+    "prop.plant.flower-lavender": {
+      "file": "models/plants/flower-kit.glb",
+      "node": "FlowerLavender_",
+      "scale": 1.8,
+      "license": "Vom Projektinhaber geprüft und freigegeben",
+      "author": "Nature-Kits (bereitgestellt vom Projektinhaber)",
+      "source": "Upload des Projektinhabers (nature-flower/fern/mushroom-kit.glb)",
+      "metalness": 0,
+      "roughness": 0.75
+    },
+    "prop.plant.flower-poppy": {
+      "file": "models/plants/flower-kit.glb",
+      "node": "FlowerPoppy_",
+      "scale": 1.8,
+      "license": "Vom Projektinhaber geprüft und freigegeben",
+      "author": "Nature-Kits (bereitgestellt vom Projektinhaber)",
+      "source": "Upload des Projektinhabers (nature-flower/fern/mushroom-kit.glb)",
+      "metalness": 0,
+      "roughness": 0.75
+    },
+    "prop.plant.flower-sunflower": {
+      "file": "models/plants/flower-kit.glb",
+      "node": "FlowerSunflower_",
+      "scale": 1.4,
+      "license": "Vom Projektinhaber geprüft und freigegeben",
+      "author": "Nature-Kits (bereitgestellt vom Projektinhaber)",
+      "source": "Upload des Projektinhabers (nature-flower/fern/mushroom-kit.glb)",
+      "metalness": 0,
+      "roughness": 0.75
+    },
+    "prop.plant.flower-tulip": {
+      "file": "models/plants/flower-kit.glb",
+      "node": "FlowerTulip_",
+      "scale": 1.8,
+      "license": "Vom Projektinhaber geprüft und freigegeben",
+      "author": "Nature-Kits (bereitgestellt vom Projektinhaber)",
+      "source": "Upload des Projektinhabers (nature-flower/fern/mushroom-kit.glb)",
+      "metalness": 0,
+      "roughness": 0.75
+    },
+    "prop.plant.fern-bracken": {
+      "file": "models/plants/fern-kit.glb",
+      "node": "FernBrackenClump_",
+      "scale": 1.9,
+      "license": "Vom Projektinhaber geprüft und freigegeben",
+      "author": "Nature-Kits (bereitgestellt vom Projektinhaber)",
+      "source": "Upload des Projektinhabers (nature-flower/fern/mushroom-kit.glb)",
+      "metalness": 0,
+      "roughness": 0.75
+    },
+    "prop.plant.fern-lady": {
+      "file": "models/plants/fern-kit.glb",
+      "node": "FernLadyClump_",
+      "scale": 1.9,
+      "license": "Vom Projektinhaber geprüft und freigegeben",
+      "author": "Nature-Kits (bereitgestellt vom Projektinhaber)",
+      "source": "Upload des Projektinhabers (nature-flower/fern/mushroom-kit.glb)",
+      "metalness": 0,
+      "roughness": 0.75
+    },
+    "prop.plant.mushroom-bracket": {
+      "file": "models/plants/mushroom-kit.glb",
+      "node": "MU_Bracket",
+      "scale": 5,
+      "license": "Vom Projektinhaber geprüft und freigegeben",
+      "author": "Nature-Kits (bereitgestellt vom Projektinhaber)",
+      "source": "Upload des Projektinhabers (nature-flower/fern/mushroom-kit.glb)",
+      "metalness": 0,
+      "roughness": 0.75
+    },
+    "prop.plant.mushroom-cluster": {
+      "file": "models/plants/mushroom-kit.glb",
+      "node": "MU_Cluster",
+      "scale": 5,
+      "license": "Vom Projektinhaber geprüft und freigegeben",
+      "author": "Nature-Kits (bereitgestellt vom Projektinhaber)",
+      "source": "Upload des Projektinhabers (nature-flower/fern/mushroom-kit.glb)",
+      "metalness": 0,
+      "roughness": 0.75
+    },
+    "prop.plant.mushroom-fly-agaric": {
+      "file": "models/plants/mushroom-kit.glb",
+      "node": "MU_FlyAgaric",
+      "scale": 5,
+      "license": "Vom Projektinhaber geprüft und freigegeben",
+      "author": "Nature-Kits (bereitgestellt vom Projektinhaber)",
+      "source": "Upload des Projektinhabers (nature-flower/fern/mushroom-kit.glb)",
+      "metalness": 0,
+      "roughness": 0.75
+    },
+    "prop.plant.mushroom-white-agaric": {
+      "file": "models/plants/mushroom-kit.glb",
+      "node": "MU_WhiteAgaric",
+      "scale": 5,
+      "license": "Vom Projektinhaber geprüft und freigegeben",
+      "author": "Nature-Kits (bereitgestellt vom Projektinhaber)",
+      "source": "Upload des Projektinhabers (nature-flower/fern/mushroom-kit.glb)",
+      "metalness": 0,
+      "roughness": 0.75
     }
   }
 }

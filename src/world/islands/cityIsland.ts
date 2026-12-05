@@ -2,6 +2,7 @@ import type { TerrainDef, V2 } from '../terrain/TerrainDef';
 import type { TerrainModel } from '../terrain/TerrainModel';
 import type { IslandDefinition, PropPlacement } from './IslandDefinition';
 import { cityDetails } from './cityDetails';
+import { FOREST_FLOOR, realPlants } from './plants';
 import { rng, scatterTerrain } from './scatter';
 
 /*
@@ -198,7 +199,8 @@ function cityProps(t: TerrainModel): PropPlacement[] {
   // Wald am Aussichtshügel
   props.push(...scatterTerrain(t, { seed: 5, count: 150, within: FOREST, assets: ['prop.nature.tree-oak', 'prop.nature.tree-detailed', 'prop.nature.tree-round', 'prop.nature.tree-fat', 'prop.nature.tree-pine', 'prop.nature.tree-cone', 'prop.nature.tree-detailed-dark', 'prop.nature.tree-oak-dark'], collider: 'trunk', scale: [0.9, 1.4], spacing: 7, maxSlope: 0.4 }));
   // Waldboden: Pilze, Baumstümpfe, kleine Steine, Farne
-  props.push(...scatterTerrain(t, { seed: 7, count: 70, within: FOREST, assets: ['prop.nature.mushrooms-red', 'prop.nature.mushrooms-tan', 'prop.nature.stump-round', 'prop.nature.stump-old', 'prop.nature.rock-small-a', 'prop.nature.rock-small-c', 'prop.nature.plant-tall', 'prop.nature.grass-leafs'], collider: 'none', spacing: 3, maxSlope: 0.6 }));
+  props.push(...scatterTerrain(t, { seed: 7, count: 70, within: FOREST, assets: ['prop.nature.mushrooms-red', 'prop.nature.mushrooms-tan', 'prop.nature.stump-round', 'prop.nature.stump-old', 'prop.nature.rock-small-a', 'prop.nature.rock-small-c', 'prop.plant.fern-lady', 'prop.nature.grass-leafs'], collider: 'none', spacing: 3, maxSlope: 0.6 }));
+  props.push(...scatterTerrain(t, { seed: 8, count: 90, within: FOREST, assets: FOREST_FLOOR, collider: 'none', spacing: 2.5, road: 1, maxSlope: 0.6 }));
   props.push(...scatterTerrain(t, { seed: 6, count: 40, within: FOREST, assets: ['prop.nature.bush-detailed', 'prop.nature.bush-large', 'prop.nature.rock-tall-a', 'prop.nature.rock-b'], collider: 'none', spacing: 5, maxSlope: 0.6 }));
   // Aussichtspunkt
   props.push({ asset: 'prop.nature.sign', position: [-180, 0, -142], heading: 135, collider: 'box' });
@@ -221,7 +223,7 @@ function cityProps(t: TerrainModel): PropPlacement[] {
   // Strände: Palmen, Felsen
   props.push(...scatterTerrain(t, { seed: 31, count: 22, within: [-200, 110, 160, 215], assets: ['prop.nature.palm-tall', 'prop.nature.palm-bend', 'prop.nature.palm-detailed'], collider: 'trunk', spacing: 9, coast: 4, maxHeight: 3.6, road: 2 }));
   props.push(...scatterTerrain(t, { seed: 32, count: 30, within: [-285, -225, 285, 215], assets: ['prop.nature.rock-a', 'prop.nature.rock-d', 'prop.nature.rock-f', 'prop.nature.rock-tall-b'], collider: 'mesh', spacing: 10, coast: 1, maxSlope: 0.8, road: 4 }).filter((p) => t.coastDistance(p.position[0], p.position[2]) < 10));
-  return props;
+  return realPlants(props);
 }
 
 /** Blumeninseln: kleine Gruppen einer Farbe auf freien Wiesen */
@@ -235,13 +237,16 @@ export function flowerPatches(t: TerrainModel, rand: () => number, within: V2[] 
   const out: PropPlacement[] = [];
   for (const c of centres) {
     const set = colours[Math.floor(rand() * 3)];
+    // eine Art je Wiese (realPlants macht daraus Horste echter Blumen), Zufallsfolge bleibt gleich
+    const kind = set[Math.floor(rng(Math.floor(c.position[0] * 31 + c.position[2] * 17))() * 3)];
     for (let k = 0; k < 9; k++) {
       const a = rand() * Math.PI * 2;
       const r = Math.sqrt(rand()) * 2.6;
       const x = c.position[0] + Math.cos(a) * r;
       const z = c.position[2] + Math.sin(a) * r;
       if (t.roadClearance(x, z) < 1 || t.plotAt(x, z)) continue;
-      out.push({ asset: set[Math.floor(rand() * 3)], position: [x, 0.02, z], heading: rand() * 360, collider: 'none' });
+      rand();
+      out.push({ asset: kind, position: [x, 0.02, z], heading: rand() * 360, collider: 'none' });
     }
   }
   return out;

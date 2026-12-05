@@ -24,6 +24,12 @@ export interface AssetEntry {
   srgbColors?: boolean;
   /** Farben einzelner Materialien (Name → sRGB-Hex) an die Landschaft angleichen */
   colors?: Record<string, string>;
+  /**
+   * Nur die Knoten der obersten Ebene mit diesem Namenspräfix übernehmen (Pakete, die mehrere
+   * Pflanzen nebeneinander in einer Datei liefern). Die Auswahl wird waagrecht zentriert.
+   * Solche Einträge mit derselben Datei teilen sich Ladevorgang und Materialeinstellungen.
+   */
+  node?: string;
   /** Andere Farbtextur statt der aus der Datei (z. B. offizielle Farbvarianten eines Pakets), Pfad relativ zu public/assets/ */
   texture?: string;
   /** Lizenzangaben – Pflicht, siehe docs/ASSETS.md */
@@ -53,6 +59,8 @@ type Progress = (loaded: number, total: number, label: string) => void;
 export class AssetManager {
   private manifest: Manifest = { assets: {} };
   private readonly cache = new Map<string, GLTF | null>();
+  /** Laufende/fertige Ladevorgänge je Datei – ein Paket mit vielen Einträgen wird nur einmal geladen */
+  private readonly files = new Map<string, Promise<GLTF | null>>();
   /** Gemeinsame Materialien über Dateien hinweg → weniger Zeichenaufrufe nach dem Zusammenfassen */
   private readonly materials = new Map<string, THREE.Material>();
   private readonly loader = new GLTFLoader();
@@ -102,7 +110,7 @@ export class AssetManager {
       return { scene: group, animations: [], isPlaceholder: true };
     }
     const entry = this.manifest.assets[key];
-    const scene = cloneSkinned(gltf.scene) as THREE.Group;
+    const scene = entry?.node ? AssetManager.pick(gltf.scene, entry.node) : (cloneSkinned(gltf.scene) as THREE.Group);
     if (entry?.scale) scene.scale.setScalar(entry.scale);
     if (entry?.rotateY) scene.rotation.y = THREE.MathUtils.degToRad(entry.rotateY);
     if (entry?.offset) scene.position.set(...entry.offset);
@@ -118,13 +126,29 @@ export class AssetManager {
     const entry = this.manifest.assets[key];
     let gltf: GLTF | null = null;
     if (entry) {
-      try {
-        gltf = await this.loader.loadAsync(`${this.base}${entry.file}`);
-      } catch (err) {
-        console.warn(`[Assets] ${key} (${entry.file}) konnte nicht geladen werden`, err);
+      // Paket-Einträge (node) teilen sich die Datei, alle anderen bekommen eine eigene Kopie,
+      // weil sie Materialien unterschiedlich einfärben dürfen (z. B. Farbvarianten der Häuser)
+      const fileKey = entry.node ? entry.file : `${key}|${entry.file}`;
+      let file = this.files.get(fileKey);
+      if (!file) {
+        file = this.loader.loadAsync(`${this.base}${entry.file}`).then(
+          (g) => {
+            this.shareMaterials(g.scene, entry);
+            return g;
+          },
+          (err) => {
+            console.warn(`[Assets] ${key} (${entry.file}) konnte nicht geladen werden`, err);
+            return null;
+          },
+        );
+        this.files.set(fileKey, file);
       }
+      gltf = await file;
     }
-    if (gltf && entry) this.shareMaterials(gltf.scene, entry);
+    if (gltf && entry?.node && !gltf.scene.children.some((c) => c.name.startsWith(entry.node!))) {
+      console.warn(`[Assets] ${key}: kein Knoten "${entry.node}…" in ${entry.file}`);
+      gltf = null;
+    }
     if (!gltf) this.missing.push(key);
     this.cache.set(key, gltf);
     return gltf;
@@ -175,6 +199,17 @@ export class AssetManager {
       this.textures.set(path, tex);
     }
     return tex;
+  }
+
+  /** Knoten mit Präfix kopieren und waagrecht um ihre gemeinsame Mitte zentrieren */
+  private static pick(root: THREE.Object3D, prefix: string): THREE.Group {
+    const g = new THREE.Group();
+    for (const c of root.children) if (c.name.startsWith(prefix)) g.add(c.clone());
+    const box = new THREE.Box3().setFromObject(g);
+    const cx = (box.min.x + box.max.x) / 2;
+    const cz = (box.min.z + box.max.z) / 2;
+    for (const c of g.children) c.position.set(c.position.x - cx, c.position.y, c.position.z - cz);
+    return g;
   }
 
   /** Schatten aktivieren, Kollisions-Hilfsmeshes ausblenden. */

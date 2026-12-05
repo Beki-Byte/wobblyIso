@@ -2,6 +2,7 @@ import type { TerrainDef, V2 } from '../terrain/TerrainDef';
 import type { TerrainModel } from '../terrain/TerrainModel';
 import { housesOnPlots, plantedPot, shopsOnPlots, streetFurniture, type Put } from './cityDetails';
 import { flowerPatches } from './cityIsland';
+import { realPlants } from './plants';
 import type { IslandDefinition, PropPlacement } from './IslandDefinition';
 import { rng, scatterTerrain } from './scatter';
 
@@ -237,7 +238,7 @@ function harborProps(t: TerrainModel): PropPlacement[] {
   props.push(...flowerPatches(t, rand, [-190, -120, 60, 120], 8));
   // Felsen an der natürlichen Küste
   props.push(...scatterTerrain(t, { seed: 46, count: 26, within: [-195, -125, 195, 125], assets: ['prop.nature.rock-a', 'prop.nature.rock-d', 'prop.nature.rock-f', 'prop.nature.rock-tall-b'], collider: 'mesh', spacing: 10, coast: 1, maxSlope: 0.8, road: 4 }).filter((p) => t.coastDistance(p.position[0], p.position[2]) < 10 && !t.quayAt(p.position[0], p.position[2])));
-  return props;
+  return realPlants(props);
 }
 
 /** Hafeninsel – per Brücke mit der Stadtinsel verbunden. */

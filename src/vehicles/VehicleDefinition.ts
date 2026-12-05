@@ -34,6 +34,11 @@ export interface WheeledVehicleDef extends BaseDef {
   maxSteer: number; // Radiant
   maxSpeed: number; // m/s
   suspension: { restLength: number; stiffness: number; damping: number; travel: number };
+  /**
+   * Trägheit wie ein voller Quader der Kollisionsbox statt der vereinfachten Standardwerte.
+   * Lange, schwere Fahrzeuge brauchen das, sonst schaukelt sich die Seitenreibung auf und sie drehen sich im Stand.
+   */
+  boxInertia?: boolean;
   friction: number;
 }
 
