@@ -211,11 +211,18 @@ function cityProps(t: TerrainModel): PropPlacement[] {
   props.push(...scatterTerrain(t, { seed: 10, count: 40, within: PARK, assets: ['prop.nature.flower-red', 'prop.nature.flower-yellow', 'prop.nature.flower-purple', 'prop.nature.bush-detailed', 'prop.nature.grass', 'prop.nature.bush-small'], collider: 'none', spacing: 3, road: 1 }));
   // Blumenwiesen im Park: Gruppen gleicher Farbe statt Einzelblumen
   props.push(...flowerPatches(t, rand, PARK, 9));
-  // Paketlager: Container und Frachtgut auf der gepflasterten Fläche
-  for (let i = 0; i < 6; i++) props.push({ asset: `prop.harbor.container-${'abc'[i % 3]}`, position: [214 + (i % 3) * 3.6, 0, -46 + Math.floor(i / 3) * 0.01], heading: 0, collider: 'box' });
-  props.push({ asset: 'prop.harbor.container-b', position: [217.6, 2.42, -46], heading: 0, collider: 'box' });
-  props.push({ asset: 'prop.harbor.cargo-pile-a', position: [186, 0, -44], heading: 90, collider: 'mesh' });
-  props.push({ asset: 'prop.harbor.cargo-pile-b', position: [190, 0, -22], heading: 0, collider: 'mesh' });
+  // Paketlager: zwei Containerreihen an der Ostseite, ordentlich gestapelte Kisten (wie im Hafen)
+  for (const [x, z, level, kind] of [
+    [214, -46, 0, 'a'], [217.6, -46, 0, 'b'], [221.2, -46, 0, 'c'],
+    [214, -39.6, 0, 'c'], [217.6, -39.6, 0, 'a'],
+    [217.6, -46, 1, 'b'],
+  ] as const) props.push({ asset: `prop.harbor.container-${kind}`, position: [x, level * 2.42, z], heading: 0, collider: 'box' });
+  const crates = (x: number, z: number, cols: number, rows: number, top: [number, number][]) => {
+    for (let c = 0; c < cols; c++) for (let r = 0; r < rows; r++) props.push({ asset: 'prop.harbor.box', position: [x + c * 1.18, 0, z + r * 1.18], heading: 0, collider: 'box' });
+    for (const [c, r] of top) props.push({ asset: 'prop.harbor.box', position: [x + c * 1.18, 1.13, z + r * 1.18], heading: 0, collider: 'box' });
+  };
+  crates(185, -45, 3, 2, [[0, 0], [1, 0], [0, 1]]);
+  crates(189, -23, 3, 1, [[1, 0]]);
   // Grün in der ganzen Stadt (Gärten, Ränder, Küste) – meidet Straßen und Grundstücke
   props.push(...scatterTerrain(t, { seed: 21, count: 140, within: [-280, -220, 285, 215], assets: ['prop.nature.tree-round', 'prop.nature.tree-oak', 'prop.nature.tree-detailed', 'prop.nature.bush-large', 'prop.nature.tree-cone', 'prop.nature.tree-oak-dark'], collider: 'trunk', spacing: 10, road: 4, coast: 16 }));
   props.push(...scatterTerrain(t, { seed: 22, count: 220, within: [-280, -220, 285, 215], assets: ['prop.nature.grass', 'prop.nature.flower-yellow', 'prop.nature.flower-red', 'prop.nature.bush-detailed', 'prop.nature.flower-purple', 'prop.nature.grass-leafs', 'prop.nature.bush-small', 'prop.nature.flower-yellow-b', 'prop.nature.flower-red-c', 'prop.nature.rock-small-a'], collider: 'none', spacing: 3, road: 1.5, coast: 12 }));
