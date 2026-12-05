@@ -1,4 +1,5 @@
 import type * as THREE from 'three';
+import type { Island } from '../world/Island';
 import type { World } from '../world/World';
 
 export interface MapMarker {
@@ -53,6 +54,19 @@ export class Minimap {
     addEventListener('resize', () => this.resize());
   }
 
+  private readonly outlines = new Map<Island, [number, number][]>();
+  private readonly roadCache = new Map<Island, ReturnType<Island['roadsWorld']>>();
+  private outline(i: Island): [number, number][] {
+    let o = this.outlines.get(i);
+    if (!o) this.outlines.set(i, (o = i.outlineWorld()));
+    return o;
+  }
+  private roads(i: Island): ReturnType<Island['roadsWorld']> {
+    let r = this.roadCache.get(i);
+    if (!r) this.roadCache.set(i, (r = i.roadsWorld()));
+    return r;
+  }
+
   private resize(): void {
     this.size = innerWidth < 700 ? 112 : 150;
     this.canvas.width = this.canvas.height = this.size * this.dpr;
@@ -87,8 +101,39 @@ export class Minimap {
     c.fillRect(0, 0, s, s);
     const toMap = (x: number, z: number): [number, number] => [s / 2 + (x - pos.x) * k, s / 2 + (z - pos.z) * k];
 
-    // Inseln
+    // Inseln: echte Küstenlinie (falls vorhanden), sonst Kreis
     for (const island of this.world.islands) {
+      const outline = this.outline(island);
+      if (outline.length) {
+        c.lineJoin = 'round';
+        c.beginPath();
+        outline.forEach(([x, z], i) => {
+          const [mx, my] = toMap(x, z);
+          if (i === 0) c.moveTo(mx, my);
+          else c.lineTo(mx, my);
+        });
+        c.closePath();
+        c.strokeStyle = 'rgba(255,255,255,0.22)';
+        c.lineWidth = 22 * k;
+        c.stroke();
+        c.fillStyle = island.def.mapColor;
+        c.fill();
+        // Straßen und Wege
+        c.lineCap = 'round';
+        for (const r of this.roads(island)) {
+          c.strokeStyle = r.path ? 'rgba(214,176,120,0.9)' : '#f4efe4';
+          c.lineWidth = Math.max(r.path ? 1 : 1.5 * this.dpr, r.width * k * (r.path ? 0.6 : 0.8));
+          c.beginPath();
+          r.pts.forEach(([x, z], i) => {
+            const [mx, my] = toMap(x, z);
+            if (i === 0) c.moveTo(mx, my);
+            else c.lineTo(mx, my);
+          });
+          if (r.loop) c.closePath();
+          c.stroke();
+        }
+        continue;
+      }
       const [x, y] = toMap(island.center.x, island.center.z);
       c.fillStyle = 'rgba(255,255,255,0.18)';
       c.beginPath();

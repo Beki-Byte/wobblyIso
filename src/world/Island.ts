@@ -2,7 +2,9 @@ import * as THREE from 'three';
 import { AssetManager, type LoadedModel } from '../assets/AssetManager';
 import { mergeStatic } from '../assets/StaticBatch';
 import { Groups, groups, RAPIER, type Physics } from '../core/Physics';
-import type { IslandDefinition, PropCollider } from './islands/IslandDefinition';
+import type { IslandDefinition, PropCollider, PropPlacement } from './islands/IslandDefinition';
+import { buildTerrain, buildTerrainProxy } from './terrain/TerrainBuilder';
+import { TerrainModel } from './terrain/TerrainModel';
 
 export type IslandState = 'unloaded' | 'loading' | 'loaded';
 
@@ -22,6 +24,11 @@ export class Island {
   state: IslandState = 'unloaded';
   isPlaceholder = false;
   private proxyLoaded = false;
+  /** Datengetriebene Landschaft (falls die Insel eine hat) */
+  readonly terrain: TerrainModel | null;
+  private heightfield: { desc: RAPIER.ColliderDesc; center: THREE.Vector3 } | null = null;
+  private readonly inv = new THREE.Matrix4();
+  private readonly tmpL = new THREE.Vector3();
 
   constructor(
     readonly def: IslandDefinition,
@@ -32,12 +39,54 @@ export class Island {
     this.root.position.copy(center);
     this.root.rotation.y = THREE.MathUtils.degToRad(headingDeg);
     this.root.add(this.full, this.proxy);
+    this.root.updateMatrixWorld();
+    this.inv.copy(this.root.matrixWorld).invert();
+    this.terrain = def.terrain ? new TerrainModel(def.terrain) : null;
   }
 
-  /** Lokale Insel-Koordinate → Welt */
+  /** Lokale Insel-Koordinate → Welt. Bei Inseln mit Landschaft ist y die Höhe über dem Boden. */
   toWorld(local: [number, number, number], out = new THREE.Vector3()): THREE.Vector3 {
     this.root.updateMatrixWorld();
-    return out.set(...local).applyMatrix4(this.root.matrixWorld);
+    const y = this.terrain ? this.terrain.height(local[0], local[2]) + local[1] : local[1];
+    return out.set(local[0], y, local[2]).applyMatrix4(this.root.matrixWorld);
+  }
+
+  /** Welt → lokale Insel-Koordinate */
+  toLocal(p: THREE.Vector3, out = new THREE.Vector3()): THREE.Vector3 {
+    return out.copy(p).applyMatrix4(this.inv);
+  }
+
+  /** Größe für Karte und Wellenberuhigung */
+  get extent(): number {
+    return this.terrain ? this.terrain.extent : this.def.radius;
+  }
+
+  /** Küstenlinie in Weltkoordinaten (für die Minikarte) */
+  outlineWorld(step = 3): [number, number][] {
+    if (!this.terrain) return [];
+    const v = new THREE.Vector3();
+    const out: [number, number][] = [];
+    for (let i = 0; i < this.terrain.coast.length; i += step) {
+      const [x, z] = this.terrain.coast[i];
+      v.set(x, 0, z).applyMatrix4(this.root.matrixWorld);
+      out.push([v.x, v.z]);
+    }
+    return out;
+  }
+
+  /** Straßen in Weltkoordinaten (für die Minikarte) */
+  roadsWorld(): { width: number; pts: [number, number][]; loop: boolean; path: boolean }[] {
+    if (!this.terrain) return [];
+    const v = new THREE.Vector3();
+    return this.terrain.roads.map((r) => ({
+      width: r.width + r.sidewalk * 2,
+      loop: r.def.loop ?? false,
+      path: r.def.kind === 'path',
+      pts: r.pts.filter((_, i) => i % 3 === 0 || i === r.pts.length - 1).map((p) => {
+        v.set(p.x, 0, p.z).applyMatrix4(this.root.matrixWorld);
+        return [v.x, v.z] as [number, number];
+      }),
+    }));
   }
 
   get headingRad(): number {
@@ -46,6 +95,13 @@ export class Island {
 
   /** Entfernung eines Punktes zum Inselrand (negativ = auf der Insel) */
   edgeDistance(p: THREE.Vector3): number {
+    if (this.terrain) {
+      const l = this.toLocal(p, this.tmpL);
+      // weit draußen genügt eine grobe Schätzung (spart Rechenzeit)
+      const far = Math.hypot(l.x - (this.terrain.minX + this.terrain.maxX) / 2, l.z - (this.terrain.minZ + this.terrain.maxZ) / 2) - this.terrain.extent - this.terrain.def.margin;
+      if (far > 150) return far;
+      return -this.terrain.coastDistance(l.x, l.z);
+    }
     return Math.hypot(p.x - this.center.x, p.z - this.center.z) - this.def.radius;
   }
 
@@ -55,6 +111,8 @@ export class Island {
     if (this.def.proxyAsset && assets.has(this.def.proxyAsset)) {
       const m = await assets.get(this.def.proxyAsset);
       this.proxy.add(m.scene);
+    } else if (this.terrain) {
+      this.proxy.add(buildTerrainProxy(this.terrain));
     } else {
       // Ohne Fernmodell: schlichte Silhouette, damit man die Insel am Horizont sieht
       const sil = new THREE.Mesh(
@@ -71,15 +129,17 @@ export class Island {
     if (this.state !== 'unloaded') return;
     this.state = 'loading';
     if (!this.full.children.length) {
-      const terrain = await assets.get(this.def.terrainAsset);
-      if (terrain.isPlaceholder && this.def.buildGraybox) {
-        this.def.buildGraybox(this.full);
-        this.isPlaceholder = true;
+      if (this.terrain && !assets.has(this.def.terrainAsset)) {
+        // Landschaft aus den Inseldaten erzeugen
+        const built = await buildTerrain(this.terrain);
+        this.full.add(built.group, built.roads);
+        this.heightfield = built.heightfield;
+        await this.buildProps(assets);
       } else {
-        this.full.add(terrain.scene);
+        await this.buildClassic(assets);
       }
-      await this.buildProps(assets);
     }
+
     // Kollision: bevorzugt COL_-Meshes, sonst sichtbare Geometrie
     let hasCol = false;
     this.full.traverse((o) => {
@@ -94,6 +154,10 @@ export class Island {
       return hasCol ? AssetManager.isColliderNode(m) : true;
     });
     for (const desc of this.propColliders) physics.world.createCollider(desc, this.body);
+    if (this.heightfield) {
+      const c = this.heightfield.center.clone().applyMatrix4(this.root.matrixWorld);
+      physics.world.createCollider(this.heightfield.desc.setTranslation(c.x, c.y, c.z).setRotation(this.root.quaternion), this.body);
+    }
     this.full.visible = true;
     this.proxy.visible = false;
     this.state = 'loaded';
@@ -103,8 +167,28 @@ export class Island {
    * Props laden, Kollisionsformen ableiten, dann alles zu wenigen Meshes zusammenfassen.
    * Die Kollision wird VOR dem Zusammenfassen aus den Einzelmodellen berechnet.
    */
+  /** Bisheriger Weg: GLB-Gelände oder Graubox-Testgelände */
+  private async buildClassic(assets: AssetManager): Promise<void> {
+    const terrain = await assets.get(this.def.terrainAsset);
+    if (terrain.isPlaceholder && this.def.buildGraybox) {
+      this.def.buildGraybox(this.full);
+      this.isPlaceholder = true;
+    } else {
+      this.full.add(terrain.scene);
+    }
+    await this.buildProps(assets);
+  }
+
+  /** Props der Insel (bei Landschaft aus Daten erzeugt, y = Höhe über dem Boden) */
+  propList(): PropPlacement[] {
+    const p = this.def.props;
+    if (!p) return [];
+    if (typeof p === 'function') return this.terrain ? p(this.terrain) : [];
+    return p;
+  }
+
   private async buildProps(assets: AssetManager): Promise<void> {
-    const props = this.def.props ?? [];
+    const props = this.propList();
     if (!props.length) return;
     const group = new THREE.Group();
     group.name = 'props';
@@ -113,16 +197,51 @@ export class Island {
     props.forEach((p, i) => {
       const s = models[i].scene;
       s.position.set(...p.position);
+      if (this.terrain) s.position.y += this.terrain.height(p.position[0], p.position[2]);
       s.rotation.y = THREE.MathUtils.degToRad(p.heading ?? 0);
       if (p.scale) s.scale.setScalar(p.scale);
       group.add(s);
     });
     this.root.updateWorldMatrix(true, true);
     props.forEach((p, i) => this.propColliders.push(...colliderFor(models[i].scene, p.collider ?? 'mesh')));
-    const batch = mergeStatic(group);
-    batch.userData.collider = 'none';
+    // Kleinkram (Gras, Blumen, Büsche) getrennt zusammenfassen – wird nur in der Nähe gezeichnet
+    const small = new THREE.Group();
+    props.forEach((p, i) => {
+      if (SMALL.test(p.asset)) small.add(models[i].scene);
+    });
     this.full.remove(group);
-    this.full.add(batch);
+    const big = mergeStatic(group, this.terrain ? 80 : Infinity);
+    big.userData.collider = 'none';
+    big.children.forEach((m) => (m.userData.drawDistance = 430));
+    this.full.add(big);
+    if (small.children.length) {
+      this.full.add(small);
+      const near = mergeStatic(small, this.terrain ? 60 : Infinity);
+      this.full.remove(small);
+      near.userData.collider = 'none';
+      near.children.forEach((m) => {
+        m.userData.drawDistance = 120;
+        (m as THREE.Mesh).castShadow = false;
+      });
+      this.full.add(near);
+    }
+    this.cullables = [];
+    this.full.traverse((o) => {
+      if (o.userData.drawDistance && (o as THREE.Mesh).isMesh) this.cullables.push(o as THREE.Mesh);
+    });
+  }
+
+  private cullables: THREE.Mesh[] = [];
+  private readonly cullTmp = new THREE.Vector3();
+
+  /** Weit entfernte Teile ausblenden (Nebel verdeckt sie ohnehin) – spart auf dem Handy viel */
+  updateVisibility(camera: THREE.Vector3): void {
+    if (this.state !== 'loaded') return;
+    for (const m of this.cullables) {
+      const bs = m.geometry.boundingSphere!;
+      this.cullTmp.copy(bs.center).applyMatrix4(this.root.matrixWorld);
+      m.visible = this.cullTmp.distanceTo(camera) - bs.radius < m.userData.drawDistance;
+    }
   }
 
   unload(physics: Physics): void {
@@ -137,6 +256,8 @@ export class Island {
 }
 
 const WORLD_GROUPS = groups(Groups.WORLD, 0xffff);
+/** Kleine Deko ohne Kollision, die nur in der Nähe gezeichnet wird */
+const SMALL = /flower|grass|bush|campfire/;
 
 /** Kollisionsformen eines platzierten Props in Weltkoordinaten (die Insel bewegt sich nie). */
 function colliderFor(obj: THREE.Object3D, kind: PropCollider): RAPIER.ColliderDesc[] {

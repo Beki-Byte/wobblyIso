@@ -242,7 +242,16 @@
       "metalness": 0,
       "roughness": 0.6,
       "source": "https://kenney.nl/assets/nature-kit",
-      "srgbColors": true
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33"
+      }
     },
     "prop.nature.palm-detailed": {
       "file": "models/kenney/nature/tree_palmDetailedTall.glb",
@@ -252,7 +261,16 @@
       "metalness": 0,
       "roughness": 0.6,
       "source": "https://kenney.nl/assets/nature-kit",
-      "srgbColors": true
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33"
+      }
     },
     "prop.nature.palm-bend": {
       "file": "models/kenney/nature/tree_palmBend.glb",
@@ -262,7 +280,16 @@
       "metalness": 0,
       "roughness": 0.6,
       "source": "https://kenney.nl/assets/nature-kit",
-      "srgbColors": true
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33"
+      }
     },
     "prop.nature.palm-short": {
       "file": "models/kenney/nature/tree_palmShort.glb",
@@ -272,7 +299,16 @@
       "metalness": 0,
       "roughness": 0.6,
       "source": "https://kenney.nl/assets/nature-kit",
-      "srgbColors": true
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33"
+      }
     },
     "prop.nature.tree-round": {
       "file": "models/kenney/nature/tree_default.glb",
@@ -282,7 +318,16 @@
       "metalness": 0,
       "roughness": 0.6,
       "source": "https://kenney.nl/assets/nature-kit",
-      "srgbColors": true
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33"
+      }
     },
     "prop.nature.tree-oak": {
       "file": "models/kenney/nature/tree_oak.glb",
@@ -292,7 +337,16 @@
       "metalness": 0,
       "roughness": 0.6,
       "source": "https://kenney.nl/assets/nature-kit",
-      "srgbColors": true
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33"
+      }
     },
     "prop.nature.tree-detailed": {
       "file": "models/kenney/nature/tree_detailed.glb",
@@ -302,7 +356,16 @@
       "metalness": 0,
       "roughness": 0.6,
       "source": "https://kenney.nl/assets/nature-kit",
-      "srgbColors": true
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33"
+      }
     },
     "prop.nature.tree-fat": {
       "file": "models/kenney/nature/tree_fat.glb",
@@ -312,7 +375,16 @@
       "metalness": 0,
       "roughness": 0.6,
       "source": "https://kenney.nl/assets/nature-kit",
-      "srgbColors": true
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33"
+      }
     },
     "prop.nature.rock-a": {
       "file": "models/kenney/nature/rock_largeA.glb",
@@ -322,7 +394,16 @@
       "metalness": 0,
       "roughness": 0.6,
       "source": "https://kenney.nl/assets/nature-kit",
-      "srgbColors": true
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33"
+      }
     },
     "prop.nature.rock-b": {
       "file": "models/kenney/nature/rock_largeB.glb",
@@ -332,7 +413,16 @@
       "metalness": 0,
       "roughness": 0.6,
       "source": "https://kenney.nl/assets/nature-kit",
-      "srgbColors": true
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33"
+      }
     },
     "prop.nature.rock-d": {
       "file": "models/kenney/nature/rock_largeD.glb",
@@ -342,7 +432,16 @@
       "metalness": 0,
       "roughness": 0.6,
       "source": "https://kenney.nl/assets/nature-kit",
-      "srgbColors": true
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33"
+      }
     },
     "prop.nature.rock-f": {
       "file": "models/kenney/nature/rock_largeF.glb",
@@ -352,7 +451,16 @@
       "metalness": 0,
       "roughness": 0.6,
       "source": "https://kenney.nl/assets/nature-kit",
-      "srgbColors": true
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33"
+      }
     },
     "prop.nature.rock-tall-a": {
       "file": "models/kenney/nature/rock_tallA.glb",
@@ -362,7 +470,16 @@
       "metalness": 0,
       "roughness": 0.6,
       "source": "https://kenney.nl/assets/nature-kit",
-      "srgbColors": true
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33"
+      }
     },
     "prop.nature.rock-tall-b": {
       "file": "models/kenney/nature/rock_tallB.glb",
@@ -372,7 +489,16 @@
       "metalness": 0,
       "roughness": 0.6,
       "source": "https://kenney.nl/assets/nature-kit",
-      "srgbColors": true
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33"
+      }
     },
     "prop.nature.bush-detailed": {
       "file": "models/kenney/nature/plant_bushDetailed.glb",
@@ -382,7 +508,16 @@
       "metalness": 0,
       "roughness": 0.6,
       "source": "https://kenney.nl/assets/nature-kit",
-      "srgbColors": true
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33"
+      }
     },
     "prop.nature.bush-large": {
       "file": "models/kenney/nature/plant_bushLarge.glb",
@@ -392,7 +527,16 @@
       "metalness": 0,
       "roughness": 0.6,
       "source": "https://kenney.nl/assets/nature-kit",
-      "srgbColors": true
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33"
+      }
     },
     "prop.nature.grass": {
       "file": "models/kenney/nature/grass_large.glb",
@@ -402,7 +546,16 @@
       "metalness": 0,
       "roughness": 0.6,
       "source": "https://kenney.nl/assets/nature-kit",
-      "srgbColors": true
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33"
+      }
     },
     "prop.nature.flower-red": {
       "file": "models/kenney/nature/flower_redA.glb",
@@ -412,7 +565,16 @@
       "metalness": 0,
       "roughness": 0.6,
       "source": "https://kenney.nl/assets/nature-kit",
-      "srgbColors": true
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33"
+      }
     },
     "prop.nature.flower-yellow": {
       "file": "models/kenney/nature/flower_yellowA.glb",
@@ -422,7 +584,16 @@
       "metalness": 0,
       "roughness": 0.6,
       "source": "https://kenney.nl/assets/nature-kit",
-      "srgbColors": true
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33"
+      }
     },
     "prop.nature.flower-purple": {
       "file": "models/kenney/nature/flower_purpleA.glb",
@@ -432,7 +603,16 @@
       "metalness": 0,
       "roughness": 0.6,
       "source": "https://kenney.nl/assets/nature-kit",
-      "srgbColors": true
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33"
+      }
     },
     "prop.nature.log": {
       "file": "models/kenney/nature/log_large.glb",
@@ -442,7 +622,16 @@
       "metalness": 0,
       "roughness": 0.6,
       "source": "https://kenney.nl/assets/nature-kit",
-      "srgbColors": true
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33"
+      }
     },
     "prop.nature.tent": {
       "file": "models/kenney/nature/tent_detailedOpen.glb",
@@ -452,7 +641,16 @@
       "metalness": 0,
       "roughness": 0.6,
       "source": "https://kenney.nl/assets/nature-kit",
-      "srgbColors": true
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33"
+      }
     },
     "prop.nature.campfire": {
       "file": "models/kenney/nature/campfire_stones.glb",
@@ -462,7 +660,16 @@
       "metalness": 0,
       "roughness": 0.6,
       "source": "https://kenney.nl/assets/nature-kit",
-      "srgbColors": true
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33"
+      }
     },
     "prop.nature.sign": {
       "file": "models/kenney/nature/sign.glb",
@@ -472,7 +679,16 @@
       "metalness": 0,
       "roughness": 0.6,
       "source": "https://kenney.nl/assets/nature-kit",
-      "srgbColors": true
+      "srgbColors": true,
+      "colors": {
+        "leafsGreen": "#3e8f45",
+        "grass": "#4a9a48",
+        "woodBark": "#7d5639",
+        "dirt": "#8f7458",
+        "stone": "#c4c9c9",
+        "wood": "#7d5639",
+        "woodDark": "#6a4a33"
+      }
     },
     "vehicle.boat.small": {
       "file": "models/kenney/watercraft/boat-speed-a.glb",

@@ -42,7 +42,15 @@ export class World {
       const island = new Island(idef, new THREE.Vector3(...p.position), p.heading ?? 0);
       this.islands.push(island);
       scene.add(island.root);
-      this.waves.calmZones.push({ x: p.position[0], z: p.position[2], radius: idef.radius });
+      if (island.terrain) {
+        // mehrere Kreise entlang der echten Landfläche (größte zuerst)
+        for (const c of island.terrain.calmCircles(5)) {
+          const w = new THREE.Vector3(c.x, 0, c.z).applyMatrix4(island.root.matrixWorld);
+          this.waves.calmZones.push({ x: w.x, z: w.z, radius: c.r });
+        }
+      } else {
+        this.waves.calmZones.push({ x: p.position[0], z: p.position[2], radius: idef.radius });
+      }
       for (const lz of idef.landingZones ?? []) {
         island.root.updateMatrixWorld();
         this.landingZones.push({ def: lz, ownerName: idef.name, ownerMatrix: () => island.root.matrixWorld });
@@ -166,8 +174,15 @@ export class World {
     return over;
   }
 
-  update(dt: number, focus: THREE.Vector3): void {
+  private cullTimer = 0;
+
+  update(dt: number, focus: THREE.Vector3, camera?: THREE.Vector3): void {
     this.waves.update(dt);
     this.ocean.update(focus);
+    this.cullTimer -= dt;
+    if (camera && this.cullTimer <= 0) {
+      this.cullTimer = 0.25;
+      for (const i of this.islands) i.updateVisibility(camera);
+    }
   }
 }

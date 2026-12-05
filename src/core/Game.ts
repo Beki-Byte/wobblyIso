@@ -65,7 +65,8 @@ export class Game {
     this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
-    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    // Neutral erhält die kräftigen Cartoon-Farben besser als ACES (das helle Töne entsättigt)
+    this.renderer.toneMapping = THREE.NeutralToneMapping;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     container.appendChild(this.renderer.domElement);
     addEventListener('resize', () => this.resize());
@@ -257,7 +258,7 @@ export class Game {
 
     const focus = this.driving ? this.driving.position : this.player.position;
     this.world.updateStreaming(dt, [focus]);
-    this.world.update(dt, focus);
+    this.world.update(dt, focus, this.camera.position);
     this.jobs.update(dt, this.elapsed);
     this.cam.update(dt);
     this.env.follow(focus);

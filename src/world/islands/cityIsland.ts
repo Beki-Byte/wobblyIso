@@ -1,84 +1,253 @@
-import * as THREE from 'three';
+import type { TerrainDef, V2 } from '../terrain/TerrainDef';
+import type { TerrainModel } from '../terrain/TerrainModel';
 import type { IslandDefinition, PropPlacement } from './IslandDefinition';
-import { GB, gbMesh, islandBase } from './graybox';
-import { scatter } from './scatter';
+import { rng, scatterTerrain } from './scatter';
 
-const TOP = 1.5;
+/*
+ * Stadtinsel (Startinsel), ca. 560 × 440 m.
+ *
+ *              Nordküste (Steilküste im Westen)
+ *     Aussichtshügel ▲      Wohngebiet Nord      Wohngebiet Nordost
+ *       mit Wald           ┌──── Ring ────┐            │
+ *   Wohngebiet West ───────┤  Marktplatz  ├──── Kreisverkehr ── Hauptstraße ══ Brücke → Hafen
+ *                          └──────────────┘    Paketlager   Stadtpark
+ *        Badebucht (Strand) ~~~ Promenade ~~~ Südstrand
+ *
+ * Koordinaten lokal: x = Osten, z = Süden (−z = Norden). Höhen in den Daten = über dem Boden.
+ */
+
 const HOUSES = 'abcdefghijklmnopqrstu'.split('').map((c) => `prop.city.house-${c}`);
 
-/** Häuserblöcke im Straßenraster (28 m), Platz in der Mitte und Zufahrt zur Brücke bleiben frei. */
-function cityBlocks(): { x: number; z: number }[] {
-  const out: { x: number; z: number }[] = [];
-  for (let gx = -2; gx <= 2; gx++)
-    for (let gz = -2; gz <= 2; gz++) {
-      if (gx === 0 && gz === 0) continue;
-      if (gx === 2 && gz === 0) continue;
-      const x = gx * 28;
-      const z = gz * 28;
-      if (Math.hypot(x, z) > 78) continue;
-      out.push({ x, z });
-    }
-  return out;
+/** Kreis als Straßenpunkte (Kreisverkehr) */
+function circle(cx: number, cz: number, r: number, n = 28): [number, number][] {
+  return Array.from({ length: n }, (_, i) => [cx + Math.cos((i / n) * Math.PI * 2) * r, cz + Math.sin((i / n) * Math.PI * 2) * r]);
 }
 
-/** Je Block ein Haus mit der Vorderseite zum Marktplatz, dazu zwei Bäume an den Ecken. */
-function cityProps(): PropPlacement[] {
+const PLAZA: V2[] = [
+  [-28, -52],
+  [28, -52],
+  [30, -2],
+  [-30, -2],
+];
+const PARK: V2[] = [
+  [168, 28],
+  [236, 32],
+  [234, 84],
+  [204, 124],
+  [168, 132],
+];
+const DEPOT: V2[] = [
+  [174, -54],
+  [232, -54],
+  [232, -14],
+  [174, -14],
+];
+const FOREST: V2[] = [
+  [-266, -80],
+  [-196, -74],
+  [-140, -84],
+  [-118, -120],
+  [-140, -172],
+  [-190, -196],
+  [-240, -170],
+  [-270, -120],
+];
+const SUMMIT: V2[] = [
+  [-196, -158],
+  [-176, -158],
+  [-176, -138],
+  [-196, -138],
+];
+
+const terrain: TerrainDef = {
+  seed: 1312,
+  cell: 2.5,
+  margin: 80,
+  land: 3,
+  beach: 9,
+  coastNoise: 5,
+  noise: { amp: 1.4, scale: 95 },
+  coast: [
+    [284, 16],
+    [272, 56],
+    [242, 96],
+    [210, 142],
+    [160, 176],
+    [110, 200],
+    [60, 213],
+    [10, 206],
+    [-28, 188],
+    [-56, 156],
+    [-98, 140],
+    [-140, 154],
+    [-172, 186],
+    [-216, 176],
+    [-256, 140],
+    [-279, 90],
+    [-272, 40],
+    [-282, -10],
+    [-272, -62],
+    [-246, -112],
+    [-216, -162],
+    [-170, -198],
+    [-120, -216],
+    [-60, -222],
+    [0, -213],
+    [50, -219],
+    [106, -206],
+    [152, -182],
+    [196, -150],
+    [232, -110],
+    [256, -70],
+    [270, -34],
+    [284, -12],
+  ],
+  shore: [
+    { x: -100, z: 168, r: 95, beach: 34 }, // Badebucht
+    { x: 60, z: 214, r: 85, beach: 22 }, // Südstrand
+    { x: -225, z: -165, r: 90, cliff: 0.9 }, // Steilküste am Hügel
+    { x: -70, z: -222, r: 60, cliff: 0.55 },
+    { x: 270, z: 2, r: 40, beach: 5 }, // Brückenkopf
+  ],
+  hills: [
+    { x: -188, z: -148, rx: 82, rz: 66, height: 24, rot: 25 }, // Aussichtshügel
+    { x: 70, z: -160, rx: 75, rz: 50, height: 7 }, // sanfter Nordhang
+    { x: 205, z: 80, rx: 40, rz: 35, height: 3.5 }, // Parkhügel
+    { x: -235, z: 80, rx: 45, rz: 60, height: 5 },
+  ],
+  areas: [
+    { id: 'plaza', polygon: PLAZA, surface: 'plaza', flatten: true, blend: 8 },
+    { id: 'park', polygon: PARK, surface: 'park' },
+    { id: 'depot', polygon: DEPOT, surface: 'paving', flatten: true, blend: 8 },
+    { id: 'forest', polygon: FOREST, surface: 'forest' },
+    { id: 'summit', polygon: SUMMIT, surface: 'paving', flatten: true, blend: 6 },
+  ],
+  roads: [
+    // Hauptstraße West → Zentrum → Kreisverkehr → Brücke
+    { id: 'main-w', kind: 'avenue', points: [[-256, 8], [-170, 8], [-90, 8]], plots: 'houses', trees: true },
+    { id: 'main-c', kind: 'avenue', points: [[-90, 8], [0, 8], [90, 8]], plots: 'shops', trees: true },
+    { id: 'main-e1', kind: 'avenue', points: [[90, 8], [134, 8]], trees: true },
+    { id: 'main-e2', kind: 'avenue', points: [[166, 8], [220, 8], [270, 8, 2.8]], trees: true },
+    // Marktstraße Süd (Geschäfte) bis zur Promenade, Nord ab dem Marktplatz
+    { id: 'south', kind: 'street', points: [[0, 8], [0, 60], [4, 110], [10, 176]], plots: 'shops', trees: true },
+    { id: 'north', kind: 'street', points: [[0, -52], [0, -110], [-6, -160], [-10, -192]], plots: 'houses' },
+    // Ring um das Zentrum
+    { id: 'ring', kind: 'street', loop: true, points: [[-90, -110], [90, -110], [90, 100], [-90, 100]], plots: 'houses' },
+    { id: 'roundabout', kind: 'street', loop: true, points: circle(150, 8, 16) },
+    // Zentrum: Querstraßen mit Geschäften (kleinere Blöcke rund um den Marktplatz)
+    { id: 'c-n', kind: 'street', points: [[-90, -78], [0, -78], [90, -78]], plots: 'shops', trees: true },
+    { id: 'c-s', kind: 'street', points: [[-90, 55], [0, 55], [90, 55]], plots: 'shops', trees: true },
+    { id: 'c-w', kind: 'street', points: [[-46, -110], [-46, -78], [-46, 8], [-46, 55], [-46, 100]], plots: 'shops' },
+    { id: 'c-e', kind: 'street', points: [[46, -110], [46, -78], [46, 8], [46, 55], [46, 100]], plots: 'shops' },
+    // Wohngebiet West
+    { id: 'west-d', kind: 'street', points: [[-130, -55], [-130, 8], [-130, 70], [-130, 118]], plots: 'houses' },
+    { id: 'west-e', kind: 'street', points: [[-212, -55], [-212, 8], [-212, 70], [-212, 118]], plots: 'houses' },
+    { id: 'west-a', kind: 'street', points: [[-170, -58], [-170, 8], [-170, 122]], plots: 'houses' },
+    { id: 'west-b', kind: 'street', points: [[-90, -55], [-170, -58], [-246, -55]], plots: 'houses' },
+    { id: 'west-c', kind: 'street', points: [[-90, 70], [-170, 70], [-244, 70]], plots: 'houses' },
+    // Wohngebiet Nord / Nordost
+    { id: 'n-b', kind: 'street', points: [[-6, -160], [60, -160], [118, -150], [150, -150]], plots: 'houses' },
+    { id: 'n-c', kind: 'street', points: [[-90, -110], [-90, -150], [-6, -160]], plots: 'houses' },
+    { id: 'n-d', kind: 'street', points: [[90, -110], [96, -153]], plots: 'houses' },
+    { id: 'ne-c', kind: 'street', points: [[150, -110], [210, -110], [236, -96]], plots: 'houses' },
+    { id: 'ne-a', kind: 'street', points: [[150, -8], [150, -70], [150, -150]], plots: 'houses' },
+    { id: 'ne-b', kind: 'street', points: [[90, -70], [150, -70], [238, -70]], plots: 'houses' },
+    // Südost bis zum Park
+    { id: 'se-a', kind: 'street', points: [[150, 24], [150, 90], [140, 150]], plots: 'houses' },
+    // Uferpromenade an Badebucht und Südstrand
+    { id: 'promenade', kind: 'promenade', points: [[140, 160], [100, 180], [60, 190], [10, 178], [-30, 160], [-70, 132], [-110, 122], [-128, 124]] },
+    // Wanderweg auf den Aussichtshügel
+    { id: 'hill-trail', kind: 'path', points: [[-170, -58], [-152, -82], [-146, -112], [-166, -130], [-198, -124], [-210, -140], [-190, -150]] },
+    // Parkwege
+    { id: 'park-loop', kind: 'path', loop: true, points: [[178, 44], [222, 46], [222, 84], [198, 112], [176, 104]] },
+    { id: 'park-in', kind: 'path', points: [[150, 60], [178, 64]] },
+    { id: 'beach-path', kind: 'path', points: [[-110, 122], [-120, 150], [-110, 172]] },
+  ],
+};
+
+function cityProps(t: TerrainModel): PropPlacement[] {
+  const rand = rng(77);
   const props: PropPlacement[] = [];
-  let i = 0;
-  for (const b of cityBlocks()) {
-    const heading = Math.abs(b.z) >= Math.abs(b.x) ? (b.z > 0 ? 180 : 0) : b.x > 0 ? 270 : 90;
-    props.push({ asset: HOUSES[i++ % HOUSES.length], position: [b.x, TOP, b.z], heading, collider: 'mesh' });
-    props.push({ asset: 'prop.city.tree-large', position: [b.x - 8, TOP, b.z + 8], heading: i * 37, collider: 'trunk' });
-    props.push({ asset: 'prop.city.tree-small', position: [b.x + 8, TOP, b.z - 8], heading: i * 53, collider: 'trunk' });
+  // Häuser auf den Grundstücken (Vorderseite zur Straße)
+  for (const p of t.plots) {
+    props.push({ asset: HOUSES[Math.floor(rand() * HOUSES.length)], position: [p.x, -0.05, p.z], heading: p.heading, scale: p.kind === 'shops' ? 0.9 : 1, collider: 'mesh' });
   }
-  // Marktplatz: Pflanzkübel im Kreis
+  // Gartenzaun an der Rückseite der Wohnhäuser (macht die Grundstücke lesbar)
+  for (const p of t.plots) {
+    if (p.kind !== 'houses' || rand() < 0.35) continue;
+    for (const u of [-4.2, 4.2]) {
+      const [bx, bz] = t.plotPoint(p, u, -p.d / 2 - 0.3);
+      props.push({ asset: 'prop.city.fence-4', position: [bx, -0.02, bz], heading: p.heading, scale: 0.55, collider: 'box' });
+    }
+  }
+  // Alleebäume am Gehwegrand
+  for (const road of t.roads) {
+    if (!road.def.trees) continue;
+    for (let i = 4; i < road.pts.length - 2; i += 8) {
+      const a = road.pts[i];
+      const b = road.pts[i + 1];
+      const l = Math.hypot(b.x - a.x, b.z - a.z) || 1;
+      for (const side of [-1, 1]) {
+        const x = a.x + (-(b.z - a.z) / l) * side * (road.half - 0.7);
+        const z = a.z + ((b.x - a.x) / l) * side * (road.half - 0.7);
+        if (t.roadHits(x, z, 10, road).some((h) => h.dist < h.road.half + 2)) continue;
+        if (t.areaAt(x, z, 1)?.def.surface === 'plaza') continue;
+        props.push({ asset: i % 16 === 4 ? 'prop.nature.tree-oak' : 'prop.nature.tree-round', position: [x, 0.1, z], heading: rand() * 360, scale: 0.8 + rand() * 0.2, collider: 'trunk' });
+      }
+    }
+  }
+  // Marktplatz: Baumreihen an den Seiten, Beete und Pflanzkübel in der Mitte
+  for (const x of [-24, 24]) for (let z = -46; z <= -8; z += 9.5) props.push({ asset: 'prop.nature.tree-detailed', position: [x, 0.02, z], heading: rand() * 360, scale: 0.9, collider: 'trunk' });
   for (let k = 0; k < 8; k++) {
     const a = (k / 8) * Math.PI * 2 + Math.PI / 8;
-    props.push({ asset: 'prop.city.planter', position: [Math.cos(a) * 9, TOP, Math.sin(a) * 9], heading: (-a * 180) / Math.PI, collider: 'box' });
+    props.push({ asset: 'prop.city.planter', position: [Math.cos(a) * 9, 0.02, -28 + Math.sin(a) * 9], heading: 90 - (a * 180) / Math.PI, collider: 'box' });
   }
-  // Grünstreifen am Inselrand
-  props.push(
-    ...scatter({
-      seed: 11,
-      count: 40,
-      assets: ['prop.nature.tree-round', 'prop.nature.tree-oak', 'prop.nature.tree-fat', 'prop.nature.bush-detailed'],
-      rMin: 80,
-      rMax: 92,
-      height: () => TOP,
-      collider: 'trunk',
-      avoid: [{ x: 90, z: 20, r: 14 }],
-    }),
-  );
+  for (const [x, z] of [[-12, -44], [12, -44], [-12, -12], [12, -12]] as const) {
+    props.push({ asset: 'prop.nature.bush-detailed', position: [x, 0.02, z], heading: rand() * 360, scale: 1.2, collider: 'none' });
+    for (let f = 0; f < 5; f++) props.push({ asset: ['prop.nature.flower-red', 'prop.nature.flower-yellow', 'prop.nature.flower-purple'][f % 3], position: [x + (rand() - 0.5) * 4, 0.02, z + (rand() - 0.5) * 3], heading: rand() * 360, collider: 'none' });
+  }
+  // Wald am Aussichtshügel
+  props.push(...scatterTerrain(t, { seed: 5, count: 150, within: FOREST, assets: ['prop.nature.tree-oak', 'prop.nature.tree-detailed', 'prop.nature.tree-round', 'prop.nature.tree-fat'], collider: 'trunk', scale: [0.9, 1.4], spacing: 7, maxSlope: 0.4 }));
+  props.push(...scatterTerrain(t, { seed: 6, count: 40, within: FOREST, assets: ['prop.nature.bush-detailed', 'prop.nature.bush-large', 'prop.nature.rock-tall-a', 'prop.nature.rock-b'], collider: 'none', spacing: 5, maxSlope: 0.6 }));
+  // Aussichtspunkt
+  props.push({ asset: 'prop.nature.sign', position: [-180, 0, -142], heading: 135, collider: 'box' });
+  props.push({ asset: 'prop.nature.log', position: [-190, 0, -145], heading: 20, collider: 'box' });
+  props.push({ asset: 'prop.nature.sign', position: [-166, 0, -64], heading: 180, collider: 'box' });
+  // Stadtpark
+  props.push(...scatterTerrain(t, { seed: 9, count: 26, within: PARK, assets: ['prop.nature.tree-round', 'prop.nature.tree-oak', 'prop.nature.tree-fat'], collider: 'trunk', spacing: 9, road: 3 }));
+  props.push(...scatterTerrain(t, { seed: 10, count: 40, within: PARK, assets: ['prop.nature.flower-red', 'prop.nature.flower-yellow', 'prop.nature.flower-purple', 'prop.nature.bush-detailed', 'prop.nature.grass'], collider: 'none', spacing: 3, road: 1 }));
+  // Paketlager: Container und Frachtgut auf der gepflasterten Fläche
+  for (let i = 0; i < 6; i++) props.push({ asset: `prop.harbor.container-${'abc'[i % 3]}`, position: [214 + (i % 3) * 3.6, 0, -46 + Math.floor(i / 3) * 0.01], heading: 0, collider: 'box' });
+  props.push({ asset: 'prop.harbor.container-b', position: [217.6, 2.42, -46], heading: 0, collider: 'box' });
+  props.push({ asset: 'prop.harbor.cargo-pile-a', position: [186, 0, -44], heading: 90, collider: 'mesh' });
+  props.push({ asset: 'prop.harbor.cargo-pile-b', position: [190, 0, -22], heading: 0, collider: 'mesh' });
+  // Grün in der ganzen Stadt (Gärten, Ränder, Küste) – meidet Straßen und Grundstücke
+  props.push(...scatterTerrain(t, { seed: 21, count: 140, within: [-280, -220, 285, 215], assets: ['prop.nature.tree-round', 'prop.nature.tree-oak', 'prop.nature.tree-detailed', 'prop.nature.bush-large'], collider: 'trunk', spacing: 10, road: 4, coast: 16 }));
+  props.push(...scatterTerrain(t, { seed: 22, count: 220, within: [-280, -220, 285, 215], assets: ['prop.nature.grass', 'prop.nature.flower-yellow', 'prop.nature.flower-red', 'prop.nature.bush-detailed', 'prop.nature.flower-purple'], collider: 'none', spacing: 3, road: 1.5, coast: 12 }));
+  // Strände: Palmen, Felsen
+  props.push(...scatterTerrain(t, { seed: 31, count: 22, within: [-200, 110, 160, 215], assets: ['prop.nature.palm-tall', 'prop.nature.palm-bend', 'prop.nature.palm-detailed'], collider: 'trunk', spacing: 9, coast: 4, maxHeight: 3.6, road: 2 }));
+  props.push(...scatterTerrain(t, { seed: 32, count: 30, within: [-285, -225, 285, 215], assets: ['prop.nature.rock-a', 'prop.nature.rock-d', 'prop.nature.rock-f', 'prop.nature.rock-tall-b'], collider: 'mesh', spacing: 10, coast: 1, maxSlope: 0.8, road: 4 }).filter((p) => t.coastDistance(p.position[0], p.position[2]) < 10));
   return props;
 }
 
-/** Stadtinsel – Startinsel. Graubox: Straßenraster mit Häuserblöcken, Platz, Rampen. */
 export const cityIsland: IslandDefinition = {
   id: 'city',
   name: 'Stadtinsel',
-  radius: 95,
-  mapColor: '#c9b9a0',
+  radius: 250,
+  mapColor: '#cfe3a8',
   terrainAsset: 'island.city',
   proxyAsset: 'island.city.proxy',
-  props: cityProps(),
-  playerSpawn: { position: [0, 1.6, 12], heading: 180 },
+  terrain,
+  props: cityProps,
+  playerSpawn: { position: [0, 0.1, -14], heading: 180 },
   vehicles: [
-    { vehicle: 'car.starter', position: [10, 1.6, 4], heading: 90 },
-    { vehicle: 'truck.delivery', position: [-30, 1.6, 14], heading: 90 },
+    { vehicle: 'car.starter', position: [24, 0.1, 10.5], heading: 90 },
+    { vehicle: 'truck.delivery', position: [204, 0.1, -32], heading: 270 },
   ],
   pois: [
-    { id: 'depot', name: 'Paketlager', position: [-34, 1.5, -10] },
-    { id: 'plaza', name: 'Marktplatz', position: [0, 1.5, 0] },
-    { id: 'bridgehead', name: 'Brückenkopf', position: [80, 1.5, 20] },
+    { id: 'depot', name: 'Paketlager', position: [200, 0, -32] },
+    { id: 'plaza', name: 'Marktplatz', position: [0, 0, -28] },
+    { id: 'bridgehead', name: 'Brückenkopf', position: [262, 0, 8] },
+    { id: 'summit', name: 'Aussichtshügel', position: [-186, 0, -148] },
   ],
-  buildGraybox(root) {
-    islandBase(root, 95, 1.5, 22);
-    // Häuser kommen als Props (Kenney City Kit); hier nur die Grundstücke (Rasen) der Blöcke
-    for (const b of cityBlocks()) gbMesh(root, new THREE.BoxGeometry(18, 0.1, 18), [b.x, TOP + 0.02, b.z], GB.ground, 4);
-    // Rampe und Stufen zum Testen
-    gbMesh(root, new THREE.BoxGeometry(6, 0.5, 14), [-14, 2.7, 40], GB.dark, 2, [-0.18, 0, 0]);
-    for (let s = 0; s < 6; s++) gbMesh(root, new THREE.BoxGeometry(4, 0.3 * (s + 1), 1.2), [14, 1.5 + 0.15 * (s + 1), -40 - s * 1.2]);
-    // Markierungsflächen der POIs
-    gbMesh(root, new THREE.CylinderGeometry(3, 3, 0.08, 32), [-34, 1.54, -10], GB.dark);
-  },
 };

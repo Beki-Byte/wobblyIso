@@ -1,30 +1,34 @@
 import type { WorldDefinition } from '../WorldDefinition';
 
 /**
- * Hauptwelt der Birthday Edition: drei Inseln mitten in einer großen offenen See.
+ * Hauptwelt der Birthday Edition: drei Inseln mitten in einer großen offenen See (4 × 4 km).
  *
- *            Strandinsel (nur per Boot)
- *                  ↑ ~120 m Wasser
- *            Stadtinsel ══Brücke══ Hafeninsel
- *                                         ↘ offene See → Flugzeugträger
+ *            Strandinsel (nur per Boot, ~350 m Wasser)
+ *                  ↑
+ *            Stadtinsel (560 × 440 m) ══Brücke ~130 m══ Hafeninsel
+ *                                                         ↘ offene See → Flugzeugträger
+ *
+ * Positionen aus den Küstenumrissen berechnet: Ostküste der Stadt bei x ≈ 282,
+ * Brücke von x = 270 bis x ≈ 405 (Hafen-Westküste).
+ * Hafen und Strand sind noch die alten Testinseln – sie werden als Nächstes neu gestaltet.
  */
 export const mainWorld: WorldDefinition = {
   id: 'main',
   name: 'Iso-Inseln',
-  size: 3000,
+  size: 4000,
   seaLevel: 0,
   seabed: -14,
   startIsland: 'city',
   islands: [
     { island: 'city', position: [0, 0, 0] },
-    { island: 'harbor', position: [255, 0, 30] },
-    { island: 'beach', position: [-80, 0, -330] },
+    { island: 'harbor', position: [476, 0, 18] },
+    { island: 'beach', position: [-200, 0, -780] },
   ],
-  bridges: [{ id: 'city-harbor', from: [86, 1.5, 20], to: [184, 1.5, 20], width: 10, archHeight: 7.5 }],
+  bridges: [{ id: 'city-harbor', from: [270, 2.8, 8], to: [405, 1.5, 8], width: 10, archHeight: 7.5 }],
   ships: [
     {
       vehicle: 'ship.carrier',
-      position: [560, 0, -380],
+      position: [1250, 0, -850],
       heading: 200,
       deckVehicles: [{ vehicle: 'heli.light', position: [-6, 0, -30], heading: 180 }],
     },

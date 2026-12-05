@@ -86,10 +86,10 @@ export class Environment {
     const golden = 1 - THREE.MathUtils.smoothstep(elevation, 2, 26);
     const sunColor = new THREE.Color('#fff4e0').lerp(new THREE.Color('#ffae6b'), golden);
     this.sun.color.copy(sunColor);
-    this.sun.intensity = 0.15 + day * 2.9;
-    this.hemi.intensity = 0.25 + day * 0.75;
+    this.sun.intensity = 0.15 + day * 2.55;
+    this.hemi.intensity = 0.2 + day * 0.55;
     this.hemi.color.set('#cfe6ff').lerp(new THREE.Color('#ffd2b8'), golden * 0.6);
-    this.renderer.toneMappingExposure = 0.4 + day * 0.25;
+    this.renderer.toneMappingExposure = 0.35 + day * 0.37;
     (this.scene.fog as THREE.Fog).color.set('#bcd8f0').lerp(new THREE.Color('#f3b89a'), golden * 0.7).multiplyScalar(0.25 + day * 0.75);
 
     // Umgebungs-Map nur bei spürbarer Änderung neu berechnen (teuer)
@@ -101,7 +101,7 @@ export class Environment {
       this.envRT?.dispose();
       this.envRT = this.pmrem.fromScene(this.envScene);
       this.scene.environment = this.envRT.texture;
-      this.scene.environmentIntensity = 0.35 + day * 0.35;
+      this.scene.environmentIntensity = 0.25 + day * 0.15;
       this.lastEnvHour = this.hour;
     }
   }

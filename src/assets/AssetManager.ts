@@ -22,6 +22,8 @@ export interface AssetEntry {
   roughness?: number;
   /** Farbwerte in der Datei sind sRGB statt linear (manche Exporter) → beim Laden umrechnen */
   srgbColors?: boolean;
+  /** Farben einzelner Materialien (Name → sRGB-Hex) an die Landschaft angleichen */
+  colors?: Record<string, string>;
   /** Lizenzangaben – Pflicht, siehe docs/ASSETS.md */
   license: string;
   author: string;
@@ -136,13 +138,15 @@ export class AssetManager {
       const m = o as THREE.Mesh;
       if (!m.isMesh || Array.isArray(m.material)) return;
       const mat = m.material as THREE.MeshStandardMaterial;
-      const key = `${dir}|${mat.name}|${mat.color?.getHexString()}|${mat.map ? 'tex' : ''}|${entry.metalness ?? ''}|${entry.roughness ?? ''}|${entry.srgbColors ? 's' : ''}`;
+      const key = `${dir}|${mat.name}|${mat.color?.getHexString()}|${mat.map ? 'tex' : ''}|${entry.metalness ?? ''}|${entry.roughness ?? ''}|${entry.srgbColors ? 's' : ''}|${entry.colors?.[mat.name] ?? ''}`;
       let shared = this.materials.get(key) as THREE.MeshStandardMaterial | undefined;
       if (!shared) {
         shared = mat;
         if (entry.metalness !== undefined) shared.metalness = entry.metalness;
         if (entry.roughness !== undefined) shared.roughness = entry.roughness;
         if (entry.srgbColors && shared.color) shared.color.convertSRGBToLinear();
+        const override = entry.colors?.[shared.name];
+        if (override && shared.color) shared.color.set(override);
         this.materials.set(key, shared);
       } else if (shared !== mat) {
         mat.map?.dispose();

@@ -30,9 +30,13 @@ export class Bridge {
     physics.addStaticTrimesh(this.root);
   }
 
-  /** Höhe der Fahrbahn bei t (0..1) */
+  /**
+   * Höhe der Fahrbahn bei t (0..1). Der Bogen beginnt und endet waagerecht (Kosinus-Profil),
+   * sonst setzen tiefe Autos am Übergang mit der Front auf.
+   */
   private heightAt(from: THREE.Vector3, to: THREE.Vector3, t: number): number {
-    return THREE.MathUtils.lerp(from.y, to.y, t) + Math.sin(Math.PI * t) * this.def.archHeight;
+    const flat = THREE.MathUtils.smoothstep(t, 0, 1);
+    return THREE.MathUtils.lerp(from.y, to.y, flat) + ((1 - Math.cos(2 * Math.PI * t)) / 2) * this.def.archHeight;
   }
 
   private buildGraybox(from: THREE.Vector3, to: THREE.Vector3): void {

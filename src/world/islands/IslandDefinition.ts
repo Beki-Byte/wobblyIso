@@ -1,4 +1,6 @@
 import type * as THREE from 'three';
+import type { TerrainDef } from '../terrain/TerrainDef';
+import type { TerrainModel } from '../terrain/TerrainModel';
 
 export type Vec3 = [number, number, number];
 
@@ -65,8 +67,14 @@ export interface IslandDefinition {
   terrainAsset: string;
   /** Optionales vereinfachtes Modell für große Entfernung */
   proxyAsset?: string;
+  /**
+   * Landschaft aus Daten (Küste, Höhen, Straßen, Flächen). Ist sie gesetzt, sind ALLE y-Werte dieser
+   * Insel (Spawns, POIs, Props, Landeplätze) Höhen ÜBER dem Boden an dieser Stelle.
+   * Ein GLB unter `terrainAsset` ersetzt später die Darstellung; die Daten bleiben für Abfragen.
+   */
+  terrain?: TerrainDef;
   /** Zusätzliche Modelle (Gebäude, Bäume, Container …), werden beim Laden zusammengefasst */
-  props?: PropPlacement[];
+  props?: PropPlacement[] | ((terrain: TerrainModel) => PropPlacement[]);
   /** Spawnpunkt, wenn das Spiel auf dieser Insel beginnt */
   playerSpawn?: { position: Vec3; heading: number };
   vehicles: VehicleSpawn[];
