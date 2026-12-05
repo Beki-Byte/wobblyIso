@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { Groups, groups, RAPIER } from '../../core/Physics';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { fbm, makeNoise, smoothstep } from './noise';
 import { polySigned, type Road, type TerrainModel } from './TerrainModel';
 
@@ -17,6 +18,7 @@ const PAL = {
   dirt: new THREE.Color('#d5ae78'),
   road: new THREE.Color('#8c8f94'),
   plaza: new THREE.Color('#d9d0c2'),
+  concrete: new THREE.Color('#c9c7c0'),
 };
 
 const CHUNK = 48;
@@ -43,7 +45,7 @@ export async function buildTerrain(model: TerrainModel): Promise<BuiltTerrain> {
   const W = nx + 1;
   const H = new Float32Array(W * (nz + 1));
   const info = new Float32Array(W * (nz + 1) * 4); // sand, road, dirt, surface-id
-  const surfaceIds = { plaza: 1, paving: 2, park: 3, forest: 4, sand: 5 } as const;
+  const surfaceIds = { plaza: 1, paving: 2, park: 3, forest: 4, sand: 5, concrete: 6 } as const;
   let t0 = performance.now();
   for (let j = 0; j <= nz; j++) {
     for (let i = 0; i <= nx; i++) {
@@ -98,6 +100,7 @@ export async function buildTerrain(model: TerrainModel): Promise<BuiltTerrain> {
       c.lerp(PAL.dirt, info[k * 4 + 2] * 0.9);
       c.lerp(PAL.road, info[k * 4 + 1]);
       if (surf === surfaceIds.plaza || surf === surfaceIds.paving) c.lerp(PAL.plaza, 0.85);
+      if (surf === surfaceIds.concrete) c.lerp(PAL.concrete, 0.9);
       c.multiplyScalar(1 + 0.05 * v);
       colors.set([c.r, c.g, c.b], k * 3);
     }
@@ -191,6 +194,10 @@ const ROAD_MAT = () => ({
   sidewalk: new THREE.MeshStandardMaterial({ color: '#d8d3ca', roughness: 0.7 }),
   curb: new THREE.MeshStandardMaterial({ color: '#b9b4ab', roughness: 0.7, side: THREE.DoubleSide }),
   marking: new THREE.MeshStandardMaterial({ color: '#fbf6e9', roughness: 0.6, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }),
+  quayWall: new THREE.MeshStandardMaterial({ color: '#a8a49b', roughness: 0.85, side: THREE.DoubleSide }),
+  quayEdge: new THREE.MeshStandardMaterial({ color: '#e6e1d6', roughness: 0.7, side: THREE.DoubleSide }),
+  wood: new THREE.MeshStandardMaterial({ color: '#8a5f40', roughness: 0.8, side: THREE.DoubleSide }),
+  post: new THREE.MeshStandardMaterial({ color: '#6b4a33', roughness: 0.85 }),
 });
 
 class GeoBuf {
@@ -288,10 +295,12 @@ function buildRoads(model: TerrainModel): THREE.Group {
     }
   }
 
-  // Plätze und gepflasterte Flächen
+  // Plätze und gepflasterte Flächen, Betonflächen (Hafen)
   const plaza = new GeoBuf();
+  const concrete = new GeoBuf();
   for (const a of model.areas) {
-    if (a.def.surface !== 'plaza' && a.def.surface !== 'paving') continue;
+    if (a.def.surface !== 'plaza' && a.def.surface !== 'paving' && a.def.surface !== 'concrete') continue;
+    const target = a.def.surface === 'concrete' ? concrete : plaza;
     const step = 2;
     for (let x = a.minX; x < a.maxX; x += step)
       for (let z = a.minZ; z < a.maxZ; z += step) {
@@ -299,8 +308,63 @@ function buildRoads(model: TerrainModel): THREE.Group {
         const cz = z + step / 2;
         if (polySigned(a.def.polygon, cx, cz) < 0.5) continue;
         const y = (px: number, pz: number) => model.height(px, pz) + 0.05;
-        plaza.quad(V(x, y(x, z), z), V(x + step, y(x + step, z), z), V(x, y(x, z + step), z + step), V(x + step, y(x + step, z + step), z + step));
+        target.quad(V(x, y(x, z), z), V(x + step, y(x + step, z), z), V(x, y(x, z + step), z + step), V(x + step, y(x + step, z + step), z + step));
       }
+  }
+
+  // Kaimauern: senkrechte Betonwand zum Wasser + 3 m breiter Kai-Belag + helle Kante
+  const wall = new GeoBuf();
+  const edge = new GeoBuf();
+  for (const q of model.quaySegs) {
+    const dl = Math.hypot(q.bx - q.ax, q.bz - q.az) || 1;
+    // Segmente leicht verlängern, damit Ecken geschlossen sind
+    const ex = ((q.bx - q.ax) / dl) * 0.4;
+    const ez = ((q.bz - q.az) / dl) * 0.4;
+    const A = (off: number, y: number) => V(q.ax - ex + q.nx * off, y, q.az - ez + q.nz * off);
+    const B = (off: number, y: number) => V(q.bx + ex + q.nx * off, y, q.bz + ez + q.nz * off);
+    wall.quad(A(0, q.top + 0.12), B(0, q.top + 0.12), A(0, q.depth - 0.5), B(0, q.depth - 0.5));
+    concrete.quad(A(3.4, q.top + 0.05), B(3.4, q.top + 0.05), A(0.5, q.top + 0.05), B(0.5, q.top + 0.05));
+    edge.quad(A(0.5, q.top + 0.12), B(0.5, q.top + 0.12), A(0, q.top + 0.12), B(0, q.top + 0.12));
+    edge.quad(A(0.5, q.top + 0.12), B(0.5, q.top + 0.12), A(0.5, q.top + 0.0), B(0.5, q.top + 0.0));
+  }
+
+  // Holzstege: Bohlenbelag, seitliche Balken, Pfähle bis zum Grund
+  const deck = new GeoBuf();
+  const beams = new GeoBuf();
+  const posts: THREE.BufferGeometry[] = [];
+  const deckUV: number[] = [];
+  for (const p of model.def.piers ?? []) {
+    let run = 0;
+    for (let k = 0; k < p.points.length - 1; k++) {
+      const [ax, az] = p.points[k];
+      const [bx, bz] = p.points[k + 1];
+      const l = Math.hypot(bx - ax, bz - az) || 1;
+      const nx = -(bz - az) / l;
+      const nz = (bx - ax) / l;
+      const hw = p.width / 2;
+      const y = p.top;
+      deck.quad(V(ax + nx * hw, y, az + nz * hw), V(ax - nx * hw, y, az - nz * hw), V(bx + nx * hw, y, bz + nz * hw), V(bx - nx * hw, y, bz - nz * hw));
+      deckUV.push(0, run / 2, p.width / 2, run / 2, 0, (run + l) / 2, p.width / 2, (run + l) / 2);
+      for (const side of [1, -1]) {
+        const o = hw * side;
+        const pa = V(ax + nx * o, y, az + nz * o);
+        const pb = V(bx + nx * o, y, bz + nz * o);
+        const qa = V(pa.x, y - 0.35, pa.z);
+        const qb = V(pb.x, y - 0.35, pb.z);
+        if (side > 0) beams.quad(pa, pb, qa, qb);
+        else beams.quad(pb, pa, qb, qa);
+        for (let t = k === 0 ? 0 : 4 - (run % 4); t <= l; t += 4) {
+          const px = ax + ((bx - ax) / l) * t + nx * (o - 0.15 * side);
+          const pz = az + ((bz - az) / l) * t + nz * (o - 0.15 * side);
+          const ground = model.height(px, pz);
+          const len = y - ground + 0.3;
+          const c = new THREE.CylinderGeometry(0.17, 0.2, len, 7);
+          c.translate(px, y + 0.3 - len / 2, pz);
+          posts.push(c.toNonIndexed());
+        }
+      }
+      run += l;
+    }
   }
 
   const g = new THREE.Group();
@@ -312,21 +376,114 @@ function buildRoads(model: TerrainModel): THREE.Group {
     [curb, mats.curb, 'curb'],
     [mark, mats.marking, 'marking'],
     [plaza, makePavingMaterial(), 'plaza'],
+    [concrete, makeConcreteMaterial(), 'concrete'],
+    [wall, mats.quayWall, 'quay-wall'],
+    [edge, mats.quayEdge, 'quay-edge'],
+    [deck, makePlankMaterial(), 'pier-deck'],
+    [beams, mats.wood, 'pier-beams'],
   ];
   for (const [b, m, name] of parts) {
     const mesh = b.mesh(m, name);
     if (!mesh) continue;
     if (name === 'marking') mesh.userData.collider = 'none';
-    if (name === 'plaza') {
+    if (name === 'pier-deck') mesh.geometry.setAttribute('uv', new THREE.Float32BufferAttribute(deckUV, 2));
+    if (name === 'plaza' || name === 'concrete') {
+      const scale = name === 'concrete' ? 8 : 4;
       // UVs aus Weltkoordinaten (Muster wiederholt sich alle 4 m)
       const pos = mesh.geometry.getAttribute('position');
       const uv = new Float32Array(pos.count * 2);
-      for (let i = 0; i < pos.count; i++) uv.set([pos.getX(i) / 4, pos.getZ(i) / 4], i * 2);
+      for (let i = 0; i < pos.count; i++) uv.set([pos.getX(i) / scale, pos.getZ(i) / scale], i * 2);
       mesh.geometry.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
     }
     g.add(mesh);
   }
+  for (const mk of model.def.markings ?? []) {
+    const geo = new THREE.PlaneGeometry(mk.size, mk.size);
+    geo.rotateX(-Math.PI / 2);
+    geo.translate(mk.x, model.height(mk.x, mk.z) + 0.08, mk.z);
+    const m = new THREE.Mesh(geo, makeHelipadMaterial());
+    m.name = 'marking-helipad';
+    m.userData.collider = 'none';
+    m.receiveShadow = true;
+    g.add(m);
+  }
+  if (posts.length) {
+    const merged = mergeGeometries(posts, false);
+    posts.forEach((p) => p.dispose());
+    const m = new THREE.Mesh(merged, mats.post);
+    m.name = 'pier-posts';
+    m.castShadow = m.receiveShadow = true;
+    g.add(m);
+  }
   return g;
+}
+
+/** Betonplatten (Hafen): 8 × 8 m Kachel mit 2 × 2 Platten, Fugen und leichten Flecken */
+function makeConcreteMaterial(): THREE.MeshStandardMaterial {
+  const c = document.createElement('canvas');
+  c.width = c.height = 512;
+  const g = c.getContext('2d')!;
+  g.fillStyle = '#a9a69f';
+  g.fillRect(0, 0, 512, 512);
+  const tones = ['#cfccc5', '#c8c5bd', '#d4d1ca', '#c4c1b9'];
+  let seed = 11;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < 2; i++)
+    for (let j = 0; j < 2; j++) {
+      g.fillStyle = tones[(i * 2 + j) % tones.length];
+      g.fillRect(i * 256 + 3, j * 256 + 3, 250, 250);
+      for (let k = 0; k < 14; k++) {
+        g.fillStyle = `rgba(150,145,135,${0.05 + rnd() * 0.06})`;
+        g.beginPath();
+        g.ellipse(i * 256 + 20 + rnd() * 216, j * 256 + 20 + rnd() * 216, 10 + rnd() * 40, 8 + rnd() * 26, rnd() * 3, 0, Math.PI * 2);
+        g.fill();
+      }
+    }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
+  return new THREE.MeshStandardMaterial({ map: tex, roughness: 0.8, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
+}
+
+/** Hubschrauber-Landeplatz: gelber Kreis mit H (Bodenmarkierung) */
+function makeHelipadMaterial(): THREE.MeshStandardMaterial {
+  const c = document.createElement('canvas');
+  c.width = c.height = 512;
+  const g = c.getContext('2d')!;
+  g.clearRect(0, 0, 512, 512);
+  g.strokeStyle = '#f2c94c';
+  g.lineWidth = 26;
+  g.beginPath();
+  g.arc(256, 256, 216, 0, Math.PI * 2);
+  g.stroke();
+  g.fillStyle = '#fbf6e9';
+  g.fillRect(166, 136, 46, 240);
+  g.fillRect(300, 136, 46, 240);
+  g.fillRect(166, 233, 180, 46);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
+  return new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.7, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 });
+}
+
+/** Holzbohlen für Stege (u quer, v entlang; 1 Kachel = 2 m Steglänge) */
+function makePlankMaterial(): THREE.MeshStandardMaterial {
+  const c = document.createElement('canvas');
+  c.width = c.height = 256;
+  const g = c.getContext('2d')!;
+  g.fillStyle = '#6e4b33';
+  g.fillRect(0, 0, 256, 256);
+  const tones = ['#b07a52', '#a8724b', '#b8835a', '#a06c47', '#ad7850'];
+  for (let k = 0; k < 8; k++) {
+    g.fillStyle = tones[k % tones.length];
+    g.fillRect(0, k * 32 + 2, 256, 28);
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
+  return new THREE.MeshStandardMaterial({ map: tex, roughness: 0.75, side: THREE.DoubleSide });
 }
 
 /** Helles Pflaster mit leichten Farbunterschieden (prozedurale Textur) */

@@ -65,6 +65,19 @@ export class Physics {
     return body;
   }
 
+  /**
+   * Glatte, zusammenhängende Fahrfläche (z. B. Brückenfahrbahn). Mit FIX_INTERNAL_EDGES bleiben
+   * Fahrzeuge nicht an den Kanten zwischen Dreiecken hängen.
+   */
+  addStaticSurface(vertices: Float32Array, indices: Uint32Array): RAPIER.RigidBody {
+    const body = this.world.createRigidBody(RAPIER.RigidBodyDesc.fixed());
+    const desc = RAPIER.ColliderDesc.trimesh(vertices, indices, RAPIER.TriMeshFlags.FIX_INTERNAL_EDGES)
+      .setCollisionGroups(groups(Groups.WORLD, 0xffff))
+      .setFriction(0.9);
+    this.world.createCollider(desc, body);
+    return body;
+  }
+
   /** Raycast gegen die Welt; liefert Distanz oder null. */
   raycast(
     origin: THREE.Vector3,

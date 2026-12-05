@@ -37,7 +37,7 @@ export interface HillDef {
 export interface AreaDef {
   id: string;
   polygon: V2[];
-  surface: 'plaza' | 'paving' | 'park' | 'forest' | 'sand';
+  surface: 'plaza' | 'paving' | 'park' | 'forest' | 'sand' | 'concrete';
   /** Einebnen auf die Geländehöhe am Mittelpunkt (+ offset) */
   flatten?: boolean;
   /** Breite des weichen Übergangs in Metern */
@@ -53,6 +53,28 @@ export interface ShoreZone {
   beach?: number;
   /** 0..1: Steilküste */
   cliff?: number;
+}
+
+/**
+ * Kaimauer: gerade Uferkante aus Beton. Land dahinter liegt auf `top`, davor ist das Wasser sofort tief.
+ * Die Linie sollte auf der Küstenlinie liegen; welche Seite Land ist, wird aus der Küste bestimmt.
+ */
+export interface QuayDef {
+  id: string;
+  points: V2[];
+  /** Höhe der Kaikante über dem Meer (m) */
+  top: number;
+  /** Wassertiefe vor der Mauer (m, negativ) */
+  depth?: number;
+}
+
+/** Holzsteg auf Pfählen (über Wasser) */
+export interface PierDef {
+  id: string;
+  points: V2[];
+  width: number;
+  /** Höhe der Stegoberfläche (m) */
+  top: number;
 }
 
 export interface TerrainDef {
@@ -71,6 +93,12 @@ export interface TerrainDef {
   noise: { amp: number; scale: number };
   roads: RoadDef[];
   areas: AreaDef[];
+  /** Kaimauern (Hafen) */
+  quays?: QuayDef[];
+  /** Holzstege */
+  piers?: PierDef[];
+  /** Bodenmarkierungen (z. B. Hubschrauber-Landeplatz) */
+  markings?: { kind: 'helipad'; x: number; z: number; size: number }[];
   /** Rasterweite des Geländes (m) – 2.5 ist ein guter Kompromiss für Handys */
   cell: number;
   /** Wie weit das Gelände unter Wasser über die Küste hinausreicht (m) */

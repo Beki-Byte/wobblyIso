@@ -99,7 +99,7 @@ export function scatterTerrain(
     if (t.roadClearance(x, z) < (opts.road ?? 2.5)) continue;
     if (t.plotAt(x, z, 2)) continue;
     const area = t.areaAt(x, z, 7);
-    if (area && (area.def.surface === 'plaza' || area.def.surface === 'paving')) continue;
+    if (area && (area.def.surface === 'plaza' || area.def.surface === 'paving' || area.def.surface === 'concrete')) continue;
     const h = t.height(x, z);
     if (opts.minHeight !== undefined && h < opts.minHeight) continue;
     if (opts.maxHeight !== undefined && h > opts.maxHeight) continue;

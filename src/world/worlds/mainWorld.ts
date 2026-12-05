@@ -9,8 +9,8 @@ import type { WorldDefinition } from '../WorldDefinition';
  *                                                         ↘ offene See → Flugzeugträger
  *
  * Positionen aus den Küstenumrissen berechnet: Ostküste der Stadt bei x ≈ 282,
- * Brücke von x = 270 bis x ≈ 405 (Hafen-Westküste).
- * Hafen und Strand sind noch die alten Testinseln – sie werden als Nächstes neu gestaltet.
+ * Hafen (380 × 240 m) mit Mitte bei x = 590, Westküste bei x ≈ 404 → Brücke von x = 270 bis 405,
+ * ca. 120 m offenes Wasser zwischen den Inseln. Die Strandinsel ist noch die alte Testinsel.
  */
 export const mainWorld: WorldDefinition = {
   id: 'main',
@@ -21,10 +21,10 @@ export const mainWorld: WorldDefinition = {
   startIsland: 'city',
   islands: [
     { island: 'city', position: [0, 0, 0] },
-    { island: 'harbor', position: [476, 0, 18] },
+    { island: 'harbor', position: [590, 0, 18] },
     { island: 'beach', position: [-200, 0, -780] },
   ],
-  bridges: [{ id: 'city-harbor', from: [270, 2.8, 8], to: [405, 1.5, 8], width: 10, archHeight: 7.5 }],
+  bridges: [{ id: 'city-harbor', from: [270, 2.8, 8], to: [405, 2.1, 8], width: 10, archHeight: 7.5 }],
   ships: [
     {
       vehicle: 'ship.carrier',

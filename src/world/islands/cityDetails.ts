@@ -40,18 +40,53 @@ const FLOWERS = [
 
 export function cityDetails(t: TerrainModel, rand: () => number, plaza: { minX: number; maxX: number; minZ: number; maxZ: number }): PropPlacement[] {
   const props: PropPlacement[] = [];
-  const pick = <T>(a: readonly T[]): T => a[Math.floor(rand() * a.length)];
-  /** Blumentopf mit Bepflanzung (leere Töpfe wirken unfertig) */
-  const planted = (x: number, z: number, scale = 1, collider: PropPlacement['collider'] = 'none') => {
-    put('prop.nature.pot-large', x, z, rand() * 360, collider, scale);
-    put(rand() < 0.5 ? 'prop.nature.bush-small' : 'prop.nature.bush-detailed', x, z, rand() * 360, 'none', 0.8 * scale, 0.45 * scale);
-    const f = FLOWERS[Math.floor(rand() * FLOWERS.length)];
-    for (const a of [0, 2.1, 4.2]) put(f, x + Math.cos(a) * 0.6 * scale, z + Math.sin(a) * 0.6 * scale, rand() * 360, 'none', 0.8, 0.5 * scale);
-  };
+  const planted = (x: number, z: number, scale = 1, collider: PropPlacement['collider'] = 'none') => plantedPot(put, rand, x, z, scale, collider);
   const put = (asset: string, x: number, z: number, heading: number, collider: PropPlacement['collider'], scale?: number, y = 0.02) =>
     props.push({ asset, position: [x, y, z], heading, collider, ...(scale ? { scale } : {}) });
 
   // ---------- Wohnhäuser: offizielle Farbvarianten + Vorgärten ----------
+  housesOnPlots(t, rand, put);
+
+  // ---------- Geschäftshäuser mit Markisen ----------
+  shopsOnPlots(t, rand, put);
+
+  // ---------- Straßenlaternen, Ampeln, Schilder ----------
+  const inPlaza = (x: number, z: number, m = 0) => x > plaza.minX - m && x < plaza.maxX + m && z > plaza.minZ - m && z < plaza.maxZ + m;
+  streetFurniture(t, rand, put, inPlaza, ['park-loop']);
+
+  // ---------- Marktplatz: Cafés, Laternen, Denkmal, Blumentöpfe ----------
+  const cx = (plaza.minX + plaza.maxX) / 2;
+  for (const sx of [-1, 1]) {
+    for (const z of [-46, -40.5, -15.5, -10]) {
+      for (const x of [16, 20.5]) put(rand() < 0.5 ? 'prop.shop.parasol-a' : 'prop.shop.parasol-b', cx + sx * x, z, rand() * 90, 'trunk');
+    }
+    for (const z of [-49, -27, -5]) put('prop.street.light-curved', cx + sx * 27.5, z, sx > 0 ? 90 : -90, 'trunk');
+    for (const z of [-36, -20]) planted(cx + sx * 18, z, 1.3, 'trunk');
+  }
+  // Straßencafé am Südrand des Platzes
+  for (const x of [-12, -7, 7, 12]) put(rand() < 0.5 ? 'prop.shop.parasol-a' : 'prop.shop.parasol-b', cx + x, -5, rand() * 90, 'trunk');
+  put('prop.street.light-square-double', cx, -38, 90, 'trunk');
+  put('prop.nature.statue-column', cx, -28, 0, 'box', 0.8);
+
+  return props;
+}
+
+
+/** Platziert ein Modell (Höhe y über dem Boden) */
+export type Put = (asset: string, x: number, z: number, heading: number, collider: PropPlacement['collider'], scale?: number, y?: number) => void;
+
+/** Blumentopf mit Bepflanzung (leere Töpfe wirken unfertig) */
+export function plantedPot(put: Put, rand: () => number, x: number, z: number, scale = 1, collider: PropPlacement['collider'] = 'none'): void {
+  put('prop.nature.pot-large', x, z, rand() * 360, collider, scale);
+  put(rand() < 0.5 ? 'prop.nature.bush-small' : 'prop.nature.bush-detailed', x, z, rand() * 360, 'none', 0.8 * scale, 0.45 * scale);
+  const f = FLOWERS[Math.floor(rand() * FLOWERS.length)];
+  for (const a of [0, 2.1, 4.2]) put(f, x + Math.cos(a) * 0.6 * scale, z + Math.sin(a) * 0.6 * scale, rand() * 360, 'none', 0.8, 0.5 * scale);
+}
+
+/** Vorstadthäuser (offizielle Farbvarianten) mit Vorgärten auf allen Wohngrundstücken */
+export function housesOnPlots(t: TerrainModel, rand: () => number, put: Put): void {
+  const pick = <T>(a: readonly T[]): T => a[Math.floor(rand() * a.length)];
+  const planted = (x: number, z: number, scale = 1) => plantedPot(put, rand, x, z, scale);
   for (const p of t.plots) {
     if (p.kind !== 'houses') continue;
     const type = pick(Object.keys(HOUSE_DIMS));
@@ -122,7 +157,12 @@ export function cityDetails(t: TerrainModel, rand: () => number, plaza: { minX: 
     }
   }
 
-  // ---------- Geschäftshäuser mit Markisen ----------
+}
+
+/** Geschäftshäuser (City Kit Commercial) auf allen Ladengrundstücken, mit Markisen, Töpfen, Müllcontainern */
+export function shopsOnPlots(t: TerrainModel, rand: () => number, put: Put): void {
+  const pick = <T>(a: readonly T[]): T => a[Math.floor(rand() * a.length)];
+  const planted = (x: number, z: number, scale = 1) => plantedPot(put, rand, x, z, scale);
   for (const p of t.plots) {
     if (p.kind !== 'shops') continue;
     const type = pick(Object.keys(SHOP_DIMS));
@@ -149,8 +189,14 @@ export function cityDetails(t: TerrainModel, rand: () => number, plaza: { minX: 
     }
   }
 
-  // ---------- Straßenlaternen ----------
-  const inPlaza = (x: number, z: number, m = 0) => x > plaza.minX - m && x < plaza.maxX + m && z > plaza.minZ - m && z < plaza.maxZ + m;
+}
+
+/**
+ * Straßenlaternen an allen Straßen und der Promenade, Ampeln und Schilder an Kreuzungen.
+ * `skip` schließt Bereiche aus (z. B. Plätze mit eigener Beleuchtung), `litPaths` sind beleuchtete Fußwege.
+ */
+export function streetFurniture(t: TerrainModel, rand: () => number, put: Put, skip: (x: number, z: number, margin?: number) => boolean, litPaths: string[] = []): void {
+  // Laternen
   const nearJunction = (x: number, z: number, road: Road, extra: number) => t.roadHits(x, z, 14, road).some((h) => h.dist < h.road.half + extra);
   for (const road of t.roads) {
     const kind = road.def.kind;
@@ -159,7 +205,7 @@ export function cityDetails(t: TerrainModel, rand: () => number, plaza: { minX: 
       for (let i = 12, n = 0; i < road.pts.length - 2; i += 16, n++) {
         const side = n % 2 === 0 ? 1 : -1;
         const { x, z, nx, nz } = edgePoint(road, i, side, road.width / 2 + 0.45); // an der Bordsteinkante
-        if (nearJunction(x, z, road, 3) || inPlaza(x, z, 2)) continue;
+        if (nearJunction(x, z, road, 3) || skip(x, z, 2)) continue;
         put(kind === 'avenue' ? 'prop.street.light-curved' : 'prop.street.light-square', x, z, angleOf(nx * side, nz * side), 'trunk');
       }
     } else if (kind === 'promenade') {
@@ -171,7 +217,7 @@ export function cityDetails(t: TerrainModel, rand: () => number, plaza: { minX: 
         if (nearJunction(x, z, road, 1)) continue;
         put('prop.street.light-curved', x, z, angleOf(nx * side, nz * side), 'trunk');
       }
-    } else if (road.def.id === 'park-loop') {
+    } else if (litPaths.includes(road.def.id)) {
       for (let i = 5; i < road.pts.length - 2; i += 14) {
         const { x, z, nx, nz } = edgePoint(road, i, 1, road.half + 0.5);
         put('prop.street.light-curved', x, z, angleOf(nx, nz), 'trunk');
@@ -184,7 +230,7 @@ export function cityDetails(t: TerrainModel, rand: () => number, plaza: { minX: 
     const major = j.roads.filter((r) => r.def.kind === 'avenue');
     const streets = j.roads.filter((r) => r.def.kind === 'street');
     if (major.length === 0 && streets.length < 2) continue;
-    if (inPlaza(j.x, j.z, 6)) continue;
+    if (skip(j.x, j.z, 6)) continue;
     if (major.length > 0 && j.roads.length >= 2) {
       // Ampeln an zwei gegenüberliegenden Ecken
       const [a, b] = [j.roads[0], j.roads[1]];
@@ -214,21 +260,6 @@ export function cityDetails(t: TerrainModel, rand: () => number, plaza: { minX: 
     }
   }
 
-  // ---------- Marktplatz: Cafés, Laternen, Denkmal, Blumentöpfe ----------
-  const cx = (plaza.minX + plaza.maxX) / 2;
-  for (const sx of [-1, 1]) {
-    for (const z of [-46, -40.5, -15.5, -10]) {
-      for (const x of [16, 20.5]) put(rand() < 0.5 ? 'prop.shop.parasol-a' : 'prop.shop.parasol-b', cx + sx * x, z, rand() * 90, 'trunk');
-    }
-    for (const z of [-49, -27, -5]) put('prop.street.light-curved', cx + sx * 27.5, z, sx > 0 ? 90 : -90, 'trunk');
-    for (const z of [-36, -20]) planted(cx + sx * 18, z, 1.3, 'trunk');
-  }
-  // Straßencafé am Südrand des Platzes
-  for (const x of [-12, -7, 7, 12]) put(rand() < 0.5 ? 'prop.shop.parasol-a' : 'prop.shop.parasol-b', cx + x, -5, rand() * 90, 'trunk');
-  put('prop.street.light-square-double', cx, -38, 90, 'trunk');
-  put('prop.nature.statue-column', cx, -28, 0, 'box', 0.8);
-
-  return props;
 }
 
 /** Punkt am Straßenrand: Index i, Seite (+1/−1), Abstand von der Mitte; liefert auch die Normale nach außen */

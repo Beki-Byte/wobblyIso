@@ -27,7 +27,10 @@ export class Bridge {
     } else {
       this.buildGraybox(from, to);
     }
-    physics.addStaticTrimesh(this.root);
+    // Fahrbahn-Segmente kollidieren nicht selbst: ihre Stoßkanten bremsen aufsetzende Autos hart ab.
+    // Stattdessen eine durchgehende, glatte Fahrfläche entlang des Bogens.
+    physics.addStaticTrimesh(this.root, (m) => !m.userData.deck);
+    if (!this.def.asset || !assets.has(this.def.asset)) this.addDeckSurface(from, to, physics);
   }
 
   /**
@@ -37,6 +40,35 @@ export class Bridge {
   private heightAt(from: THREE.Vector3, to: THREE.Vector3, t: number): number {
     const flat = THREE.MathUtils.smoothstep(t, 0, 1);
     return THREE.MathUtils.lerp(from.y, to.y, flat) + ((1 - Math.cos(2 * Math.PI * t)) / 2) * this.def.archHeight;
+  }
+
+  private addDeckSurface(from: THREE.Vector3, to: THREE.Vector3, physics: Physics): void {
+    const dir = new THREE.Vector3().subVectors(to, from).setY(0);
+    const len = dir.length();
+    dir.normalize();
+    const side = new THREE.Vector3(dir.z, 0, -dir.x).multiplyScalar(this.def.width / 2 - 0.3);
+    // Bogen plus je 8 m flacher Auslauf auf das Ufer: das Auto federt in der Senke am Brückenende
+    // tief ein und soll dabei nicht an der Kante zur Inselstraße aufsetzen.
+    const EXT = 8;
+    // 4 cm über der sichtbaren Fahrbahn: so liegt die Fläche nie unter dem Straßenanfang der Insel
+    // (sonst entsteht eine Mini-Kante, an der ein tief eingefedertes Auto hängen bleibt).
+    const LIFT = 0.04;
+    const n = Math.max(16, Math.round(len));
+    const rows: [number, number][] = [[-EXT / len, from.y + LIFT]];
+    for (let i = 0; i <= n; i++) rows.push([i / n, this.heightAt(from, to, i / n) + LIFT]);
+    rows.push([1 + EXT / len, to.y + LIFT]);
+    const v = new Float32Array(rows.length * 2 * 3);
+    const idx: number[] = [];
+    rows.forEach(([t, y], i) => {
+      const cx = from.x + dir.x * len * t;
+      const cz = from.z + dir.z * len * t;
+      v.set([cx + side.x, y, cz + side.z, cx - side.x, y, cz - side.z], i * 6);
+      if (i < rows.length - 1) {
+        const a = i * 2;
+        idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); // Normale nach oben
+      }
+    });
+    physics.addStaticSurface(v, new Uint32Array(idx));
   }
 
   private buildGraybox(from: THREE.Vector3, to: THREE.Vector3): void {
@@ -58,6 +90,7 @@ export class Bridge {
       // leichte Überlappung, damit keine Stufen entstehen
       const deck = gbMesh(g, new THREE.BoxGeometry(w, 0.6, segLen + 0.25), [mid.x, (y0 + y1) / 2 - 0.3, mid.z], GB.block, 2);
       deck.rotation.set(-pitch, yaw, 0, 'YXZ');
+      deck.userData.deck = true;
       for (const side of [-1, 1]) {
         const rail = gbMesh(g, new THREE.BoxGeometry(0.3, 1.0, segLen + 0.25), [0, 0, 0], GB.dark, 1);
         const off = new THREE.Vector3(dir.z, 0, -dir.x).multiplyScalar(side * (w / 2 - 0.15));

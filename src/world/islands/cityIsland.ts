@@ -225,7 +225,7 @@ function cityProps(t: TerrainModel): PropPlacement[] {
 }
 
 /** Blumeninseln: kleine Gruppen einer Farbe auf freien Wiesen */
-function flowerPatches(t: TerrainModel, rand: () => number, within: V2[] | [number, number, number, number], count: number): PropPlacement[] {
+export function flowerPatches(t: TerrainModel, rand: () => number, within: V2[] | [number, number, number, number], count: number): PropPlacement[] {
   const colours = [
     ['prop.nature.flower-red', 'prop.nature.flower-red-b', 'prop.nature.flower-red-c'],
     ['prop.nature.flower-yellow', 'prop.nature.flower-yellow-b', 'prop.nature.flower-yellow-c'],

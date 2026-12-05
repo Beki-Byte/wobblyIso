@@ -2043,6 +2043,159 @@
         "woodBarkDark": "#6a4a33",
         "stoneDark": "#a3a7a6"
       }
+    },
+    "prop.harbor.ship-cargo-b": {
+      "file": "models/kenney/watercraft/ship-cargo-b.glb",
+      "scale": 7,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/watercraft-pack"
+    },
+    "prop.harbor.ship-cargo-c": {
+      "file": "models/kenney/watercraft/ship-cargo-c.glb",
+      "scale": 7,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/watercraft-pack"
+    },
+    "prop.harbor.ship-liner": {
+      "file": "models/kenney/watercraft/ship-ocean-liner-small.glb",
+      "scale": 4,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/watercraft-pack"
+    },
+    "prop.harbor.tug-a": {
+      "file": "models/kenney/watercraft/boat-tug-a.glb",
+      "scale": 4,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/watercraft-pack"
+    },
+    "prop.harbor.tug-b": {
+      "file": "models/kenney/watercraft/boat-tug-b.glb",
+      "scale": 4,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/watercraft-pack"
+    },
+    "prop.harbor.tug-c": {
+      "file": "models/kenney/watercraft/boat-tug-c.glb",
+      "scale": 4,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/watercraft-pack"
+    },
+    "prop.harbor.fishing-boat": {
+      "file": "models/kenney/watercraft/boat-fishing-small.glb",
+      "scale": 4,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/watercraft-pack"
+    },
+    "prop.harbor.sailboat-a": {
+      "file": "models/kenney/watercraft/boat-sail-a.glb",
+      "scale": 2.6,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/watercraft-pack"
+    },
+    "prop.harbor.sailboat-b": {
+      "file": "models/kenney/watercraft/boat-sail-b.glb",
+      "scale": 2.6,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/watercraft-pack"
+    },
+    "prop.harbor.houseboat-a": {
+      "file": "models/kenney/watercraft/boat-house-a.glb",
+      "scale": 2.6,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/watercraft-pack"
+    },
+    "prop.harbor.houseboat-b": {
+      "file": "models/kenney/watercraft/boat-house-b.glb",
+      "scale": 2.6,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/watercraft-pack"
+    },
+    "prop.harbor.houseboat-c": {
+      "file": "models/kenney/watercraft/boat-house-c.glb",
+      "scale": 2.6,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/watercraft-pack"
+    },
+    "prop.harbor.rowboat-large": {
+      "file": "models/kenney/watercraft/boat-row-large.glb",
+      "scale": 1.6,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/watercraft-pack"
+    },
+    "prop.harbor.rowboat-small": {
+      "file": "models/kenney/watercraft/boat-row-small.glb",
+      "scale": 1.6,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/watercraft-pack"
+    },
+    "prop.harbor.speedboat-b": {
+      "file": "models/kenney/watercraft/boat-speed-b.glb",
+      "scale": 1.4,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/watercraft-pack"
+    },
+    "prop.harbor.speedboat-e": {
+      "file": "models/kenney/watercraft/boat-speed-e.glb",
+      "scale": 1.4,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/watercraft-pack"
+    },
+    "prop.harbor.towboat": {
+      "file": "models/kenney/watercraft/boat-tow-a.glb",
+      "scale": 3.5,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/watercraft-pack"
     }
   }
 }

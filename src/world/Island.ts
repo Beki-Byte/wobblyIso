@@ -44,10 +44,13 @@ export class Island {
     this.terrain = def.terrain ? new TerrainModel(def.terrain) : null;
   }
 
-  /** Lokale Insel-Koordinate → Welt. Bei Inseln mit Landschaft ist y die Höhe über dem Boden. */
+  /**
+   * Lokale Insel-Koordinate → Welt. Bei Inseln mit Landschaft ist y die Höhe über dem Boden,
+   * auf dem Wasser die Höhe über dem Meeresspiegel (Boote, Anleger).
+   */
   toWorld(local: [number, number, number], out = new THREE.Vector3()): THREE.Vector3 {
     this.root.updateMatrixWorld();
-    const y = this.terrain ? this.terrain.height(local[0], local[2]) + local[1] : local[1];
+    const y = this.terrain ? Math.max(0, this.terrain.height(local[0], local[2])) + local[1] : local[1];
     return out.set(local[0], y, local[2]).applyMatrix4(this.root.matrixWorld);
   }
 

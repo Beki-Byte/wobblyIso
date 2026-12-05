@@ -50,17 +50,26 @@ Platzierung: `src/world/islands/cityDetails.ts` (aus Straßen- und Grundstücksd
 - Lagerplatz: `tent_detailedOpen`, `campfire_stones`, `log_large`, Schilder `sign`: **eingebaut**.
 - Fehlt: Sonnenschirme, Liegen, Strandbar, Rettungsturm.
 
-### Hafeninsel – Watercraft Pack ✅ eingebaut
-- `cargo-container-a/b/c` (Skalierung 2,2 → 3 × 2,4 × 6 m): **eingebaut** als Containerlager, teils gestapelt, Box-Kollision.
-- `cargo-pile-a/b`: **eingebaut**.
-- `ship-cargo-a` (Skalierung 7 → 27 × 74 m): **eingebaut** als vertäutes, begehbares Frachtschiff an der Ostkai.
-- `buoy`, `buoy-flag`: **eingebaut** als Fahrrinne vor den Stegen.
-- Fehlt: Lagerhalle, Kran, Kaimauer, Poller, Leuchtturm.
+### Hafeninsel – Watercraft Pack + City Kits ✅ eingebaut
+Die Hafeninsel (ca. 380 × 240 m, Mitte x = 590) nutzt dasselbe Gelände-System wie die Stadt.
+- **Containerterminal (Ostkai):** `cargo-container-a/b/c` (Skalierung 2,2 → 3 × 2,4 × 6 m) in zwei Blockreihen mit
+  Fahrgassen, 1–4 Lagen, Box-Kollision; dazu ein kleineres Containerdepot (1–2 Lagen) an der Hafenstraße.
+- **Schiffe an den Kais:** `ship-cargo-a/b` (Skalierung 7, begehbar), `ship-ocean-liner-small` (Skalierung 4) am Fähranleger,
+  `boat-tug-a/b/c`, `boat-tow-a`, `boat-fishing-small` (Skalierung 3,5–4) im Fischereihafen.
+- **Yachthafen:** `boat-sail-a/b`, `boat-house-a/b/c` (Skalierung 2,6), `boat-speed-b/e` (1,4), `boat-row-large/small` (1,6)
+  an vier L-Stegen; `buoy`, `buoy-flag` als Fahrrinne.
+- **Wohn- und Geschäftsstraßen, Laternen, Ampeln, Schilder, Bäume, Blumen:** dieselben Kenney-Modelle wie in der Stadt.
+- `cargo-pile-a/b`: **nicht mehr verwendet** – wirkten im Spiel wie Felsbrocken.
+- **Kaimauern, Stege und Betonflächen** sind keine Modelle, sondern Teil des Geländes (wie Straßen): gerade Betonkais
+  mit tiefem Wasser davor, Holzstege mit Pfählen, Betonplatten-Textur, Hubschrauber-Markierung.
+- **Fehlt in allen vorhandenen Paketen:** Lagerhalle, Hafenkran (Container- oder Drehkran), Poller, Leuchtturm.
+  Dafür bitte ein passendes CC0-Paket beschaffen (z. B. ein Industrie-/Hafen-Kit); bis dahin bleibt der
+  Lagerhallen-Auftrag in der Lagerzone ohne Gebäude.
 
 ### Wasser / Fahrzeuge – Watercraft Pack
 - `boat-speed-a` → **`vehicle.boat.small` eingebaut** (Skalierung 1,4, Rumpf auf die Physik-Box ausgerichtet).
-- Weitere Kandidaten für spätere Boote: `boat-speed-b…j` (Varianten), `boat-fishing-small`, `boat-tug-a…c` (Schlepper), `boat-sail-a/b` (Segelboot), `boat-row-*` (Ruderboot), `boat-house-*` (Hausboot).
-- Große Schiffe für die offene See: `ship-ocean-liner(-small)`, `ship-large` / `ship-small` (Segelschiffe), `ship-cargo-b/c`.
+- Weitere Kandidaten für spätere fahrbare Boote: `boat-speed-c…j` (Varianten). Schlepper, Segel-, Ruder- und Hausboote stehen als Deko im Hafen.
+- Große Schiffe für die offene See: `ship-ocean-liner`, `ship-large` / `ship-small` (Segelschiffe), `ship-cargo-c`.
 - `ramp`, `ramp-wide`, `gate`, `gate-finish`: gut für Boots-Parcours/Rennen.
 - **Kein Flugzeugträger und keine Militärschiffe** im Paket – braucht ein separates Modell.
 
@@ -83,7 +92,7 @@ Platzierung: `src/world/islands/cityDetails.ts` (aus Straßen- und Grundstücksd
 | Inselgelände (Boden, Straßen, Kai, Strand) | `island.city/harbor/beach` | hoch – der graue Rasterboden ist noch Platzhalter |
 | Spielfigur Iso | `character.iso` | wird separat abgestimmt |
 | Jet | `vehicle.jet.*` | nur wenn Qualität stimmt |
-| Lagerhalle, Kran, Leuchtturm, Riesenrad | `prop.*` | mittel |
+| Lagerhalle, Hafenkran, Poller, Leuchtturm, Riesenrad | `prop.*` | mittel – im Hafen sichtbar |
 
 ## Eingebaute Schlüssel
 Alle stehen in `public/assets/manifest.json` (Präfixe `prop.city.*`, `prop.nature.*`, `prop.harbor.*`, `vehicle.boat.small`).

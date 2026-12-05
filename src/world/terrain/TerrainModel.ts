@@ -94,6 +94,10 @@ export class TerrainModel {
   private readonly sdf: Float32Array;
   private readonly sdfW: number;
   private readonly sdfH: number;
+  /** Kaimauern: Segmente mit Normale zur Landseite; Raster mit vorzeichenbehaftetem Abstand und Segment-Index */
+  readonly quaySegs: { ax: number; az: number; bx: number; bz: number; nx: number; nz: number; top: number; depth: number; quay: number }[] = [];
+  private readonly qd: Float32Array;
+  private readonly qi: Int16Array;
   // Raumraster für Straßenabschnitte und Grundstücke
   private readonly bucket = 24;
   private readonly roadHash = new Map<number, { road: Road; i: number }[]>();
@@ -119,8 +123,38 @@ export class TerrainModel {
     this.sdfW = Math.ceil((this.maxX - this.minX) / this.sdfCell) + 1;
     this.sdfH = Math.ceil((this.maxZ - this.minZ) / this.sdfCell) + 1;
     this.sdf = new Float32Array(this.sdfW * this.sdfH);
+    this.qd = new Float32Array(this.sdfW * this.sdfH).fill(1e4);
+    this.qi = new Int16Array(this.sdfW * this.sdfH).fill(-1);
+    (def.quays ?? []).forEach((q, qn) => {
+      for (let k = 0; k < q.points.length - 1; k++) {
+        const [ax, az] = q.points[k];
+        const [bx, bz] = q.points[k + 1];
+        const l = Math.hypot(bx - ax, bz - az) || 1;
+        let nx = -(bz - az) / l;
+        let nz = (bx - ax) / l;
+        const mx = (ax + bx) / 2;
+        const mz = (az + bz) / 2;
+        if (polySigned(this.coast, mx + nx * 6, mz + nz * 6) < polySigned(this.coast, mx - nx * 6, mz - nz * 6)) {
+          nx = -nx;
+          nz = -nz;
+        }
+        this.quaySegs.push({ ax, az, bx, bz, nx, nz, top: q.top, depth: q.depth ?? -7, quay: qn });
+      }
+    });
     for (let j = 0; j < this.sdfH; j++)
-      for (let i = 0; i < this.sdfW; i++) this.sdf[j * this.sdfW + i] = polySigned(this.coast, this.minX + i * this.sdfCell, this.minZ + j * this.sdfCell);
+      for (let i = 0; i < this.sdfW; i++) {
+        const x = this.minX + i * this.sdfCell;
+        const z = this.minZ + j * this.sdfCell;
+        let d = polySigned(this.coast, x, z);
+        const q = this.quayNearest(x, z);
+        if (q) {
+          this.qd[j * this.sdfW + i] = q.signed;
+          this.qi[j * this.sdfW + i] = q.seg;
+          // an der Kaimauer ist die Küste eine gerade Linie
+          d = lerp(d, q.signed, smoothstep(30, 12, q.dist));
+        }
+        this.sdf[j * this.sdfW + i] = d;
+      }
     for (const a of def.areas) this.areas.push(this.makeArea(a));
     this.buildRoads();
     this.buildPlots();
@@ -133,9 +167,48 @@ export class TerrainModel {
 
   // ---------------------------------------------------------------- Küste
 
-  /** Abstand zur Küste, positiv an Land (inkl. natürlicher Unregelmäßigkeit) */
+  /** Abstand zur Küste, positiv an Land (inkl. natürlicher Unregelmäßigkeit; an Kaimauern gerade) */
   coastDistance(x: number, z: number): number {
-    return this.rawCoast(x, z) + this.def.coastNoise * fbm(this.n2, x / 45, z / 45, 3);
+    const q = this.quayAt(x, z);
+    const calm = q ? smoothstep(30, 12, Math.abs(q.signed)) : 0;
+    return this.rawCoast(x, z) + this.def.coastNoise * (1 - calm) * fbm(this.n2, x / 45, z / 45, 3);
+  }
+
+  /** Nächste Kaimauer (exakt) */
+  private quayNearest(x: number, z: number): { seg: number; dist: number; signed: number } | null {
+    let best: { seg: number; dist: number; signed: number } | null = null;
+    this.quaySegs.forEach((s, k) => {
+      const dx = s.bx - s.ax;
+      const dz = s.bz - s.az;
+      const t = Math.max(0, Math.min(1, ((x - s.ax) * dx + (z - s.az) * dz) / (dx * dx + dz * dz || 1)));
+      const px = s.ax + dx * t;
+      const pz = s.az + dz * t;
+      const dist = Math.hypot(x - px, z - pz);
+      if (dist > 40 || (best && dist >= best.dist)) return;
+      const side = (x - px) * s.nx + (z - pz) * s.nz;
+      best = { seg: k, dist, signed: side >= 0 ? dist : -dist };
+    });
+    return best;
+  }
+
+  /** Kaimauer in der Nähe (aus dem Raster, schnell): vorzeichenbehafteter Abstand, positiv an Land */
+  quayAt(x: number, z: number): { signed: number; top: number; depth: number } | null {
+    if (!this.quaySegs.length) return null;
+    const fx = (x - this.minX) / this.sdfCell;
+    const fz = (z - this.minZ) / this.sdfCell;
+    if (fx < 0 || fz < 0 || fx >= this.sdfW - 1 || fz >= this.sdfH - 1) return null;
+    const i = Math.floor(fx);
+    const j = Math.floor(fz);
+    const k = Math.round(fz) * this.sdfW + Math.round(fx);
+    const seg = this.qi[k];
+    if (seg < 0) return null;
+    const w = this.sdfW;
+    const tx = fx - i;
+    const tz = fz - j;
+    const v = (a: number) => (Math.abs(this.qd[a]) > 1e3 ? this.qd[k] : this.qd[a]);
+    const signed = lerp(lerp(v(j * w + i), v(j * w + i + 1), tx), lerp(v((j + 1) * w + i), v((j + 1) * w + i + 1), tx), tz);
+    const s = this.quaySegs[seg];
+    return { signed, top: s.top, depth: s.depth };
   }
 
   private rawCoast(x: number, z: number): number {
@@ -192,8 +265,20 @@ export class TerrainModel {
       h = lerp(beachH, inland, t);
       if (cliff > 0) h = lerp(h, lerp(-0.6, inland, smoothstep(0, 7, d)), cliff);
     }
-    const sand = d < 0 ? 1 : 1 - smoothstep(bw * 0.8, bw * 1.15, d) * 1;
-    return { h, coast: d, sand: cliff > 0.5 ? sand * (1 - cliff) : sand };
+    let sand = d < 0 ? 1 : 1 - smoothstep(bw * 0.8, bw * 1.15, d) * 1;
+    if (cliff > 0.5) sand *= 1 - cliff;
+    // Kaimauer: Land bis zur Kante auf Kaihöhe, davor sofort tiefes Wasser.
+    // Der Abfall liegt unter dem 3 m breiten Kai-Belag hinter der Mauer (siehe TerrainBuilder).
+    const q = this.quayAt(x, z);
+    if (q) {
+      const w = 1 - smoothstep(6, 18, Math.abs(q.signed));
+      if (w > 0) {
+        const target = q.signed >= 0 ? lerp(q.depth, q.top, smoothstep(0.4, 3, q.signed)) : q.depth;
+        h = lerp(h, target, w);
+        sand *= 1 - w;
+      }
+    }
+    return { h, coast: d, sand };
   }
 
   /** Endgültige Höhe mit eingeebneten Straßen, Plätzen und Grundstücken */
