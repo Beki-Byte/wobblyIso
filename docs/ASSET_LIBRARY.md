@@ -90,14 +90,14 @@ Die Hafeninsel (ca. 380 × 240 m, Mitte x = 590) nutzt dasselbe Gelände-System 
 - Space Station Kit: Wände, Böden, Türen, Treppen, Möbel, Computer für das Innere einer Raumstation.
 - Für den Geburtstag nicht eingebaut (Weltraum kommt später).
 
-## Neu hochgeladene Pakete (geprüft, Stand Strandinsel)
+## Neu hochgeladene Pakete (geprüft, Stand Phase 1 Optik)
 | Paket | Lizenz | Inhalt / Eignung | Status |
 |---|---|---|---|
-| Kenney **Car Kit** | CC0 | `sedan`, `taxi`, `suv`, `van`, `truck`, `delivery`, `delivery-flat`, `police`, `ambulance`, `firetruck`, `garbage-truck`, `tractor`, Rennwagen, Pylonen, Kisten | **Kandidaten für Auto und LKW** – noch nicht eingebaut (Freigabe ausstehend) |
-| Kenney **City Kit Industrial** | CC0 | 20 Industriegebäude; `building-h/i/j/k/s` sind Hallen mit Sattel-/Tonnendach (**Lagerhallen-Kandidaten**), Tanks, Schornsteine, Wasserturm, Container | für den Hafen vorgemerkt |
+| Kenney **Car Kit** | CC0 | `sedan`, `taxi`, `suv`, `van`, `truck`, `delivery`, `delivery-flat`, `police`, `ambulance`, `firetruck`, `garbage-truck`, `tractor`, Rennwagen, Pylonen, Kisten | **eingebaut:** `sedan` = Stadtauto (`vehicle.car.starter`), `delivery` = Liefer-LKW (`vehicle.truck.delivery`); `delivery-flat`, `truck-flat`, `van`, `box`, `cone` als geparkte Fahrzeuge/Ladegut im Hafen. Die Räder des Modells folgen Federung, Lenkung und Drehung der Physik |
+| Kenney **City Kit Industrial** | CC0 | 20 Industriegebäude; `building-h/i/j/k/s` sind Hallen mit Sattel-/Tonnendach (**Lagerhallen-Kandidaten**), Tanks, Schornsteine, Wasserturm, Container | **eingebaut:** Hallen `s`, `h`, `k`, `j` im Logistikviertel des Hafens (Tore zur Ladezone), `detail-tank` als Tanks |
 | Kenney **Factory Kit** | CC0 | Fabrik-Innenausstattung; `crane` ist ein kleiner Werkstatt-Schwenkkran (kein echter Hafenkran) | nur bedingt geeignet |
 | Kenney **Coaster Kit** | CC0 | Achterbahnteile, **Bank, Mülleimer, Kioske, Toiletten** | Bank/Mülleimer/Kioske **eingebaut** (Strandinsel) |
-| `nature-flower-kit.glb`, `nature-fern-kit.glb`, `nature-mushroom-kit.glb` | **unbekannt** (keine Lizenzangabe in der Datei) | Blumen, Farne, Pilze (Blender-Export) | **nicht eingebaut** – Herkunft/Lizenz klären |
+| `nature-flower-kit.glb`, `nature-fern-kit.glb`, `nature-mushroom-kit.glb` | vom Projektinhaber geprüft und freigegeben | 6 Blumenarten (Sonnenhut, Margerite, Lavendel, Mohn, Sonnenblume, Tulpe), 2 Farne, 4 Pilze | **eingebaut** auf allen Inseln (`prop.plant.*`), siehe unten |
 | `water-lily.glb` | CC BY 4.0 (vinish.dev, Namensnennung nötig) | Seerose, realistisch texturiert | nicht eingebaut (Stil und Namensnennung klären) |
 | `model.glb` (Park/Spielplatz) | unklar | 41 Objekttypen | **nicht eingebaut** – Lizenz wird geklärt |
 
@@ -105,16 +105,25 @@ Die Hafeninsel (ca. 380 × 240 m, Mitte x = 590) nutzt dasselbe Gelände-System 
 | Bedarf | Schlüssel | Stand |
 |---|---|---|
 | **Spielfigur Iso** | `character.iso` | Platzhalter (Kapsel) – richtiges Modell nötig, wird separat abgestimmt |
-| **Auto, LKW** | `vehicle.car.starter`, `vehicle.truck.delivery` | Platzhalter – Car Kit liefert passende Modelle, Einbau nach Freigabe |
 | **Hubschrauber** | `vehicle.heli.light` | Platzhalter – kein Modell in den Paketen |
 | **Flugzeugträger** | `vehicle.ship.carrier` | Platzhalter – kein Modell in den Paketen |
 | Jet | `vehicle.jet.*` | nur wenn Qualität stimmt |
-| **Hafen: Lagerhallen** | `prop.harbor.warehouse-*` | Kandidaten im City Kit Industrial (Hallen h/i/j/k/s) – Einbau später |
 | **Hafen: Hafenkräne** (Container-/Drehkran) | `prop.harbor.crane-*` | fehlt in allen Paketen |
 | **Hafen: Poller** | `prop.harbor.bollard` | fehlt in allen Paketen |
 | **Hafen: Leuchtturm** | `prop.harbor.lighthouse` | fehlt in allen Paketen |
 | Inselgelände als Modell | `island.city/harbor/beach` | wird prozedural erzeugt (Gelände-System) |
 | Riesenrad | `prop.*` | fehlt |
+
+## Echte Pflanzen (Nature-Kits)
+- Dateien: `public/assets/models/plants/{flower,fern,mushroom}-kit.glb`. Neu gepackt: nur die Farbtextur
+  (Normal-/AO-/Rauheits-Karten entfernt, passend zum weichen Stil), Pilztexturen als JPEG – 9,5 MB → 2,7 MB.
+  Geometrie und Knoten unverändert.
+- Jede Art ist ein eigener Schlüssel; das Manifest-Feld `node` wählt die Teile einer Art aus dem Paket.
+  Größe: Blumen ×1,8 (Sonnenblume ×1,4), Farne ×1,9, Pilze ×5 – gut erkennbar neben der Spielfigur (1,56 m).
+- `src/world/islands/plants.ts` (`realPlants`) ersetzt die Kenney-Blumen nach Farbe durch Horste echter Arten
+  (rot → Mohn/Tulpe, gelb → Margerite/Sonnenblume, lila → Sonnenhut/Lavendel); Blumenwiesen bestehen aus einer Art,
+  in Töpfen steht ein einzelner Stiel. Kenney-Pilze → Fliegenpilz, Weißer Pilz, Pilzbüschel; Waldboden mit Farnen und Baumpilz.
+- Blumen und Pilze werden als Instanzen gezeichnet (jede Art einmal im Speicher), Sichtweite 70 m.
 
 ## Eingebaute Schlüssel
 Alle stehen in `public/assets/manifest.json` (Präfixe `prop.city.*`, `prop.nature.*`, `prop.harbor.*`, `vehicle.boat.small`).
