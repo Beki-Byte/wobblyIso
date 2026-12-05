@@ -2,8 +2,9 @@ import type * as THREE from 'three';
 
 export type Vec3 = [number, number, number];
 
-/** Ein Ort auf der Insel, an dem etwas passiert (Job-Start, Laden, Lieferziel …). */
+/** Ein Ort auf der Insel, an dem etwas passiert (Job-Start, Laden, Lieferziel …). Koordinaten lokal zur Insel. */
 export interface PointOfInterest {
+  /** Lokale ID; weltweit eindeutig wird sie als "<inselId>.<id>" */
   id: string;
   name: string;
   position: Vec3;
@@ -12,27 +13,47 @@ export interface PointOfInterest {
 export interface VehicleSpawn {
   /** Schlüssel aus der Fahrzeug-Registry */
   vehicle: string;
+  /** Position relativ zum Eigentümer (Insel, Schiff oder Welt) */
   position: Vec3;
   /** Blickrichtung in Grad (0 = +Z) */
   heading: number;
 }
 
+/** Ein Landeplatz für Hubschrauber/Jets. */
+export interface LandingZoneDef {
+  id: string;
+  name: string;
+  position: Vec3;
+  /** Halbe Größe der Landefläche (x, z) in Metern */
+  halfSize: [number, number];
+  heading?: number;
+  /** Welche Luftfahrzeuge hier landen dürfen */
+  accepts: ('helicopter' | 'plane')[];
+}
+
 /**
- * Beschreibt eine Insel vollständig über Daten.
- * Neue Insel = neue Datei mit einer IslandDefinition + Eintrag in registry.ts.
+ * Beschreibt eine Insel vollständig über Daten. Alle Koordinaten sind LOKAL zur Insel;
+ * wo die Insel im Meer liegt, steht in der Welt-Definition.
+ * Neue Insel = neue Datei + Eintrag in islands/registry.ts + Platzierung in der Welt.
  */
 export interface IslandDefinition {
   id: string;
   name: string;
-  /** Asset-Schlüssel des Insel-Modells (Gelände + Gebäude), siehe manifest.json */
+  /** Ungefährer Radius (für Nachladen, Wellenberuhigung, Minikarte) */
+  radius: number;
+  /** Farbe auf der Minikarte */
+  mapColor: string;
+  /** Asset-Schlüssel des Insel-Modells (Gelände + feste Gebäude), siehe manifest.json */
   terrainAsset: string;
-  /** Zusätzliche Modelle (Gebäude, Riesenrad, Leuchtturm …), unabhängig platzierbar */
+  /** Optionales vereinfachtes Modell für große Entfernung */
+  proxyAsset?: string;
+  /** Zusätzliche Modelle (Gebäude, Riesenrad, Leuchtturm …) */
   props?: { asset: string; position: Vec3; heading?: number; scale?: number; collider?: 'mesh' | 'none' }[];
-  /** Wasserspiegel in Metern; null = kein Meer */
-  waterLevel: number | null;
-  playerSpawn: { position: Vec3; heading: number };
+  /** Spawnpunkt, wenn das Spiel auf dieser Insel beginnt */
+  playerSpawn?: { position: Vec3; heading: number };
   vehicles: VehicleSpawn[];
   pois: PointOfInterest[];
-  /** Graubox-Testgelände, solange terrainAsset fehlt (nur Entwicklung) */
-  buildGraybox?: (scene: THREE.Scene) => THREE.Object3D;
+  landingZones?: LandingZoneDef[];
+  /** Graubox-Testgelände, solange terrainAsset fehlt (nur Entwicklung). Baut in die übergebene Gruppe (lokal). */
+  buildGraybox?: (root: THREE.Group) => void;
 }

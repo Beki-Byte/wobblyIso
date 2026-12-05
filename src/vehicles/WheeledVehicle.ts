@@ -2,8 +2,8 @@ import * as THREE from 'three';
 import type { AssetManager } from '../assets/AssetManager';
 import { Graybox } from '../assets/AssetManager';
 import type { Input } from '../core/Input';
-import { Groups, groups, RAPIER, type Physics } from '../core/Physics';
-import { Vehicle } from './Vehicle';
+import { Groups, groups, RAPIER } from '../core/Physics';
+import { Vehicle, type ControlButton, type VehicleContext } from './Vehicle';
 import type { WheeledVehicleDef } from './VehicleDefinition';
 
 /**
@@ -22,14 +22,18 @@ export class WheeledVehicle extends Vehicle {
   private readonly axisX = new THREE.Vector3(1, 0, 0);
   private readonly axisY = new THREE.Vector3(0, 1, 0);
 
-  constructor(
-    def: WheeledVehicleDef,
-    private readonly physics: Physics,
-  ) {
-    super(def);
+  constructor(def: WheeledVehicleDef, ctx: VehicleContext) {
+    super(def, ctx);
   }
 
-  async load(scene: THREE.Scene, assets: AssetManager, pos: THREE.Vector3, headingDeg: number): Promise<void> {
+  controls(): ControlButton[] {
+    return [
+      { action: 'jump', label: 'Bremse', primary: true },
+      { action: 'interact', label: 'Aus' },
+    ];
+  }
+
+  async load(scene: THREE.Scene, assets: AssetManager, pos: THREE.Vector3, q: THREE.Quaternion): Promise<void> {
     const model = await assets.get(this.def.asset, () => this.placeholder());
     this.root.add(model.scene);
     scene.add(this.root);
@@ -41,12 +45,11 @@ export class WheeledVehicle extends Vehicle {
       this.spin.push(0);
     }
 
-    const w = this.physics.world;
+    const w = this.ctx.physics.world;
     const [hx, hy, hz] = this.def.halfExtents;
-    const q = new THREE.Quaternion().setFromAxisAngle(this.axisY, THREE.MathUtils.degToRad(headingDeg));
     this.body = w.createRigidBody(
       RAPIER.RigidBodyDesc.dynamic()
-        .setTranslation(pos.x, pos.y + 1, pos.z)
+        .setTranslation(pos.x, pos.y + hy + 0.6, pos.z)
         .setRotation(q)
         .setLinearDamping(0.1)
         .setAngularDamping(0.6)
@@ -130,7 +133,7 @@ export class WheeledVehicle extends Vehicle {
     void dt;
   }
 
-  get speed(): number {
+  get forwardSpeed(): number {
     return this.controller.currentVehicleSpeed();
   }
 

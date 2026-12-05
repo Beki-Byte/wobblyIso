@@ -2,7 +2,7 @@
 export type JobStep =
   | {
       type: 'goto';
-      /** Ziel: ID eines Point of Interest der aktuellen Insel */
+      /** Ziel: weltweite POI-ID "<insel>.<poi>", z. B. "harbor.dock" */
       poi: string;
       /** Anzeige im HUD, z. B. "Bring das Paket zum Leuchtturm" */
       text: string;
@@ -24,9 +24,7 @@ export interface JobDefinition {
   id: string;
   name: string;
   description: string;
-  /** Insel, auf der der Job angeboten wird */
-  island: string;
-  /** POI, an dem der Job angenommen wird */
+  /** POI ("<insel>.<poi>"), an dem der Job angenommen wird */
   startPoi: string;
   steps: JobStep[];
   reward: number;

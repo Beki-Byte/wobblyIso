@@ -1,34 +1,30 @@
 import type { JobDefinition } from './JobDefinition';
 
 /**
- * Alle Jobs. Beispiel-Job zum Testen des Systems; die endgültigen Jobs
- * (Texte, Orte, Belohnungen) werden gemeinsam festgelegt.
+ * Alle Jobs. Beispiel-Jobs zum Testen des Systems über mehrere Inseln;
+ * die endgültigen Jobs (Texte, Orte, Belohnungen) werden gemeinsam festgelegt.
+ * POI-IDs: "<insel>.<poi>" (siehe world/islands/*.ts).
  */
 export const JOBS: JobDefinition[] = [
   {
-    id: 'delivery.lighthouse',
+    id: 'delivery.harbor',
     name: 'Paketlieferung',
-    description: 'Bring ein Paket vom Paketlager zum Leuchtturm.',
-    island: 'starter',
-    startPoi: 'depot',
+    description: 'Bring ein Paket vom Paketlager über die Brücke zur Lagerhalle im Hafen.',
+    startPoi: 'city.depot',
     steps: [
       { type: 'wait', text: 'Paket wird eingeladen …', seconds: 1.2 },
-      { type: 'goto', poi: 'lighthouse', text: 'Bring das Paket zum Leuchtturm' },
+      { type: 'goto', poi: 'harbor.warehouse', text: 'Bring das Paket zur Lagerhalle im Hafen', radius: 8 },
     ],
-    reward: 25,
-    timeLimit: 90,
+    reward: 30,
+    timeLimit: 150,
   },
   {
-    id: 'delivery.ferris',
-    name: 'Eilige Lieferung',
-    description: 'Fahr mit dem Auto zum Riesenrad und dann zum Strand.',
-    island: 'starter',
-    startPoi: 'depot',
-    steps: [
-      { type: 'goto', poi: 'ferris', text: 'Fahr zum Riesenrad', inVehicle: 'car.starter' },
-      { type: 'goto', poi: 'beach', text: 'Weiter zum Strand', inVehicle: 'car.starter' },
-    ],
+    id: 'boat.beach',
+    name: 'Bootstour',
+    description: 'Fahr mit dem Motorboot vom Hafen zum Strandsteg.',
+    startPoi: 'harbor.dock',
+    steps: [{ type: 'goto', poi: 'beach.pier', text: 'Fahr mit dem Boot zum Strandsteg', inVehicle: 'boat.small', radius: 14 }],
     reward: 40,
-    timeLimit: 75,
+    timeLimit: 180,
   },
 ];

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import type { Island } from '../../world/Island';
+import type { World } from '../../world/World';
 import type { InteractionSystem } from '../Interaction';
 import type { Progress } from '../Progress';
 import type { JobDefinition } from './JobDefinition';
@@ -30,7 +30,7 @@ export class JobRunner {
 
   constructor(
     scene: THREE.Scene,
-    private readonly island: Island,
+    private readonly world: World,
     jobs: JobDefinition[],
     private readonly progress: Progress,
     private readonly ctx: JobContext,
@@ -50,7 +50,7 @@ export class JobRunner {
 
     // Job-Tafeln an den Start-POIs
     const byPoi = new Map<string, JobDefinition[]>();
-    for (const j of jobs.filter((j) => j.island === island.def.id)) {
+    for (const j of jobs) {
       byPoi.set(j.startPoi, [...(byPoi.get(j.startPoi) ?? []), j]);
     }
     for (const [poiId, list] of byPoi) {
@@ -79,9 +79,7 @@ export class JobRunner {
   }
 
   private poiPos(id: string): THREE.Vector3 {
-    const p = this.island.def.pois.find((p) => p.id === id);
-    if (!p) throw new Error(`POI "${id}" fehlt auf Insel ${this.island.def.id}`);
-    return new THREE.Vector3(...p.position);
+    return this.world.poiPosition(id);
   }
 
   start(job: JobDefinition): void {

@@ -23,8 +23,6 @@ interface BaseDef {
   /** Wo die Figur beim Aussteigen landet (relativ, +X = rechts) */
   exitOffset: Vec3;
   cameraDistance: number;
-  /** Sitzposition für die Figur (für Fahrzeuge mit sichtbarem Fahrer) */
-  seat?: Vec3;
 }
 
 /** Bodenfahrzeuge mit Raycast-Rädern (Auto, LKW, Taxi …). */
@@ -39,21 +37,51 @@ export interface WheeledVehicleDef extends BaseDef {
   friction: number;
 }
 
-/**
- * Platzhalter-Typen für spätere Fahrzeugarten. Die Definitionen stehen bereits fest,
- * die Fahrphysik wird jeweils als eigene Klasse ergänzt (BoatVehicle, HeliVehicle …).
- */
+/** Kleine Boote: schwimmen per Auftrieb auf den Wellen. */
 export interface BoatVehicleDef extends BaseDef {
   kind: 'boat';
+  /** Vortriebskraft in Newton */
   thrust: number;
+  /** Drehmoment-Faktor für das Ruder */
   turnRate: number;
+  /** >1 = schwimmt höher; 1.6 ≈ ca. 60 % eingetaucht */
   buoyancy: number;
+  maxSpeed: number;
 }
-export interface AircraftVehicleDef extends BaseDef {
-  kind: 'helicopter' | 'plane';
+
+/** Große Schiffe (Flugzeugträger): trägt Deck mit Figuren/Fahrzeugen, eigene träge Fahrphysik. */
+export interface ShipVehicleDef extends BaseDef {
+  kind: 'ship';
+  maxSpeed: number; // m/s
+  accel: number; // m/s²
+  turnRate: number; // rad/s bei voller Fahrt
+  /** Höhe der Deck-Oberkante über dem Wasser */
+  deckHeight: number;
+  /** Ruderstand (lokal): hier steuert man das Schiff */
+  helm: Vec3;
+  /** Einstiegs-Plattform am Heck und Ziel oben an Deck (lokal) */
+  boarding: { lower: Vec3; upper: Vec3 };
+  /** Landeplätze an Deck (lokal, Höhe = Deck) */
+  landingZones: { id: string; name: string; position: Vec3; halfSize: [number, number]; accepts: ('helicopter' | 'plane')[] }[];
+}
+
+/** Hubschrauber: schwebt, steigt/sinkt per Knopf, Joystick = Richtung/Drehen. */
+export interface HelicopterVehicleDef extends BaseDef {
+  kind: 'helicopter';
+  maxSpeed: number; // m/s vorwärts
+  climbRate: number; // m/s
+  yawRate: number; // rad/s
+  /** Abstand Mitte → Unterkante Kufen (für Landeerkennung) */
+  groundClearance: number;
+}
+
+/** Für den Jet reserviert – Fahrphysik folgt. */
+export interface PlaneVehicleDef extends BaseDef {
+  kind: 'plane';
   thrust: number;
   lift: number;
   turnRate: number;
 }
 
-export type VehicleDef = WheeledVehicleDef | BoatVehicleDef | AircraftVehicleDef;
+export type VehicleDef = WheeledVehicleDef | BoatVehicleDef | ShipVehicleDef | HelicopterVehicleDef | PlaneVehicleDef;
+export type VehicleKind = VehicleDef['kind'];

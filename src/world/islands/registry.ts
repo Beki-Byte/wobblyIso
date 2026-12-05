@@ -1,7 +1,15 @@
+import { beachIsland } from './beachIsland';
+import { cityIsland } from './cityIsland';
+import { harborIsland } from './harborIsland';
 import type { IslandDefinition } from './IslandDefinition';
-import { starterIsland } from './starterIsland';
 
-/** Alle Inseln des Spiels. Neue Insel: Datei anlegen und hier eintragen. */
+/**
+ * Alle Inseln des Spiels. Neue Insel: Datei anlegen, hier eintragen
+ * und in der Welt-Definition (world/worlds/) platzieren.
+ * Geplant: Natur-, Freizeit-, Schnee- und Geheimnisinsel.
+ */
 export const ISLANDS: Record<string, IslandDefinition> = {
-  [starterIsland.id]: starterIsland,
+  [cityIsland.id]: cityIsland,
+  [harborIsland.id]: harborIsland,
+  [beachIsland.id]: beachIsland,
 };

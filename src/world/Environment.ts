@@ -53,7 +53,7 @@ export class Environment {
     c.far = 220;
     scene.add(this.sun, this.sun.target);
 
-    scene.fog = new THREE.Fog('#bcd8f0', 120, 520);
+    scene.fog = new THREE.Fog('#bcd8f0', 320, 1500);
     this.pmrem = new THREE.PMREMGenerator(renderer);
     this.envScene.add(new Sky());
     this.apply();
@@ -89,7 +89,7 @@ export class Environment {
     this.sun.intensity = 0.15 + day * 2.9;
     this.hemi.intensity = 0.25 + day * 0.75;
     this.hemi.color.set('#cfe6ff').lerp(new THREE.Color('#ffd2b8'), golden * 0.6);
-    this.renderer.toneMappingExposure = 0.55 + day * 0.45;
+    this.renderer.toneMappingExposure = 0.4 + day * 0.25;
     (this.scene.fog as THREE.Fog).color.set('#bcd8f0').lerp(new THREE.Color('#f3b89a'), golden * 0.7).multiplyScalar(0.25 + day * 0.75);
 
     // Umgebungs-Map nur bei spürbarer Änderung neu berechnen (teuer)

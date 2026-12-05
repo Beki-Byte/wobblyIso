@@ -39,10 +39,9 @@ export class Physics {
   }
 
   /** Erzeugt statische Trimesh-Kollider aus allen Meshes eines Objekts (Weltkoordinaten). */
-  addStaticTrimesh(root: THREE.Object3D, filter?: (m: THREE.Mesh) => boolean): RAPIER.Collider[] {
+  addStaticTrimesh(root: THREE.Object3D, filter?: (m: THREE.Mesh) => boolean): RAPIER.RigidBody {
     root.updateWorldMatrix(true, true);
     const body = this.world.createRigidBody(RAPIER.RigidBodyDesc.fixed());
-    const result: RAPIER.Collider[] = [];
     const v = new THREE.Vector3();
     root.traverse((obj) => {
       const mesh = obj as THREE.Mesh;
@@ -61,9 +60,9 @@ export class Physics {
       const desc = RAPIER.ColliderDesc.trimesh(vertices, indices)
         .setCollisionGroups(groups(Groups.WORLD, 0xffff))
         .setFriction(0.9);
-      result.push(this.world.createCollider(desc, body));
+      this.world.createCollider(desc, body);
     });
-    return result;
+    return body;
   }
 
   /** Raycast gegen die Welt; liefert Distanz oder null. */

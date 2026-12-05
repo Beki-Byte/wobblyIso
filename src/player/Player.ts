@@ -152,8 +152,16 @@ export class Player implements CameraTarget {
     const amount = Math.min(1, wish.length());
     if (amount > 0) wish.normalize();
 
-    const speed = this.input.isHeld('sprint') ? 8.5 : 5.2;
-    const accel = this.grounded ? 40 : 12;
+    // Wasser: tief genug → schwimmen
+    const t = this.body.translation();
+    const feet = t.y - HALF_HEIGHT - RADIUS;
+    const surface = this.waterHeight ? this.waterHeight(t.x, t.z) : -Infinity;
+    const wasSwimming = this.swimming;
+    this.swimming = surface - feet > (this.swimming ? 0.9 : 1.15) && !this.grounded;
+    if (this.swimming && !wasSwimming) this.velocity.y *= 0.3;
+
+    const speed = this.swimming ? (this.input.isHeld('sprint') ? 4.4 : 3.2) : this.input.isHeld('sprint') ? 8.5 : 5.2;
+    const accel = this.grounded ? 40 : this.swimming ? 10 : 12;
     const targetX = wish.x * speed * amount;
     const targetZ = wish.z * speed * amount;
     this.velocity.x += THREE.MathUtils.clamp(targetX - this.velocity.x, -accel * dt, accel * dt);
@@ -163,32 +171,88 @@ export class Player implements CameraTarget {
     if (this.input.wasPressed('jump')) this.jumpBuffer = 0.15;
     this.jumpBuffer -= dt;
     this.coyote = this.grounded ? 0.12 : this.coyote - dt;
-    if (this.jumpBuffer > 0 && this.coyote > 0) {
-      this.velocity.y = 9;
-      this.jumpBuffer = 0;
-      this.coyote = 0;
-      this.squashVel -= 4;
-      this.play('jump');
+    if (this.swimming) {
+      // Kopf über Wasser halten; Sprung = an Kante hochziehen (Steg, Kaimauer, Schiffsplattform)
+      const targetFeet = surface - 1.2;
+      this.velocity.y = THREE.MathUtils.clamp((targetFeet - feet) * 4, -3, 3);
+      if (this.jumpBuffer > 0 && this.tryClimbOut(t, wish.lengthSq() > 0 ? wish : null)) this.jumpBuffer = 0;
+    } else {
+      if (this.jumpBuffer > 0 && this.coyote > 0) {
+        this.velocity.y = 9;
+        this.jumpBuffer = 0;
+        this.coyote = 0;
+        this.squashVel -= 4;
+        this.play('jump');
+      }
+      this.velocity.y = this.grounded && this.velocity.y < 0 ? -1 : this.velocity.y - 24 * dt;
+      this.velocity.y = Math.max(this.velocity.y, -40);
     }
-    this.velocity.y = this.grounded && this.velocity.y < 0 ? -1 : this.velocity.y - 24 * dt;
-    this.velocity.y = Math.max(this.velocity.y, -40);
 
-    const desired = { x: this.velocity.x * dt, y: this.velocity.y * dt, z: this.velocity.z * dt };
+    // Mitfahren: steht die Figur auf etwas Bewegtem (Schiff, Boot), bewegt sie sich mit
+    const platform = this.platformVelocity(t);
+
+    const desired = {
+      x: (this.velocity.x + platform.x) * dt,
+      y: this.velocity.y * dt + platform.y * dt,
+      z: (this.velocity.z + platform.z) * dt,
+    };
     this.controller.computeColliderMovement(this.collider, desired, RAPIER.QueryFilterFlags.EXCLUDE_SENSORS);
     const mv = this.controller.computedMovement();
     const wasGrounded = this.grounded;
     this.grounded = this.controller.computedGrounded();
-    if (this.grounded && this.velocity.y > 0 && mv.y < desired.y * 0.5) this.velocity.y = 0; // Kopf gestoßen
-    if (!this.grounded && mv.y < desired.y * 0.5 && this.velocity.y > 0) this.velocity.y = 0;
+    if (!this.grounded && mv.y < desired.y * 0.5 && this.velocity.y > 0) this.velocity.y = 0; // Kopf gestoßen
 
-    const t = this.body.translation();
     this.body.setNextKinematicTranslation({ x: t.x + mv.x, y: t.y + mv.y, z: t.z + mv.z });
+    this.heading += this.platformYaw * dt;
 
     if (!wasGrounded && this.grounded) this.onLand();
-    this.airTime = this.grounded ? 0 : this.airTime + dt;
+    this.airTime = this.grounded || this.swimming ? 0 : this.airTime + dt;
 
-    // Aus dem Wasser/vom Rand gefallen → zurück zum Startpunkt
-    if (t.y < -15) this.respawnRequested = true;
+    // Sicherheitsnetz: unter den Meeresboden gefallen → zurück zum Startpunkt
+    if (t.y < -20) this.respawnRequested = true;
+  }
+
+  /** Höhe der Wasseroberfläche an (x, z) – wird vom Spiel gesetzt */
+  waterHeight: ((x: number, z: number) => number) | null = null;
+  swimming = false;
+  private platformYaw = 0;
+  private readonly platVel = new THREE.Vector3();
+
+  private platformVelocity(t: { x: number; y: number; z: number }): THREE.Vector3 {
+    this.platformYaw = 0;
+    this.platVel.set(0, 0, 0);
+    const feetY = t.y - HALF_HEIGHT - RADIUS;
+    const ray = new RAPIER.Ray({ x: t.x, y: t.y, z: t.z }, { x: 0, y: -1, z: 0 });
+    const hit = this.physics.world.castRay(ray, HALF_HEIGHT + RADIUS + 0.35, true, RAPIER.QueryFilterFlags.EXCLUDE_SENSORS, undefined, this.collider, this.body);
+    const body = hit?.collider.parent();
+    if (!body || body.isFixed()) return this.platVel;
+    const v = body.velocityAtPoint({ x: t.x, y: feetY, z: t.z });
+    this.platVel.set(v.x, Math.max(0, v.y), v.z);
+    this.platformYaw = body.angvel().y;
+    return this.platVel;
+  }
+
+  /** Aus dem Wasser an einer Kante hochziehen (max. ~2,6 m über der Wasseroberfläche). */
+  private tryClimbOut(t: { x: number; y: number; z: number }, wish: THREE.Vector3 | null): boolean {
+    const dir = wish ? wish.clone() : new THREE.Vector3(Math.sin(this.heading), 0, Math.cos(this.heading));
+    dir.setY(0).normalize();
+    const top = t.y + 3.2;
+    for (const reach of [0.9, 1.4]) {
+      const ray = new RAPIER.Ray({ x: t.x + dir.x * reach, y: top, z: t.z + dir.z * reach }, { x: 0, y: -1, z: 0 });
+      const hit = this.physics.world.castRay(ray, 4.5, true, RAPIER.QueryFilterFlags.EXCLUDE_SENSORS, undefined, this.collider, this.body);
+      if (!hit) continue;
+      const groundY = top - hit.timeOfImpact;
+      const surface = this.waterHeight ? this.waterHeight(t.x, t.z) : -Infinity;
+      if (groundY < surface + 0.2) continue; // nur Wasser/Meeresboden
+      const target = { x: t.x + dir.x * (reach + 0.3), y: groundY + HALF_HEIGHT + RADIUS + 0.05, z: t.z + dir.z * (reach + 0.3) };
+      this.body.setNextKinematicTranslation(target);
+      this.body.setTranslation(target, true);
+      this.velocity.set(0, 0, 0);
+      this.swimming = false;
+      this.squashVel -= 3;
+      return true;
+    }
+    return false;
   }
 
   respawnRequested = false;

@@ -75,6 +75,10 @@ export class Hud {
     this.toastTimer = 2.6;
   }
 
+  get waypointPosition(): THREE.Vector3 | null {
+    return this.waypoint;
+  }
+
   setWaypoint(pos: THREE.Vector3 | null): void {
     this.waypoint = pos ? pos.clone() : null;
     this.arrow.hidden = !pos;

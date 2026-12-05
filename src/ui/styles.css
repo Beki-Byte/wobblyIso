@@ -53,10 +53,20 @@ body.is-touch .touch { display: block; }
 .joy { position: absolute; left: 0; top: 0; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; background: rgba(255,255,255,.18); border: 3px solid rgba(255,255,255,.55); opacity: 0; transition: opacity .15s; pointer-events: none; }
 .joy.is-active { opacity: 1; }
 .joy__knob { position: absolute; left: 30px; top: 30px; width: 54px; height: 54px; border-radius: 50%; background: rgba(255,255,255,.85); box-shadow: 0 3px 0 rgba(0,0,0,.2); }
-.touch__actions { position: absolute; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(20px + var(--safe-b)); display: grid; grid-template-columns: repeat(2, 72px); grid-template-rows: repeat(2, 72px); gap: 12px; }
-.tbtn { width: 72px; height: 72px; border-radius: 50%; border: 0; background: rgba(255,250,240,.9); color: var(--ink); font: 800 26px var(--font); box-shadow: 0 4px 0 rgba(0,0,0,.25); touch-action: none; }
+.touch__actions { position: absolute; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(20px + var(--safe-b)); display: flex; flex-wrap: wrap-reverse; flex-direction: row-reverse; justify-content: flex-start; align-items: flex-end; gap: 12px; width: 180px; }
+.tbtn { width: 72px; height: 72px; border-radius: 50%; border: 0; background: rgba(255,250,240,.9); color: var(--ink); font: 800 20px var(--font); box-shadow: 0 4px 0 rgba(0,0,0,.25); touch-action: none; }
+.tbtn--primary { width: 88px; height: 88px; background: var(--accent); font-size: 24px; }
 .tbtn.is-down { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,.25); }
-.tbtn--jump { grid-column: 2; grid-row: 2; width: 84px; height: 84px; margin: -6px; background: var(--accent); }
-.tbtn--interact { grid-column: 1; grid-row: 2; }
-.tbtn--sprint { grid-column: 2; grid-row: 1; }
-.tbtn[hidden] { display: none; }
+
+/* Minikarte + Kompass */
+.minimap { position: fixed; z-index: 11; top: calc(12px + var(--safe-t)); right: calc(12px + env(safe-area-inset-right, 0px)); border-radius: 50%; box-shadow: 0 3px 0 rgba(0,0,0,.2); pointer-events: none; line-height: 0; }
+.compass { position: fixed; z-index: 11; top: calc(12px + var(--safe-t)); left: 50%; transform: translateX(-50%); width: min(280px, 42vw); height: 30px; overflow: hidden; border-radius: 99px; background: rgba(255,250,240,.92); box-shadow: 0 3px 0 rgba(0,0,0,.18); pointer-events: none; font-family: var(--font); }
+.compass__strip { position: absolute; left: 50%; top: 0; margin-left: -28px; display: flex; height: 100%; align-items: center; will-change: transform; }
+.compass__strip span { flex: none; width: 56px; text-align: center; font-weight: 800; font-size: 14px; color: var(--ink); }
+.compass__strip span.is-north { color: #e0452b; }
+.compass__needle { position: absolute; left: 50%; bottom: 0; width: 0; height: 0; margin-left: -6px; border: 6px solid transparent; border-bottom-color: #e0452b; }
+.hud__job { top: calc(176px + var(--safe-t)); }
+@media (max-width: 700px) { .hud__job { top: calc(136px + var(--safe-t)); } .compass { height: 26px; } }
+
+/* Beim Fahren auf dem Handy übernimmt der Aus-Knopf, der Hinweis verdeckt sonst die Mitte */
+body.is-touch.is-driving .hud__prompt:not(.is-blocked) { display: none; }

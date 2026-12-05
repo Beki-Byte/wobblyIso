@@ -2,7 +2,7 @@
  * Einheitlicher Eingabezustand für Tastatur, Maus und Touch.
  * Spielsysteme lesen nur diesen Zustand, nie direkt DOM-Events.
  */
-export type Action = 'jump' | 'interact' | 'sprint';
+export type Action = 'jump' | 'interact' | 'sprint' | 'down';
 
 export class Input {
   /** Bewegung: x = rechts, y = vorwärts, jeweils -1..1 */
@@ -104,6 +104,8 @@ export class Input {
     Enter: 'interact',
     ShiftLeft: 'sprint',
     ShiftRight: 'sprint',
+    KeyC: 'down',
+    ControlLeft: 'down',
   };
 
   private onKeyDown = (e: KeyboardEvent) => {
