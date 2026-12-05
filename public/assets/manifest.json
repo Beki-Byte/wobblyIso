@@ -2514,6 +2514,151 @@
       "metalness": 0,
       "roughness": 0.6,
       "source": "https://kenney.nl/assets/coaster-kit"
+    },
+    "vehicle.car.starter": {
+      "file": "models/kenney/cars/sedan.glb",
+      "scale": 1.57,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.5,
+      "source": "https://kenney.nl/assets/car-kit",
+      "offset": [
+        0,
+        -0.57,
+        0
+      ]
+    },
+    "vehicle.truck.delivery": {
+      "file": "models/kenney/cars/delivery.glb",
+      "scale": 1.97,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.5,
+      "source": "https://kenney.nl/assets/car-kit",
+      "offset": [
+        0,
+        -0.95,
+        0
+      ]
+    },
+    "prop.harbor.warehouse-h": {
+      "file": "models/kenney/industrial/building-h.glb",
+      "scale": 16,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-industrial"
+    },
+    "prop.harbor.warehouse-i": {
+      "file": "models/kenney/industrial/building-i.glb",
+      "scale": 16,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-industrial"
+    },
+    "prop.harbor.warehouse-j": {
+      "file": "models/kenney/industrial/building-j.glb",
+      "scale": 16,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-industrial"
+    },
+    "prop.harbor.warehouse-k": {
+      "file": "models/kenney/industrial/building-k.glb",
+      "scale": 16,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-industrial"
+    },
+    "prop.harbor.warehouse-s": {
+      "file": "models/kenney/industrial/building-s.glb",
+      "scale": 16,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-industrial"
+    },
+    "prop.harbor.tank": {
+      "file": "models/kenney/industrial/detail-tank.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-industrial"
+    },
+    "prop.vehicle.delivery-flat": {
+      "file": "models/kenney/cars/delivery-flat.glb",
+      "scale": 1.97,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/car-kit"
+    },
+    "prop.vehicle.truck-flat": {
+      "file": "models/kenney/cars/truck-flat.glb",
+      "scale": 1.7,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/car-kit"
+    },
+    "prop.vehicle.van": {
+      "file": "models/kenney/cars/van.glb",
+      "scale": 1.6,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/car-kit"
+    },
+    "prop.vehicle.delivery": {
+      "file": "models/kenney/cars/delivery.glb",
+      "scale": 1.97,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/car-kit"
+    },
+    "prop.vehicle.sedan": {
+      "file": "models/kenney/cars/sedan.glb",
+      "scale": 1.57,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/car-kit"
+    },
+    "prop.harbor.box": {
+      "file": "models/kenney/cars/box.glb",
+      "scale": 1.6,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/car-kit"
+    },
+    "prop.street.cone": {
+      "file": "models/kenney/cars/cone.glb",
+      "scale": 1.6,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/car-kit"
     }
   }
 }

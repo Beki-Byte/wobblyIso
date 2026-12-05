@@ -146,19 +146,29 @@ function harborProps(t: TerrainModel): PropPlacement[] {
   float('prop.harbor.ship-cargo', 201.5, -48, 0, -1.2);
   float('prop.harbor.ship-cargo-b', 201.5, 42, 180, -1.2);
 
-  // ---------- Lagerzone: Containerdepot in Reihen mit Fahrgassen (niedriger als das Terminal) ----------
-  for (const [z0, z1] of [[-88, -26], [6, 64]] as const) {
-    for (const bx of [70, 92]) {
-      for (let z = z0; z <= z1; z += 6.4) {
-        if (Math.abs(z - (z0 + z1) / 2) < 5) continue; // Quergasse
-        for (let c = 0; c < 4; c++) {
-          if (rand() < 0.12) continue;
-          const levels = 1 + Math.floor(rand() * 2.2);
-          for (let l = 0; l < levels; l++) put(`prop.harbor.container-${pick(kinds)}`, bx + c * 3.2, z, 0, 'box', undefined, l * C_H);
-        }
-      }
-    }
+  // ---------- Lagerzone: Lagerhallen (City Kit Industrial) mit Vorplätzen, Lieferwagen und Containern ----------
+  // Tore zeigen nach Osten zur Kaistraße; dort Ladezone, im Westen Container und Tanks
+  put('prop.harbor.warehouse-s', 84, -74, 270, 'box');
+  put('prop.harbor.warehouse-h', 84, -36, 180, 'box');
+  put('prop.harbor.warehouse-k', 84, 16, 180, 'box');
+  put('prop.harbor.warehouse-j', 84, 50, 180, 'box');
+  // Ladezone: Lieferwagen rückwärts an den Toren, Kisten, Pylonen
+  for (const [z, asset] of [[-84, 'prop.vehicle.delivery-flat'], [-70, 'prop.vehicle.delivery'], [-40, 'prop.vehicle.truck-flat'], [12, 'prop.vehicle.delivery'], [22, 'prop.vehicle.van'], [46, 'prop.vehicle.delivery-flat']] as const)
+    put(asset, 102, z, 270, 'box');
+  for (const [x, z, h] of [[97, -62, 10], [98, -60.5, 40], [97.5, -28, 0], [97, 5, 25], [98.2, 6, 70], [97, 58, 15], [98, 32, 0], [99, 33.4, 30]] as const) {
+    put('prop.harbor.box', x, z, h, 'box');
+    if (rand() < 0.5) put('prop.harbor.box', x, z, h + 20, 'box', undefined, 1.13);
   }
+  for (const [x, z] of [[106, -55], [106, -52], [106, 28], [106, 31]] as const) put('prop.street.cone', x, z, 0, 'none');
+  // Westseite: Containerreihen und Tanks
+  for (const [z0, z1] of [[-90, -22], [4, 66]] as const)
+    for (let z = z0; z <= z1; z += 6.4) {
+      if (rand() < 0.2) continue;
+      const levels = 1 + Math.floor(rand() * 2.2);
+      for (let l = 0; l < levels; l++) put(`prop.harbor.container-${pick(kinds)}`, 68.5, z, 0, 'box', undefined, l * C_H);
+    }
+  put('prop.harbor.tank', 86, -50, 0, 'mesh');
+  put('prop.harbor.tank', 86, 33, 90, 'mesh');
   for (const [x, z] of [[108, -88], [66, -24], [108, 6], [66, 66]] as const) put('prop.street.dumpster', x, z, 90, 'box');
   for (const [x, z] of [[66, -90], [110, -40], [66, 30], [110, 66]] as const) put('prop.street.light-curved', x, z, x < 90 ? -90 : 90, 'trunk');
 

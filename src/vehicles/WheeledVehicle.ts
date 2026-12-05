@@ -21,6 +21,13 @@ export class WheeledVehicle extends Vehicle {
   private readonly wq = new THREE.Quaternion();
   private readonly axisX = new THREE.Vector3(1, 0, 0);
   private readonly axisY = new THREE.Vector3(0, 1, 0);
+  /**
+   * Modelle mit eigenen Radknoten (z. B. Kenney Car Kit): Die sichtbaren Räder bleiben in ihren
+   * Radkästen, nur Federweg, Drehung und Lenkung kommen aus der Physik. Je Rad: Umrechnung
+   * Fahrzeug → Elternknoten, Radmitte (Fahrzeugraum), sichtbarer Radius, Mitte im Knotenraum.
+   */
+  private readonly modelWheels: ({ toParent: THREE.Matrix4; centre: THREE.Vector3; radius: number; offset: THREE.Vector3 } | null)[] = [];
+  private readonly wheelTmp = new THREE.Vector3();
 
   constructor(def: WheeledVehicleDef, ctx: VehicleContext) {
     super(def, ctx);
@@ -38,8 +45,41 @@ export class WheeledVehicle extends Vehicle {
     this.root.add(model.scene);
     scene.add(this.root);
 
+    this.root.updateMatrixWorld(true);
+    const rootInv = this.root.matrixWorld.clone().invert();
+    const used = new Set<THREE.Object3D>();
     for (const w of this.def.wheels) {
-      const node = w.node ? model.scene.getObjectByName(w.node) ?? null : model.scene.getObjectByName(`__wheel_${this.def.wheels.indexOf(w)}`) ?? null;
+      let node: THREE.Object3D | null = w.node ? model.scene.getObjectByName(w.node) ?? null : model.scene.getObjectByName(`__wheel_${this.def.wheels.indexOf(w)}`) ?? null;
+      let info: (typeof this.modelWheels)[number] = null;
+      if (!node && !model.isPlaceholder) {
+        // Radknoten des Modells im passenden Viertel (vorne/hinten, links/rechts) suchen
+        let best = Infinity;
+        model.scene.traverse((o) => {
+          if (used.has(o) || !/wheel/i.test(o.name) || !o.parent || /wheel/i.test(o.parent.name)) return;
+          const box = new THREE.Box3().setFromObject(o);
+          if (box.isEmpty()) return;
+          const c = box.getCenter(new THREE.Vector3()).applyMatrix4(rootInv);
+          if (Math.sign(c.x) !== Math.sign(w.position[0]) || Math.sign(c.z) !== Math.sign(w.position[2])) return;
+          const d = Math.hypot(c.x - w.position[0], c.z - w.position[2]);
+          if (d < best) {
+            best = d;
+            node = o;
+          }
+        });
+        const found = node as THREE.Object3D | null;
+        if (found) {
+          node = found;
+          used.add(node);
+          const box = new THREE.Box3().setFromObject(node);
+          const centre = box.getCenter(new THREE.Vector3()).applyMatrix4(rootInv);
+          const size = box.getSize(new THREE.Vector3());
+          const toParent = rootInv.clone().multiply(node.parent!.matrixWorld).invert();
+          // Radmitte im Knotenraum (Kenney-Räder haben den Ursprung an der Innenseite)
+          const offset = box.getCenter(new THREE.Vector3()).applyMatrix4(node.matrixWorld.clone().invert());
+          info = { toParent, centre, radius: size.y / 2, offset };
+        }
+      }
+      this.modelWheels.push(info);
       this.wheelNodes.push(node);
       this.wheelBase.push(node ? node.quaternion.clone() : new THREE.Quaternion());
       this.spin.push(0);
@@ -123,7 +163,13 @@ export class WheeledVehicle extends Vehicle {
       const node = this.wheelNodes[i];
       if (!node) return;
       const len = this.controller.wheelSuspensionLength(i) ?? this.def.suspension.restLength;
-      node.position.set(wd.position[0], wd.position[1] - len, wd.position[2]);
+      const mw = this.modelWheels[i];
+      if (mw) {
+        // sichtbares Rad steht auf demselben Boden wie das Physikrad
+        const y = wd.position[1] - len - wd.radius + mw.radius;
+        this.wheelTmp.set(mw.centre.x, y, mw.centre.z).applyMatrix4(mw.toParent).sub(mw.offset);
+        node.position.copy(this.wheelTmp);
+      } else node.position.set(wd.position[0], wd.position[1] - len, wd.position[2]);
       this.spin[i] = this.controller.wheelRotation(i) ?? this.spin[i];
       node.quaternion
         .copy(this.wheelBase[i])
