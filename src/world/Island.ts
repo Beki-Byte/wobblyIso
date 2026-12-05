@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import { AssetManager, type LoadedModel } from '../assets/AssetManager';
-import type { Physics, RAPIER } from '../core/Physics';
-import type { IslandDefinition } from './islands/IslandDefinition';
+import { mergeStatic } from '../assets/StaticBatch';
+import { Groups, groups, RAPIER, type Physics } from '../core/Physics';
+import type { IslandDefinition, PropCollider } from './islands/IslandDefinition';
 
 export type IslandState = 'unloaded' | 'loading' | 'loaded';
 
@@ -16,6 +17,8 @@ export class Island {
   private readonly full = new THREE.Group();
   private readonly proxy = new THREE.Group();
   private body: RAPIER.RigidBody | null = null;
+  /** Kollisionsformen der Props (einmal berechnet, bei jedem Laden wiederverwendet) */
+  private propColliders: RAPIER.ColliderDesc[] = [];
   state: IslandState = 'unloaded';
   isPlaceholder = false;
   private proxyLoaded = false;
@@ -75,14 +78,7 @@ export class Island {
       } else {
         this.full.add(terrain.scene);
       }
-      for (const p of this.def.props ?? []) {
-        const model = await assets.get(p.asset);
-        model.scene.position.set(...p.position);
-        model.scene.rotation.y = THREE.MathUtils.degToRad(p.heading ?? 0);
-        if (p.scale) model.scene.scale.setScalar(p.scale);
-        model.scene.userData.collider = p.collider ?? 'mesh';
-        this.full.add(model.scene);
-      }
+      await this.buildProps(assets);
     }
     // Kollision: bevorzugt COL_-Meshes, sonst sichtbare Geometrie
     let hasCol = false;
@@ -92,14 +88,41 @@ export class Island {
     this.body = physics.addStaticTrimesh(this.full, (m) => {
       let o: THREE.Object3D | null = m;
       while (o && o !== this.full) {
-        if (o.userData.collider === 'none') return false;
+        if (o.userData.collider) return false; // Props haben eigene Kollision
         o = o.parent;
       }
       return hasCol ? AssetManager.isColliderNode(m) : true;
     });
+    for (const desc of this.propColliders) physics.world.createCollider(desc, this.body);
     this.full.visible = true;
     this.proxy.visible = false;
     this.state = 'loaded';
+  }
+
+  /**
+   * Props laden, Kollisionsformen ableiten, dann alles zu wenigen Meshes zusammenfassen.
+   * Die Kollision wird VOR dem Zusammenfassen aus den Einzelmodellen berechnet.
+   */
+  private async buildProps(assets: AssetManager): Promise<void> {
+    const props = this.def.props ?? [];
+    if (!props.length) return;
+    const group = new THREE.Group();
+    group.name = 'props';
+    this.full.add(group);
+    const models = await Promise.all(props.map((p) => assets.get(p.asset)));
+    props.forEach((p, i) => {
+      const s = models[i].scene;
+      s.position.set(...p.position);
+      s.rotation.y = THREE.MathUtils.degToRad(p.heading ?? 0);
+      if (p.scale) s.scale.setScalar(p.scale);
+      group.add(s);
+    });
+    this.root.updateWorldMatrix(true, true);
+    props.forEach((p, i) => this.propColliders.push(...colliderFor(models[i].scene, p.collider ?? 'mesh')));
+    const batch = mergeStatic(group);
+    batch.userData.collider = 'none';
+    this.full.remove(group);
+    this.full.add(batch);
   }
 
   unload(physics: Physics): void {
@@ -111,6 +134,57 @@ export class Island {
     this.proxy.visible = true;
     this.state = 'unloaded';
   }
+}
+
+const WORLD_GROUPS = groups(Groups.WORLD, 0xffff);
+
+/** Kollisionsformen eines platzierten Props in Weltkoordinaten (die Insel bewegt sich nie). */
+function colliderFor(obj: THREE.Object3D, kind: PropCollider): RAPIER.ColliderDesc[] {
+  if (kind === 'none') return [];
+  const out: RAPIER.ColliderDesc[] = [];
+  const v = new THREE.Vector3();
+  if (kind === 'mesh') {
+    obj.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (!m.isMesh) return;
+      const pos = m.geometry.getAttribute('position');
+      const verts = new Float32Array(pos.count * 3);
+      for (let i = 0; i < pos.count; i++) {
+        v.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld);
+        verts.set([v.x, v.y, v.z], i * 3);
+      }
+      const idx = m.geometry.index ? new Uint32Array(m.geometry.index.array) : Uint32Array.from({ length: pos.count }, (_, i) => i);
+      out.push(RAPIER.ColliderDesc.trimesh(verts, idx).setCollisionGroups(WORLD_GROUPS).setFriction(0.9));
+    });
+    return out;
+  }
+  // Begrenzungsquader im eigenen (gedrehten) Koordinatensystem des Props
+  const inv = obj.matrixWorld.clone().invert();
+  const box = new THREE.Box3();
+  const m4 = new THREE.Matrix4();
+  obj.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (!m.isMesh) return;
+    m.geometry.computeBoundingBox();
+    box.union(m.geometry.boundingBox!.clone().applyMatrix4(m4.multiplyMatrices(inv, m.matrixWorld)));
+  });
+  const pos = new THREE.Vector3();
+  const quat = new THREE.Quaternion();
+  const scl = new THREE.Vector3();
+  obj.matrixWorld.decompose(pos, quat, scl);
+  const size = box.getSize(new THREE.Vector3()).multiply(scl);
+  const center = box.getCenter(new THREE.Vector3()).applyMatrix4(obj.matrixWorld);
+  if (kind === 'box') {
+    out.push(
+      RAPIER.ColliderDesc.cuboid(size.x / 2, size.y / 2, size.z / 2).setTranslation(center.x, center.y, center.z).setRotation(quat).setCollisionGroups(WORLD_GROUPS).setFriction(0.9),
+    );
+  } else {
+    // Stamm: dünner Zylinder am Pivot (Stammfuß) bis etwa 60 % der Höhe
+    const r = Math.max(0.25, Math.min(size.x, size.z) * 0.07);
+    const h = size.y * 0.6;
+    out.push(RAPIER.ColliderDesc.cylinder(h / 2, r).setTranslation(pos.x, pos.y + h / 2, pos.z).setCollisionGroups(WORLD_GROUPS).setFriction(0.9));
+  }
+  return out;
 }
 
 export type { LoadedModel };

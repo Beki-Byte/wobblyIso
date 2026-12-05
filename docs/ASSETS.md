@@ -22,6 +22,19 @@ grauen Platzhalter (unten links steht dann „Entwicklungsmodus“).
 }
 ```
 
+Optionale Felder:
+
+| Feld | Wirkung |
+|---|---|
+| `scale`, `rotateY` | Skalierung auf Meter, Drehung nach +Z |
+| `offset` | Verschiebung in Metern nach dem Skalieren (z. B. Rumpf passend zur Physik-Box) |
+| `metalness`, `roughness` | Material an den Spielstil angleichen (Kenney: 0 / 0.6) |
+| `srgbColors` | Farbwerte der Datei sind sRGB statt linear (Kenney Nature Kit) |
+
+Gleiche Materialien verschiedener Dateien werden beim Laden zusammengelegt; Insel-Props
+(`props` in der Insel-Definition) werden pro Material zu einem Mesh zusammengefasst
+(wenige Zeichenaufrufe auf dem Handy). Kollision je Prop: `mesh`, `box`, `trunk` oder `none`.
+
 `license`, `author` und `source` sind Pflicht. Es dürfen nur Modelle verwendet
 werden, deren Lizenz die Nutzung erlaubt (z. B. CC0, CC-BY mit Namensnennung,
 eigene Modelle oder gekaufte Modelle mit passender Lizenz). Keine Dateien aus
@@ -29,12 +42,20 @@ anderen Spielen.
 
 ## Benötigte Schlüssel (Stand jetzt)
 
+Fehlt noch (Spiel nutzt Platzhalter, Hinweis „Entwicklungsmodus“):
+
 | Schlüssel | Was | Hinweise |
 |---|---|---|
-| `character.iso` | Spielfigur | siehe „Figur“ |
-| `island.starter` | Gelände der Startinsel | siehe „Inseln“ |
+| `character.iso` | Spielfigur | siehe „Figur“; Gestaltung wird separat abgestimmt |
+| `island.city`, `island.harbor`, `island.beach` | Gelände der drei Inseln (Boden, Straßen, Kai, Strand, Hügel) | siehe „Inseln“ |
+| `island.city.proxy`, `island.harbor.proxy`, `island.beach.proxy` | vereinfachte Fernmodelle (optional) | wenige hundert Dreiecke |
 | `vehicle.car.starter` | Stadtauto | siehe „Fahrzeuge“ |
 | `vehicle.truck.delivery` | Liefer-LKW | siehe „Fahrzeuge“ |
+| `vehicle.heli.light` | Hubschrauber | Nodes `Rotor_Main`, `Rotor_Tail` |
+| `vehicle.ship.carrier` | Flugzeugträger (ca. 40 × 176 m, Deck auf 12 m) | Maße passend zur Physik in `ShipVehicle.ts` |
+
+Vorhanden (Kenney, CC0): `vehicle.boat.small` und alle `prop.*`-Schlüssel – Liste und Eignung in
+[ASSET_LIBRARY.md](ASSET_LIBRARY.md).
 
 ## Allgemeine Regeln
 

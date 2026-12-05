@@ -32,6 +32,24 @@ export interface LandingZoneDef {
 }
 
 /**
+ * Kollision eines Props:
+ *  - mesh:  exakte Form (Häuser, Schiffe – man kann darauf herumklettern)
+ *  - box:   Quader um das Modell (Container, Kisten)
+ *  - trunk: schmaler Zylinder unten (Bäume, Palmen – man läuft unter den Blättern durch)
+ *  - none:  keine (Gras, Blumen)
+ */
+export type PropCollider = 'mesh' | 'box' | 'trunk' | 'none';
+
+export interface PropPlacement {
+  asset: string;
+  position: Vec3;
+  heading?: number;
+  /** Zusätzlicher Faktor auf die Manifest-Skalierung */
+  scale?: number;
+  collider?: PropCollider;
+}
+
+/**
  * Beschreibt eine Insel vollständig über Daten. Alle Koordinaten sind LOKAL zur Insel;
  * wo die Insel im Meer liegt, steht in der Welt-Definition.
  * Neue Insel = neue Datei + Eintrag in islands/registry.ts + Platzierung in der Welt.
@@ -47,8 +65,8 @@ export interface IslandDefinition {
   terrainAsset: string;
   /** Optionales vereinfachtes Modell für große Entfernung */
   proxyAsset?: string;
-  /** Zusätzliche Modelle (Gebäude, Riesenrad, Leuchtturm …) */
-  props?: { asset: string; position: Vec3; heading?: number; scale?: number; collider?: 'mesh' | 'none' }[];
+  /** Zusätzliche Modelle (Gebäude, Bäume, Container …), werden beim Laden zusammengefasst */
+  props?: PropPlacement[];
   /** Spawnpunkt, wenn das Spiel auf dieser Insel beginnt */
   playerSpawn?: { position: Vec3; heading: number };
   vehicles: VehicleSpawn[];

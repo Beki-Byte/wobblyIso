@@ -15,6 +15,13 @@ export interface AssetEntry {
   scale?: number;
   /** Drehung um Y in Grad, falls das Modell nicht nach +Z schaut */
   rotateY?: number;
+  /** Verschiebung in Metern nach dem Skalieren (z. B. damit der Rumpf zur Physik-Box passt) */
+  offset?: [number, number, number];
+  /** Material-Angleichung an den Spielstil (überschreibt die Werte aus der Datei) */
+  metalness?: number;
+  roughness?: number;
+  /** Farbwerte in der Datei sind sRGB statt linear (manche Exporter) → beim Laden umrechnen */
+  srgbColors?: boolean;
   /** Lizenzangaben – Pflicht, siehe docs/ASSETS.md */
   license: string;
   author: string;
@@ -42,6 +49,8 @@ type Progress = (loaded: number, total: number, label: string) => void;
 export class AssetManager {
   private manifest: Manifest = { assets: {} };
   private readonly cache = new Map<string, GLTF | null>();
+  /** Gemeinsame Materialien über Dateien hinweg → weniger Zeichenaufrufe nach dem Zusammenfassen */
+  private readonly materials = new Map<string, THREE.Material>();
   private readonly loader = new GLTFLoader();
   private readonly base = `${import.meta.env.BASE_URL}assets/`;
   readonly missing: string[] = [];
@@ -91,6 +100,7 @@ export class AssetManager {
     const scene = cloneSkinned(gltf.scene) as THREE.Group;
     if (entry?.scale) scene.scale.setScalar(entry.scale);
     if (entry?.rotateY) scene.rotation.y = THREE.MathUtils.degToRad(entry.rotateY);
+    if (entry?.offset) scene.position.set(...entry.offset);
     const wrapper = new THREE.Group();
     wrapper.name = key;
     wrapper.add(scene);
@@ -109,9 +119,37 @@ export class AssetManager {
         console.warn(`[Assets] ${key} (${entry.file}) konnte nicht geladen werden`, err);
       }
     }
+    if (gltf && entry) this.shareMaterials(gltf.scene, entry);
     if (!gltf) this.missing.push(key);
     this.cache.set(key, gltf);
     return gltf;
+  }
+
+  /**
+   * Gleiche Materialien (gleicher Ordner, Name, Farbe) werden zu EINEM Material zusammengelegt
+   * und an den Spielstil angepasst. Einige Pakete exportieren metallicFactor 1 → ohne Korrektur
+   * wirken sie dunkel und speckig.
+   */
+  private shareMaterials(root: THREE.Object3D, entry: AssetEntry): void {
+    const dir = entry.file.slice(0, entry.file.lastIndexOf('/') + 1);
+    root.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (!m.isMesh || Array.isArray(m.material)) return;
+      const mat = m.material as THREE.MeshStandardMaterial;
+      const key = `${dir}|${mat.name}|${mat.color?.getHexString()}|${mat.map ? 'tex' : ''}|${entry.metalness ?? ''}|${entry.roughness ?? ''}|${entry.srgbColors ? 's' : ''}`;
+      let shared = this.materials.get(key) as THREE.MeshStandardMaterial | undefined;
+      if (!shared) {
+        shared = mat;
+        if (entry.metalness !== undefined) shared.metalness = entry.metalness;
+        if (entry.roughness !== undefined) shared.roughness = entry.roughness;
+        if (entry.srgbColors && shared.color) shared.color.convertSRGBToLinear();
+        this.materials.set(key, shared);
+      } else if (shared !== mat) {
+        mat.map?.dispose();
+        mat.dispose();
+      }
+      m.material = shared;
+    });
   }
 
   /** Schatten aktivieren, Kollisions-Hilfsmeshes ausblenden. */

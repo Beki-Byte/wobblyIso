@@ -1,3 +1,564 @@
 {
-  "assets": {}
+  "assets": {
+    "prop.city.house-a": {
+      "file": "models/kenney/city/building-type-a.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban"
+    },
+    "prop.city.house-b": {
+      "file": "models/kenney/city/building-type-b.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban"
+    },
+    "prop.city.house-c": {
+      "file": "models/kenney/city/building-type-c.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban"
+    },
+    "prop.city.house-d": {
+      "file": "models/kenney/city/building-type-d.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban"
+    },
+    "prop.city.house-e": {
+      "file": "models/kenney/city/building-type-e.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban"
+    },
+    "prop.city.house-f": {
+      "file": "models/kenney/city/building-type-f.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban"
+    },
+    "prop.city.house-g": {
+      "file": "models/kenney/city/building-type-g.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban"
+    },
+    "prop.city.house-h": {
+      "file": "models/kenney/city/building-type-h.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban"
+    },
+    "prop.city.house-i": {
+      "file": "models/kenney/city/building-type-i.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban"
+    },
+    "prop.city.house-j": {
+      "file": "models/kenney/city/building-type-j.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban"
+    },
+    "prop.city.house-k": {
+      "file": "models/kenney/city/building-type-k.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban"
+    },
+    "prop.city.house-l": {
+      "file": "models/kenney/city/building-type-l.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban"
+    },
+    "prop.city.house-m": {
+      "file": "models/kenney/city/building-type-m.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban"
+    },
+    "prop.city.house-n": {
+      "file": "models/kenney/city/building-type-n.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban"
+    },
+    "prop.city.house-o": {
+      "file": "models/kenney/city/building-type-o.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban"
+    },
+    "prop.city.house-p": {
+      "file": "models/kenney/city/building-type-p.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban"
+    },
+    "prop.city.house-q": {
+      "file": "models/kenney/city/building-type-q.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban"
+    },
+    "prop.city.house-r": {
+      "file": "models/kenney/city/building-type-r.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban"
+    },
+    "prop.city.house-s": {
+      "file": "models/kenney/city/building-type-s.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban"
+    },
+    "prop.city.house-t": {
+      "file": "models/kenney/city/building-type-t.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban"
+    },
+    "prop.city.house-u": {
+      "file": "models/kenney/city/building-type-u.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban"
+    },
+    "prop.city.tree-large": {
+      "file": "models/kenney/city/tree-large.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban"
+    },
+    "prop.city.tree-small": {
+      "file": "models/kenney/city/tree-small.glb",
+      "scale": 8,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban"
+    },
+    "prop.city.planter": {
+      "file": "models/kenney/city/planter.glb",
+      "scale": 6,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban"
+    },
+    "prop.city.fence-4": {
+      "file": "models/kenney/city/fence-1x4.glb",
+      "scale": 5,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban"
+    },
+    "prop.city.fence-3": {
+      "file": "models/kenney/city/fence-1x3.glb",
+      "scale": 5,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-suburban"
+    },
+    "prop.nature.palm-tall": {
+      "file": "models/kenney/nature/tree_palmTall.glb",
+      "scale": 6,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true
+    },
+    "prop.nature.palm-detailed": {
+      "file": "models/kenney/nature/tree_palmDetailedTall.glb",
+      "scale": 6,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true
+    },
+    "prop.nature.palm-bend": {
+      "file": "models/kenney/nature/tree_palmBend.glb",
+      "scale": 6,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true
+    },
+    "prop.nature.palm-short": {
+      "file": "models/kenney/nature/tree_palmShort.glb",
+      "scale": 6,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true
+    },
+    "prop.nature.tree-round": {
+      "file": "models/kenney/nature/tree_default.glb",
+      "scale": 6,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true
+    },
+    "prop.nature.tree-oak": {
+      "file": "models/kenney/nature/tree_oak.glb",
+      "scale": 6,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true
+    },
+    "prop.nature.tree-detailed": {
+      "file": "models/kenney/nature/tree_detailed.glb",
+      "scale": 6,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true
+    },
+    "prop.nature.tree-fat": {
+      "file": "models/kenney/nature/tree_fat.glb",
+      "scale": 6,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true
+    },
+    "prop.nature.rock-a": {
+      "file": "models/kenney/nature/rock_largeA.glb",
+      "scale": 5,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true
+    },
+    "prop.nature.rock-b": {
+      "file": "models/kenney/nature/rock_largeB.glb",
+      "scale": 5,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true
+    },
+    "prop.nature.rock-d": {
+      "file": "models/kenney/nature/rock_largeD.glb",
+      "scale": 5,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true
+    },
+    "prop.nature.rock-f": {
+      "file": "models/kenney/nature/rock_largeF.glb",
+      "scale": 5,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true
+    },
+    "prop.nature.rock-tall-a": {
+      "file": "models/kenney/nature/rock_tallA.glb",
+      "scale": 5,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true
+    },
+    "prop.nature.rock-tall-b": {
+      "file": "models/kenney/nature/rock_tallB.glb",
+      "scale": 5,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true
+    },
+    "prop.nature.bush-detailed": {
+      "file": "models/kenney/nature/plant_bushDetailed.glb",
+      "scale": 4,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true
+    },
+    "prop.nature.bush-large": {
+      "file": "models/kenney/nature/plant_bushLarge.glb",
+      "scale": 4,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true
+    },
+    "prop.nature.grass": {
+      "file": "models/kenney/nature/grass_large.glb",
+      "scale": 4,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true
+    },
+    "prop.nature.flower-red": {
+      "file": "models/kenney/nature/flower_redA.glb",
+      "scale": 4,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true
+    },
+    "prop.nature.flower-yellow": {
+      "file": "models/kenney/nature/flower_yellowA.glb",
+      "scale": 4,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true
+    },
+    "prop.nature.flower-purple": {
+      "file": "models/kenney/nature/flower_purpleA.glb",
+      "scale": 4,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true
+    },
+    "prop.nature.log": {
+      "file": "models/kenney/nature/log_large.glb",
+      "scale": 4,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true
+    },
+    "prop.nature.tent": {
+      "file": "models/kenney/nature/tent_detailedOpen.glb",
+      "scale": 5,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true
+    },
+    "prop.nature.campfire": {
+      "file": "models/kenney/nature/campfire_stones.glb",
+      "scale": 4,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true
+    },
+    "prop.nature.sign": {
+      "file": "models/kenney/nature/sign.glb",
+      "scale": 4,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/nature-kit",
+      "srgbColors": true
+    },
+    "vehicle.boat.small": {
+      "file": "models/kenney/watercraft/boat-speed-a.glb",
+      "scale": 1.4,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/watercraft-pack",
+      "offset": [
+        0,
+        -0.55,
+        0
+      ]
+    },
+    "prop.harbor.container-a": {
+      "file": "models/kenney/watercraft/cargo-container-a.glb",
+      "scale": 2.2,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/watercraft-pack"
+    },
+    "prop.harbor.container-b": {
+      "file": "models/kenney/watercraft/cargo-container-b.glb",
+      "scale": 2.2,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/watercraft-pack"
+    },
+    "prop.harbor.container-c": {
+      "file": "models/kenney/watercraft/cargo-container-c.glb",
+      "scale": 2.2,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/watercraft-pack"
+    },
+    "prop.harbor.cargo-pile-a": {
+      "file": "models/kenney/watercraft/cargo-pile-a.glb",
+      "scale": 2.2,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/watercraft-pack"
+    },
+    "prop.harbor.cargo-pile-b": {
+      "file": "models/kenney/watercraft/cargo-pile-b.glb",
+      "scale": 2.2,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/watercraft-pack"
+    },
+    "prop.harbor.buoy": {
+      "file": "models/kenney/watercraft/buoy.glb",
+      "scale": 1.5,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/watercraft-pack"
+    },
+    "prop.harbor.buoy-flag": {
+      "file": "models/kenney/watercraft/buoy-flag.glb",
+      "scale": 1.5,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/watercraft-pack"
+    },
+    "prop.harbor.ship-cargo": {
+      "file": "models/kenney/watercraft/ship-cargo-a.glb",
+      "scale": 7,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/watercraft-pack"
+    }
+  }
 }
