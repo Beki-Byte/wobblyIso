@@ -70,3 +70,35 @@ body.is-touch .touch { display: block; }
 
 /* Beim Fahren auf dem Handy übernimmt der Aus-Knopf, der Hinweis verdeckt sonst die Mitte */
 body.is-touch.is-driving .hud__prompt:not(.is-blocked) { display: none; }
+
+/* Aufgabenbuch + Aufgaben-Tafeln */
+.chip--btn { pointer-events: auto; border: 0; font: 800 16px var(--font); color: var(--ink); padding: 6px 14px; cursor: pointer; }
+.chip--btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0,0,0,.18); }
+.journal { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; background: rgba(15,25,45,.45); font-family: var(--font); color: var(--ink); touch-action: pan-y; }
+.journal[hidden] { display: none; }
+.journal__panel { width: min(560px, 94vw); max-height: min(82vh, 760px); overflow-y: auto; -webkit-overflow-scrolling: touch; background: var(--paper); border-radius: 20px; padding: 14px 16px 18px; box-shadow: 0 6px 0 rgba(0,0,0,.2); }
+.journal__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.journal__title { font-weight: 800; font-size: 22px; }
+.journal__note { margin: 8px 0 0; font-size: 14px; opacity: .8; }
+.journal__tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.jtab { border: 0; border-radius: 99px; padding: 7px 12px; font: 800 14px var(--font); background: #ece4d2; color: var(--ink); cursor: pointer; }
+.jtab.is-on { background: var(--accent); }
+.jlist { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.jrow { display: flex; gap: 10px; align-items: center; background: #fff; border-radius: 14px; padding: 10px 12px; border-left: 6px solid #ffd84a; }
+.jrow--main { border-left-color: #ffb02e; }
+.jrow--side { border-left-color: #7dd3fc; }
+.jrow--challenge { border-left-color: #c084fc; }
+.jrow__main { flex: 1; min-width: 0; }
+.jrow__kind { font-size: 12px; font-weight: 700; opacity: .65; }
+.jrow__name { font-weight: 800; font-size: 17px; }
+.jrow__desc { font-size: 14px; margin-top: 2px; }
+.jrow__status { font-size: 13px; margin-top: 4px; opacity: .85; }
+.jrow__status .is-done { color: #15803d; }
+.jrow__status .is-run { color: #c2410c; }
+.jbtn { border: 0; border-radius: 12px; padding: 10px 14px; font: 800 15px var(--font); background: var(--accent); color: var(--ink); cursor: pointer; white-space: nowrap; box-shadow: 0 3px 0 rgba(0,0,0,.18); }
+.jbtn--ghost { background: #ece4d2; }
+.jbtn--warn { background: var(--danger); color: #fff; }
+.jach { border-left-color: #d6d3d1; }
+.jach.is-done { border-left-color: #ffb02e; }
+.jbar { height: 8px; border-radius: 99px; background: #ece4d2; margin-top: 6px; overflow: hidden; }
+.jbar span { display: block; height: 100%; background: var(--accent); }

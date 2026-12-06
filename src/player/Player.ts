@@ -44,6 +44,11 @@ export class Player implements CameraTarget {
   cameraDistance = 6.5;
   /** Wenn false (z. B. im Fahrzeug), wird die Figur nicht gesteuert */
   active = true;
+  /**
+   * Aktuelle Handlung (z. B. "repair", "extinguish", "load") – von Aufgaben gesetzt.
+   * Die jetzige Figur zeigt dafür noch nichts; eine geriggte Figur kann hier passende Animationen abspielen.
+   */
+  action: string | null = null;
 
   // Wackel-Federn
   private lean = new THREE.Vector2();

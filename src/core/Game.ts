@@ -1,11 +1,13 @@
 import * as THREE from 'three';
 import { AssetManager } from '../assets/AssetManager';
-import { InteractionSystem } from '../gameplay/Interaction';
-import { JOBS } from '../gameplay/jobs/registry';
-import { JobRunner } from '../gameplay/jobs/JobRunner';
+import { checkAchievements } from '../gameplay/achievements';
+import { InteractionSystem, type Interactable } from '../gameplay/Interaction';
 import { Progress } from '../gameplay/Progress';
+import { ALL_TASKS } from '../gameplay/tasks/registry';
+import { TaskRunner } from '../gameplay/tasks/TaskRunner';
 import { Player } from '../player/Player';
 import { Hud } from '../ui/Hud';
+import { Journal } from '../ui/Journal';
 import { Minimap, type MapMarker } from '../ui/Minimap';
 import { HelicopterVehicle } from '../vehicles/HelicopterVehicle';
 import { VEHICLES, createVehicle } from '../vehicles/registry';
@@ -46,7 +48,8 @@ export class Game {
   minimap!: Minimap;
   world!: World;
   player!: Player;
-  jobs!: JobRunner;
+  tasks!: TaskRunner;
+  journal!: Journal;
   readonly vehicles: Vehicle[] = [];
   driving: Vehicle | null = null;
 
@@ -59,6 +62,10 @@ export class Game {
   private boundsToast = 0;
   private readonly tmp = new THREE.Vector3();
   private readonly back = new THREE.Vector3();
+  /** laufende Halten-Interaktion (Reparieren, Löschen …) */
+  private holding: Interactable | null = null;
+  private holdTime = 0;
+  private checkingAchievements = false;
 
   constructor(private readonly container: HTMLElement) {
     this.renderer = new THREE.WebGLRenderer({ antialias: devicePixelRatio < 2, powerPreference: 'high-performance' });
@@ -110,18 +117,40 @@ export class Game {
 
     await this.spawnVehicles(worldDef);
 
-    this.jobs = new JobRunner(
+    this.tasks = new TaskRunner(
       this.scene,
       this.world,
-      JOBS,
+      this.assets,
+      ALL_TASKS,
       this.progress,
       {
-        playerPosition: () => (this.driving ? this.driving.position : this.player.position),
+        playerPosition: () => this.player.position,
+        focusPosition: () => (this.driving ? this.driving.position : this.player.position),
         currentVehicle: () => this.driving?.def.id ?? null,
+        vehicleSpeed: () => Math.abs(this.driving?.speed ?? 0),
+        setAction: (a) => (this.player.action = a),
         hud: this.hud,
+        openBoard: (title, list) => this.journal.openBoard(title, list),
       },
       this.interactions,
     );
+    this.journal = new Journal(this.container.querySelector('.hud') ?? this.container, this.tasks, this.progress);
+    this.journal.onTarget = (t) => {
+      if (!t) return this.hud.setWaypoint(null);
+      this.hud.setWaypoint(this.tasks.startPosition(t));
+      this.hud.toast(`Ziel gesetzt: ${this.tasks.startName(t)}`);
+    };
+    // Erfolge nach jeder Änderung am Spielstand prüfen
+    this.progress.onChange(() => {
+      if (this.checkingAchievements) return;
+      this.checkingAchievements = true;
+      try {
+        for (const a of checkAchievements(this.progress, this.tasks.tasks)) this.hud.toast(`Erfolg: ${a.name}!${a.coins ? ` +${a.coins} Münzen` : ''}`);
+      } finally {
+        this.checkingAchievements = false;
+      }
+    });
+    this.hud.setCoins(this.progress.coins);
 
     this.hud.setDevNotice(this.assets.missing);
     onProgress(1, 'Fertig!');
@@ -222,7 +251,7 @@ export class Game {
     this.elapsed += dt;
     this.input.update();
 
-    this.handleInteraction();
+    this.handleInteraction(dt);
 
     // Fahrzeuge an Land einfrieren, solange die Insel darunter nicht geladen ist
     for (const v of this.vehicles) {
@@ -259,7 +288,7 @@ export class Game {
     const focus = this.driving ? this.driving.position : this.player.position;
     this.world.updateStreaming(dt, [focus]);
     this.world.update(dt, focus, this.camera.position);
-    this.jobs.update(dt, this.elapsed);
+    this.tasks.update(dt);
     this.cam.update(dt);
     this.env.follow(focus);
     this.env.update(dt);
@@ -270,8 +299,13 @@ export class Game {
     this.input.endFrame();
   }
 
-  private handleInteraction(): void {
+  private handleInteraction(dt: number): void {
     document.body.classList.toggle('is-driving', !!this.driving);
+    if (this.driving || this.journal.isOpen) this.releaseHold();
+    if (this.journal.isOpen) {
+      this.hud.setPrompt(null);
+      return;
+    }
     if (this.driving) {
       const v = this.driving;
       const ship = v instanceof ShipVehicle ? v : null;
@@ -285,14 +319,45 @@ export class Game {
     }
     const near = this.interactions.nearest(this.player.position);
     const blocked = near?.blockedReason?.() ?? null;
-    this.hud.setPrompt(near ? (blocked ?? near.label) : null, !!blocked);
+    if (this.holding && this.holding !== near) this.releaseHold();
+    let prompt = near ? (blocked ?? near.label) : null;
+    if (near?.holdSeconds && !blocked) {
+      // Halten-Interaktion: E / Touch-Knopf gedrückt halten
+      if (this.input.isHeld('interact')) {
+        if (!this.holding) {
+          this.holding = near;
+          this.holdTime = 0;
+          near.onHold?.(true);
+        }
+        this.holdTime += dt;
+        const f = Math.min(1, this.holdTime / near.holdSeconds);
+        near.onHoldProgress?.(f);
+        prompt = `${near.label} … ${Math.round(f * 100)} %`;
+        if (f >= 1) {
+          this.releaseHold();
+          near.onInteract();
+        }
+      } else {
+        this.releaseHold();
+        prompt = `${near.label} (halten)`;
+      }
+    }
+    this.hud.setPrompt(prompt, !!blocked);
     const scheme: TouchButton[] = [
       { action: 'jump', label: this.player.swimming ? 'Hoch' : '⤒', primary: true },
       { action: 'sprint', label: '»' },
     ];
-    if (near) scheme.push({ action: 'interact', label: 'E' });
+    if (near) scheme.push({ action: 'interact', label: near.holdSeconds ? 'Halten' : 'E' });
     this.touch.setScheme(scheme);
-    if (near && !blocked && this.input.wasPressed('interact')) near.onInteract();
+    if (near && !near.holdSeconds && !blocked && this.input.wasPressed('interact')) near.onInteract();
+  }
+
+  private releaseHold(): void {
+    if (!this.holding) return;
+    this.holding.onHold?.(false);
+    this.holding.onHoldProgress?.(0);
+    this.holding = null;
+    this.holdTime = 0;
   }
 
   /** Versunkene oder abgestürzte Fahrzeuge zurücksetzen */
@@ -348,6 +413,7 @@ export class Game {
     if (key === this.lastLanding) return;
     this.lastLanding = key;
     const flag = `landed.${key}`;
+    this.tasks.notifyLanding(key);
     if (!this.progress.flag(flag)) {
       this.progress.setFlag(flag);
       this.progress.addCoins(15);
@@ -362,6 +428,7 @@ export class Game {
       const kind = v instanceof ShipVehicle ? 'ship' : v.def.kind === 'boat' ? 'boat' : v.def.kind === 'helicopter' ? 'heli' : 'vehicle';
       markers.push({ x: v.position.x, z: v.position.z, kind });
     }
+    for (const t of this.tasks.mapTargets()) markers.push({ x: t.x, z: t.z, kind: 'target' });
     const wp = this.hud.waypointPosition;
     if (wp) markers.push({ x: wp.x, z: wp.z, kind: 'target' });
     const fwd = this.cam.groundForward(this.tmp);
