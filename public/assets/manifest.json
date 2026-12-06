@@ -1304,6 +1304,26 @@
       "roughness": 0.6,
       "source": "https://kenney.nl/assets/city-kit-commercial"
     },
+    "prop.shop.building-a.a": {
+      "file": "models/kenney/commercial/building-a.glb",
+      "scale": 12,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "texture": "models/kenney/commercial/Textures/variation-a.png"
+    },
+    "prop.shop.building-a.b": {
+      "file": "models/kenney/commercial/building-a.glb",
+      "scale": 12,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "texture": "models/kenney/commercial/Textures/variation-b.png"
+    },
     "prop.shop.building-b": {
       "file": "models/kenney/commercial/building-b.glb",
       "scale": 12,
@@ -1312,6 +1332,26 @@
       "metalness": 0,
       "roughness": 0.6,
       "source": "https://kenney.nl/assets/city-kit-commercial"
+    },
+    "prop.shop.building-b.a": {
+      "file": "models/kenney/commercial/building-b.glb",
+      "scale": 12,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "texture": "models/kenney/commercial/Textures/variation-a.png"
+    },
+    "prop.shop.building-b.b": {
+      "file": "models/kenney/commercial/building-b.glb",
+      "scale": 12,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "texture": "models/kenney/commercial/Textures/variation-b.png"
     },
     "prop.shop.building-c": {
       "file": "models/kenney/commercial/building-c.glb",
@@ -1322,6 +1362,26 @@
       "roughness": 0.6,
       "source": "https://kenney.nl/assets/city-kit-commercial"
     },
+    "prop.shop.building-c.a": {
+      "file": "models/kenney/commercial/building-c.glb",
+      "scale": 12,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "texture": "models/kenney/commercial/Textures/variation-a.png"
+    },
+    "prop.shop.building-c.b": {
+      "file": "models/kenney/commercial/building-c.glb",
+      "scale": 12,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "texture": "models/kenney/commercial/Textures/variation-b.png"
+    },
     "prop.shop.building-d": {
       "file": "models/kenney/commercial/building-d.glb",
       "scale": 12,
@@ -1330,6 +1390,26 @@
       "metalness": 0,
       "roughness": 0.6,
       "source": "https://kenney.nl/assets/city-kit-commercial"
+    },
+    "prop.shop.building-d.a": {
+      "file": "models/kenney/commercial/building-d.glb",
+      "scale": 12,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "texture": "models/kenney/commercial/Textures/variation-a.png"
+    },
+    "prop.shop.building-d.b": {
+      "file": "models/kenney/commercial/building-d.glb",
+      "scale": 12,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "texture": "models/kenney/commercial/Textures/variation-b.png"
     },
     "prop.shop.building-e": {
       "file": "models/kenney/commercial/building-e.glb",
@@ -1340,6 +1420,26 @@
       "roughness": 0.6,
       "source": "https://kenney.nl/assets/city-kit-commercial"
     },
+    "prop.shop.building-e.a": {
+      "file": "models/kenney/commercial/building-e.glb",
+      "scale": 12,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "texture": "models/kenney/commercial/Textures/variation-a.png"
+    },
+    "prop.shop.building-e.b": {
+      "file": "models/kenney/commercial/building-e.glb",
+      "scale": 12,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "texture": "models/kenney/commercial/Textures/variation-b.png"
+    },
     "prop.shop.building-f": {
       "file": "models/kenney/commercial/building-f.glb",
       "scale": 12,
@@ -1348,6 +1448,26 @@
       "metalness": 0,
       "roughness": 0.6,
       "source": "https://kenney.nl/assets/city-kit-commercial"
+    },
+    "prop.shop.building-f.a": {
+      "file": "models/kenney/commercial/building-f.glb",
+      "scale": 12,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "texture": "models/kenney/commercial/Textures/variation-a.png"
+    },
+    "prop.shop.building-f.b": {
+      "file": "models/kenney/commercial/building-f.glb",
+      "scale": 12,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "texture": "models/kenney/commercial/Textures/variation-b.png"
     },
     "prop.shop.building-g": {
       "file": "models/kenney/commercial/building-g.glb",
@@ -1358,6 +1478,26 @@
       "roughness": 0.6,
       "source": "https://kenney.nl/assets/city-kit-commercial"
     },
+    "prop.shop.building-g.a": {
+      "file": "models/kenney/commercial/building-g.glb",
+      "scale": 12,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "texture": "models/kenney/commercial/Textures/variation-a.png"
+    },
+    "prop.shop.building-g.b": {
+      "file": "models/kenney/commercial/building-g.glb",
+      "scale": 12,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "texture": "models/kenney/commercial/Textures/variation-b.png"
+    },
     "prop.shop.building-h": {
       "file": "models/kenney/commercial/building-h.glb",
       "scale": 12,
@@ -1366,6 +1506,26 @@
       "metalness": 0,
       "roughness": 0.6,
       "source": "https://kenney.nl/assets/city-kit-commercial"
+    },
+    "prop.shop.building-h.a": {
+      "file": "models/kenney/commercial/building-h.glb",
+      "scale": 12,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "texture": "models/kenney/commercial/Textures/variation-a.png"
+    },
+    "prop.shop.building-h.b": {
+      "file": "models/kenney/commercial/building-h.glb",
+      "scale": 12,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "texture": "models/kenney/commercial/Textures/variation-b.png"
     },
     "prop.shop.building-i": {
       "file": "models/kenney/commercial/building-i.glb",
@@ -1376,6 +1536,26 @@
       "roughness": 0.6,
       "source": "https://kenney.nl/assets/city-kit-commercial"
     },
+    "prop.shop.building-i.a": {
+      "file": "models/kenney/commercial/building-i.glb",
+      "scale": 12,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "texture": "models/kenney/commercial/Textures/variation-a.png"
+    },
+    "prop.shop.building-i.b": {
+      "file": "models/kenney/commercial/building-i.glb",
+      "scale": 12,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "texture": "models/kenney/commercial/Textures/variation-b.png"
+    },
     "prop.shop.building-j": {
       "file": "models/kenney/commercial/building-j.glb",
       "scale": 12,
@@ -1384,6 +1564,26 @@
       "metalness": 0,
       "roughness": 0.6,
       "source": "https://kenney.nl/assets/city-kit-commercial"
+    },
+    "prop.shop.building-j.a": {
+      "file": "models/kenney/commercial/building-j.glb",
+      "scale": 12,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "texture": "models/kenney/commercial/Textures/variation-a.png"
+    },
+    "prop.shop.building-j.b": {
+      "file": "models/kenney/commercial/building-j.glb",
+      "scale": 12,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "texture": "models/kenney/commercial/Textures/variation-b.png"
     },
     "prop.shop.building-k": {
       "file": "models/kenney/commercial/building-k.glb",
@@ -1394,6 +1594,26 @@
       "roughness": 0.6,
       "source": "https://kenney.nl/assets/city-kit-commercial"
     },
+    "prop.shop.building-k.a": {
+      "file": "models/kenney/commercial/building-k.glb",
+      "scale": 12,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "texture": "models/kenney/commercial/Textures/variation-a.png"
+    },
+    "prop.shop.building-k.b": {
+      "file": "models/kenney/commercial/building-k.glb",
+      "scale": 12,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "texture": "models/kenney/commercial/Textures/variation-b.png"
+    },
     "prop.shop.building-l": {
       "file": "models/kenney/commercial/building-l.glb",
       "scale": 12,
@@ -1402,6 +1622,26 @@
       "metalness": 0,
       "roughness": 0.6,
       "source": "https://kenney.nl/assets/city-kit-commercial"
+    },
+    "prop.shop.building-l.a": {
+      "file": "models/kenney/commercial/building-l.glb",
+      "scale": 12,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "texture": "models/kenney/commercial/Textures/variation-a.png"
+    },
+    "prop.shop.building-l.b": {
+      "file": "models/kenney/commercial/building-l.glb",
+      "scale": 12,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "texture": "models/kenney/commercial/Textures/variation-b.png"
     },
     "prop.shop.building-m": {
       "file": "models/kenney/commercial/building-m.glb",
@@ -1412,6 +1652,26 @@
       "roughness": 0.6,
       "source": "https://kenney.nl/assets/city-kit-commercial"
     },
+    "prop.shop.building-m.a": {
+      "file": "models/kenney/commercial/building-m.glb",
+      "scale": 12,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "texture": "models/kenney/commercial/Textures/variation-a.png"
+    },
+    "prop.shop.building-m.b": {
+      "file": "models/kenney/commercial/building-m.glb",
+      "scale": 12,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "texture": "models/kenney/commercial/Textures/variation-b.png"
+    },
     "prop.shop.building-n": {
       "file": "models/kenney/commercial/building-n.glb",
       "scale": 12,
@@ -1420,6 +1680,26 @@
       "metalness": 0,
       "roughness": 0.6,
       "source": "https://kenney.nl/assets/city-kit-commercial"
+    },
+    "prop.shop.building-n.a": {
+      "file": "models/kenney/commercial/building-n.glb",
+      "scale": 12,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "texture": "models/kenney/commercial/Textures/variation-a.png"
+    },
+    "prop.shop.building-n.b": {
+      "file": "models/kenney/commercial/building-n.glb",
+      "scale": 12,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "texture": "models/kenney/commercial/Textures/variation-b.png"
     },
     "prop.shop.awning": {
       "file": "models/kenney/commercial/detail-awning.glb",

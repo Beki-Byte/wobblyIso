@@ -159,16 +159,50 @@ export function housesOnPlots(t: TerrainModel, rand: () => number, put: Put): vo
 
 }
 
+/**
+ * Fassadenfarbe je Geschäftshaus (Kenney-Varianten, gleiche Geometrie): '' Weiß/Grau, '.a' Apricot, '.b' Backstein.
+ * Nicht zufällig, sondern ruhig verteilt: etwa die Hälfte bleibt weiß, die farbigen Häuser stehen nie direkt
+ * neben einem Haus derselben Farbe, und Apricot und Backstein wechseln sich ab. Ohne rand(), damit alle
+ * übrigen Platzierungen der Stadt gleich bleiben.
+ */
+function shopFacades(plots: Plot[]): Map<Plot, string> {
+  const out = new Map<Plot, string>();
+  const share: Record<string, number> = { '': 0.5, '.a': 0.27, '.b': 0.23 };
+  const count: Record<string, number> = { '': 0, '.a': 0, '.b': 0 };
+  // von West nach Ost, damit Nachbarn nacheinander entschieden werden
+  const order = [...plots].sort((p, q) => p.x - q.x || p.z - q.z);
+  order.forEach((p, i) => {
+    let best = '';
+    let bestCost = Infinity;
+    for (const c of ['', '.a', '.b']) {
+      let cost = (count[c] + 1) / (i + 1) - share[c]; // Abweichung vom Zielanteil
+      for (const [q, cq] of out) {
+        const dist = Math.hypot(q.x - p.x, q.z - p.z);
+        if (dist > 26) continue;
+        if (cq === c) cost += c === '' ? 0.4 * (1 - dist / 26) : 3 * (1 - dist / 26);
+      }
+      if (cost < bestCost) {
+        bestCost = cost;
+        best = c;
+      }
+    }
+    out.set(p, best);
+    count[best]++;
+  });
+  return out;
+}
+
 /** Geschäftshäuser (City Kit Commercial) auf allen Ladengrundstücken, mit Markisen, Töpfen, Müllcontainern */
 export function shopsOnPlots(t: TerrainModel, rand: () => number, put: Put): void {
   const pick = <T>(a: readonly T[]): T => a[Math.floor(rand() * a.length)];
   const planted = (x: number, z: number, scale = 1) => plantedPot(put, rand, x, z, scale);
+  const facade = shopFacades(t.plots.filter((p) => p.kind === 'shops'));
   for (const p of t.plots) {
     if (p.kind !== 'shops') continue;
     const type = pick(Object.keys(SHOP_DIMS));
     const [w, d] = SHOP_DIMS[type];
     const s = Math.min(SHOP_SCALE, (p.w - 0.5) / w, (p.d - 0.5) / d);
-    put(`prop.shop.building-${type}`, p.x, p.z, p.heading, 'mesh', s / SHOP_SCALE, -0.05);
+    put(`prop.shop.building-${type}${facade.get(p)}`, p.x, p.z, p.heading, 'mesh', s / SHOP_SCALE, -0.05);
     const front = (d * s) / 2;
     const width = w * s;
     if (rand() < 0.7) {
