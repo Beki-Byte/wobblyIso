@@ -94,8 +94,9 @@ export class TaskRunner {
     for (const [poi, list] of byStart) {
       const pos = world.poiPosition(poi);
       const name = world.poiName(poi);
-      const sign = beam('#ffffff', 0.9, 3.2);
-      sign.material.opacity = 0.22;
+      const sign = beam('#ffffff', 1.1, 6);
+      sign.material.opacity = 0.4;
+      this.boards.push(pos);
       sign.group.position.copy(pos);
       scene.add(sign.group);
       interactions.add({
@@ -160,7 +161,7 @@ export class TaskRunner {
     this.elapsed = 0;
     this.timeLeft = built.timeLimit ?? 0;
     this.tempProps = [];
-    for (const p of built.props ?? []) void this.spawnProp(p, this.tempProps.length);
+    (built.props ?? []).forEach((p, i) => void this.spawnProp(p, i));
     this.ctx.hud.toast(`${def.kind === 'job' ? 'Job' : def.kind === 'challenge' ? 'Herausforderung' : 'Mission'}: ${def.name}`);
     this.startListeners.forEach((l) => l(def));
     this.enterStep();
@@ -202,6 +203,19 @@ export class TaskRunner {
     this.tempProps[index] = o;
   }
 
+  /** Objekt, das beim Erledigen eines Ziels erscheint (bleibt bis Aufgabenende) */
+  private async placeObject(pl: { asset: string; heading?: number; scale?: number; at?: THREE.Vector3 }, at: THREE.Vector3): Promise<void> {
+    const task = this.active;
+    const m = await this.assets.get(pl.asset);
+    if (this.active !== task || !task) return;
+    m.scene.position.copy(pl.at ?? at);
+    m.scene.rotation.y = THREE.MathUtils.degToRad(pl.heading ?? 0);
+    if (pl.scale) m.scene.scale.setScalar(pl.scale);
+    m.scene.userData.fromStep = 0;
+    this.scene.add(m.scene);
+    this.temp.push(m.scene);
+  }
+
   private clearEffects(): void {
     for (const e of this.effects) e.fx.dispose();
     this.effects.length = 0;
@@ -230,12 +244,12 @@ export class TaskRunner {
 
     if (step.type === 'goto' || step.type === 'hold') {
       this.placeMarker(step.at, step.radius ?? (step.type === 'hold' ? 2.4 : 4));
-      if (step.effect) this.addEffect(step.effect, step.at, null);
-      if (step.type === 'hold') this.setHold(step.at, step.radius ?? 2.4, step.label, step.seconds, step.action, () => this.advance());
+      if (step.effect) this.addEffect(step.effect, step.effectAt ?? step.at, null);
+      if (step.type === 'hold') this.setHold(step.at, step.radius ?? 2.4, step.label, step.seconds, step.action, () => this.advance(), null, step.effectAt);
       this.ctx.hud.setWaypoint(step.at);
     } else if (step.type === 'collect') {
       this.remaining = step.targets.map((_, i) => i);
-      step.targets.forEach((t, i) => t.effect && this.addEffect(t.effect, t.at, i));
+      step.targets.forEach((t, i) => t.effect && this.addEffect(t.effect, t.effectAt ?? t.at, i));
       this.refreshCollect();
     } else if (step.type === 'checkpoints') {
       this.cpIndex = 0;
@@ -306,7 +320,16 @@ export class TaskRunner {
   }
 
   /** Halten-Interaktion an einem Ziel anmelden (E halten / Touch-Knopf halten) */
-  private setHold(at: THREE.Vector3 | null, radius = 2.4, label = '', seconds = 1, action: ActionName = 'search', done?: () => void): void {
+  private setHold(
+    at: THREE.Vector3 | null,
+    radius = 2.4,
+    label = '',
+    seconds = 1,
+    action: ActionName = 'search',
+    done?: () => void,
+    target: number | null = null,
+    aimAt?: THREE.Vector3,
+  ): void {
     this.holdItem?.();
     this.holdItem = null;
     if (!at || !done) return;
@@ -318,11 +341,11 @@ export class TaskRunner {
       action,
       onHold: (on) => {
         this.ctx.setAction(on ? action : null);
-        if (on && action === 'extinguish') this.sprayAt(at);
+        if (on && action === 'extinguish') this.sprayAt(aimAt ?? at);
         if (!on && this.water) this.water.points.visible = false;
       },
       onHoldProgress: (f) => {
-        if (action === 'extinguish') for (const e of this.effects) if (e.fx.kind === 'fire') e.fx.strength = 1 - f;
+        if (action === 'extinguish') for (const e of this.effects) if (e.fx.kind === 'fire' && e.target === target) e.fx.strength = 1 - f;
       },
       onInteract: () => {
         this.ctx.setAction(null);
@@ -416,6 +439,9 @@ export class TaskRunner {
     this.carryBox.visible = true;
   }
 
+  /** Standorte der Aufgaben-Tafeln (für die Minikarte) */
+  readonly boards: THREE.Vector3[] = [];
+
   /** Ziele für die Minikarte */
   mapTargets(): THREE.Vector3[] {
     if (!this.active) return [];
@@ -474,7 +500,7 @@ export class TaskRunner {
           if (ok) this.collected(ti);
         } else if (!this.holdItem || this.holdTarget !== ti) {
           this.holdTarget = ti;
-          this.setHold(t.at, step.radius ?? 3, step.label ?? 'Erledigen', step.seconds, step.action ?? 'search', () => this.collected(ti));
+          this.setHold(t.at, step.radius ?? 3, step.label ?? 'Erledigen', step.seconds, step.action ?? 'search', () => this.collected(ti), ti, t.effectAt);
         }
         break;
       }
@@ -504,6 +530,10 @@ export class TaskRunner {
 
   private collected(ti: number): void {
     const step = this.step as Extract<Step, { type: 'collect' }>;
+    for (const pl of step.targets[ti].place ?? []) void this.placeObject(pl, step.targets[ti].at);
+    (this.active!.built.props ?? []).forEach((tp, i) => {
+      if (tp.untilCollected === ti && this.tempProps[i]) this.tempProps[i]!.removeFromParent();
+    });
     this.remaining = this.remaining.filter((i) => i !== ti);
     this.holdTarget = -1;
     // Effekt dieses Ziels entfernen

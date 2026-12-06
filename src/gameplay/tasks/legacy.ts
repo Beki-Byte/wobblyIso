@@ -14,7 +14,7 @@ export const LEGACY_TASKS: TaskDef[] = [
     build: ({ world }) => ({
       steps: [
         { type: 'wait', text: 'Paket wird eingeladen …', seconds: 1.2, action: 'load', carry: 'Paket' },
-        { type: 'goto', at: world.poiPosition('harbor.warehouse'), text: 'Bring das Paket zur Lagerhalle im Hafen', radius: 8, carry: 'Paket' },
+        { type: 'goto', at: world.poiPosition('harbor.warehouse'), text: 'Bring das Paket zur Lagerhalle im Hafen', radius: 14, carry: 'Paket' },
       ],
       timeLimit: 150,
       reward: { coins: 30 },

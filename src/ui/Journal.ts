@@ -1,15 +1,18 @@
 import { ACHIEVEMENTS } from '../gameplay/achievements';
 import type { Progress } from '../gameplay/Progress';
+import { DISCOVERIES, STARS } from '../gameplay/Secrets';
+import { UNLOCKS } from '../gameplay/unlocks';
 import { jobLevel, type TaskRunner } from '../gameplay/tasks/TaskRunner';
 import type { TaskDef, TaskKind } from '../gameplay/tasks/types';
 
-type Tab = 'missions' | 'jobs' | 'challenges' | 'achievements';
+type Tab = 'missions' | 'jobs' | 'challenges' | 'achievements' | 'collection';
 
 const TABS: { id: Tab; label: string; kinds?: TaskKind[] }[] = [
   { id: 'missions', label: 'Missionen', kinds: ['main', 'side'] },
   { id: 'jobs', label: 'Jobs', kinds: ['job'] },
   { id: 'challenges', label: 'Herausforderungen', kinds: ['challenge'] },
   { id: 'achievements', label: 'Erfolge' },
+  { id: 'collection', label: 'Sammlung' },
 ];
 
 const KIND_LABEL: Record<TaskKind, string> = { main: 'Hauptmission', side: 'Nebenmission', job: 'Job', challenge: 'Herausforderung' };
@@ -96,6 +99,10 @@ export class Journal {
     } else if (act === 'target' && def) {
       this.onTarget(def);
       this.close();
+    } else if (act === 'equip') {
+      const cur = this.progress.equipped('title');
+      this.progress.equip('title', cur === el.dataset.id ? null : (el.dataset.id ?? null));
+      this.render();
     } else if (act === 'cancel') {
       this.tasks.cancel('Aufgabe abgebrochen.');
       this.render();
@@ -135,6 +142,28 @@ export class Journal {
     </li>`;
   }
 
+  private collection(): string {
+    const p = this.progress;
+    const map = p.hasUnlock('map.stars');
+    const missing = STARS.filter((s) => !p.hasStar(s.id));
+    const stars = `<li class="jrow jach${p.starCount === STARS.length ? ' is-done' : ''}"><div class="jrow__main">
+      <div class="jrow__name">Goldsterne: ${p.starCount} / ${STARS.length}</div>
+      <div class="jrow__desc">${map ? 'Die Schatzkarte zeigt die übrigen Sterne auf der Minikarte.' : 'Überall in der Welt versteckt. Ab 10 Sternen gibt es die Schatzkarte.'}</div>
+      <div class="jbar"><span style="width:${Math.round((p.starCount / STARS.length) * 100)}%"></span></div>
+      ${map && missing.length ? `<div class="jrow__status">Noch offen: ${missing.map((s) => esc(s.hint)).join(' · ')}</div>` : ''}</div></li>`;
+    const disc = DISCOVERIES.map((d) => `<li class="jrow jach${p.hasDiscovery(d.id) ? ' is-done' : ''}"><div class="jrow__main"><div class="jrow__name">${p.hasDiscovery(d.id) ? `★ ${esc(d.name)}` : '???'}</div></div></li>`).join('');
+    const eq = p.equipped('title');
+    const unl = UNLOCKS.map((u) => {
+      const has = p.hasUnlock(u.id);
+      const btn = has && u.slot === 'title' ? `<button type="button" class="jbtn ${eq === u.id ? '' : 'jbtn--ghost'}" data-act="equip" data-id="${u.id}">${eq === u.id ? 'Aktiv' : 'Anzeigen'}</button>` : '';
+      return `<li class="jrow jach${has ? ' is-done' : ''}"><div class="jrow__main"><div class="jrow__name">${has ? '★ ' : ''}${esc(u.name)}</div>
+        <div class="jrow__desc">${esc(has ? u.description : u.how)}</div></div><div class="jrow__btns">${btn}</div></li>`;
+    }).join('');
+    return `<ul class="jlist">${stars}</ul>
+      <p class="journal__note">Geheime Orte: ${p.discoveryCount} / ${DISCOVERIES.length}</p><ul class="jlist">${disc}</ul>
+      <p class="journal__note">Freischaltungen</p><ul class="jlist">${unl}</ul>`;
+  }
+
   private render(): void {
     const head = (title: string) => `<div class="journal__head"><div class="journal__title">${esc(title)}</div><button type="button" class="jbtn jbtn--ghost" data-act="close">Schließen</button></div>`;
     if (this.board) {
@@ -151,6 +180,8 @@ export class Journal {
       const order: TaskKind[] = ['main', 'side', 'job', 'challenge'];
       const list = this.tasks.tasks.filter((t) => tab.kinds!.includes(t.kind)).sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
       body = `<ul class="jlist">${list.map((t) => this.taskRow(t, false)).join('')}</ul>`;
+    } else if (tab.id === 'collection') {
+      body = this.collection();
     } else {
       const got = ACHIEVEMENTS.filter((a) => this.progress.hasAchievement(a.id)).length;
       body = `<p class="journal__note">${got} von ${ACHIEVEMENTS.length} Erfolgen</p><ul class="jlist">${ACHIEVEMENTS.map((a) => {
@@ -163,6 +194,8 @@ export class Journal {
           <div class="jrow__status">${Math.min(cur, goal)} / ${goal}</div></div></li>`;
       }).join('')}</ul>`;
     }
-    this.panel.innerHTML = `${head('Aufgabenbuch')}${nav}${body}`;
+    const title = UNLOCKS.find((u) => u.id === this.progress.equipped('title'));
+    const titleName = title ? title.name.replace(/^Titel „(.*)“$/, '$1') : '';
+    this.panel.innerHTML = `${head(titleName ? `Aufgabenbuch · ${titleName}` : 'Aufgabenbuch')}${nav}${body}`;
   }
 }

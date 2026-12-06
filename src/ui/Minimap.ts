@@ -5,7 +5,7 @@ import type { World } from '../world/World';
 export interface MapMarker {
   x: number;
   z: number;
-  kind: 'vehicle' | 'ship' | 'boat' | 'heli' | 'target';
+  kind: 'vehicle' | 'ship' | 'boat' | 'heli' | 'target' | 'star' | 'board';
 }
 
 /**
@@ -169,12 +169,21 @@ export class Minimap {
         x = s / 2 + (dx / len) * r;
         y = s / 2 + (dy / len) * r;
       }
-      c.fillStyle = m.kind === 'target' ? '#ffd84a' : m.kind === 'ship' ? '#3b4a5c' : '#ffffff';
+      c.fillStyle = m.kind === 'target' ? '#ffd84a' : m.kind === 'star' ? '#ff9f1a' : m.kind === 'ship' ? '#3b4a5c' : '#ffffff';
       c.strokeStyle = '#1b2a4a';
       c.lineWidth = 1.5 * this.dpr;
       c.beginPath();
       const rad = (m.kind === 'ship' ? 5 : m.kind === 'target' ? 5 : 3.2) * this.dpr;
       if (m.kind === 'ship') c.rect(x - rad, y - rad * 1.6, rad * 2, rad * 3.2);
+      else if (m.kind === 'board') c.rect(x - 3.5 * this.dpr, y - 3.5 * this.dpr, 7 * this.dpr, 7 * this.dpr);
+      else if (m.kind === 'star') {
+        // kleine Raute für Goldsterne (Schatzkarte)
+        c.moveTo(x, y - 4.5 * this.dpr);
+        c.lineTo(x + 3.5 * this.dpr, y);
+        c.lineTo(x, y + 4.5 * this.dpr);
+        c.lineTo(x - 3.5 * this.dpr, y);
+        c.closePath();
+      }
       else c.arc(x, y, rad, 0, Math.PI * 2);
       c.fill();
       c.stroke();

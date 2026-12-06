@@ -102,3 +102,4 @@ body.is-touch.is-driving .hud__prompt:not(.is-blocked) { display: none; }
 .jach.is-done { border-left-color: #ffb02e; }
 .jbar { height: 8px; border-radius: 99px; background: #ece4d2; margin-top: 6px; overflow: hidden; }
 .jbar span { display: block; height: 100%; background: var(--accent); }
+@media (max-width: 560px) { .hud__top { flex-direction: column; align-items: flex-start; } }

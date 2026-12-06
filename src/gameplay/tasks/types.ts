@@ -23,6 +23,8 @@ export interface TempProp {
   scale?: number;
   /** erst ab diesem Schritt sichtbar (Standard: sofort) */
   fromStep?: number;
+  /** verschwindet, sobald dieses Ziel (Index im collect-Schritt) erledigt ist – z. B. aufgehobene Kiste */
+  untilCollected?: number;
 }
 
 interface StepBase {
@@ -33,6 +35,17 @@ interface StepBase {
   /** Ladung, die während dieses Schritts sichtbar mitgeführt wird (z. B. "Paket") */
   carry?: string;
   effect?: EffectKind;
+  /** Effekt an anderer Stelle als das Ziel zeigen (z. B. Flammen am Haus, Ziel davor) */
+  effectAt?: THREE.Vector3;
+}
+
+/** Objekt, das beim Erledigen eines Ziels dauerhaft (bis Aufgabenende) erscheint, z. B. ein Pylon */
+export interface Placed {
+  asset: string;
+  heading?: number;
+  scale?: number;
+  /** Abweichende Position (Standard: Ziel) */
+  at?: THREE.Vector3;
 }
 
 export type Step =
@@ -41,7 +54,7 @@ export type Step =
   | { type: 'wait'; text: string; seconds: number; action?: ActionName; carry?: string; mover?: Mover; at?: THREE.Vector3 }
   | (StepBase & {
       type: 'collect';
-      targets: { at: THREE.Vector3; effect?: EffectKind }[];
+      targets: { at: THREE.Vector3; effect?: EffectKind; effectAt?: THREE.Vector3; place?: Placed[] }[];
       /** 0 = Erreichen genügt, sonst Halten (Sekunden) */
       seconds: number;
       action?: ActionName;

@@ -18,6 +18,8 @@ export interface Address {
 export interface Curbside {
   at: THREE.Vector3;
   heading: number;
+  /** Richtung von der Fahrbahn weg zum Gehweg (Welt, Länge 1) */
+  out: THREE.Vector3;
 }
 
 /**
@@ -84,15 +86,21 @@ export class Places {
         const off = r.width / 2 - 1.4; // rechter Fahrbahnrand
         const x = p.x - tz * off;
         const z = p.z + tx * off;
-        out.push({ at: this.w(x, z, 0.05), heading: (Math.atan2(tx, tz) * 180) / Math.PI + THREE.MathUtils.radToDeg(this.island.headingRad) });
+        const at = this.w(x, z, 0.05);
+        const side = this.w(x - tz, z + tx, 0.05).sub(at).setY(0).normalize();
+        out.push({ at, heading: (Math.atan2(tx, tz) * 180) / Math.PI + THREE.MathUtils.radToDeg(this.island.headingRad), out: side });
       }
     }
     this.curbs = out;
     return out;
   }
 
-  pickCurbs(rand: () => number, n: number, minGap = 50): Curbside[] {
-    const pool = this.allCurbs();
+  pickCurbs(rand: () => number, n: number, minGap = 50, opts: { near?: THREE.Vector3; maxDist?: number; minDist?: number } = {}): Curbside[] {
+    const pool = this.allCurbs().filter((c) => {
+      if (!opts.near) return true;
+      const d = c.at.distanceTo(opts.near);
+      return d < (opts.maxDist ?? Infinity) && d > (opts.minDist ?? 0);
+    });
     const out: Curbside[] = [];
     for (let tries = 0; out.length < n && tries < 400; tries++) {
       const c = pool[Math.floor(rand() * pool.length)];

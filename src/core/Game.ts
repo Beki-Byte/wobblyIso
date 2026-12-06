@@ -1,8 +1,10 @@
 import * as THREE from 'three';
 import { AssetManager } from '../assets/AssetManager';
 import { checkAchievements } from '../gameplay/achievements';
+import { checkUnlocks } from '../gameplay/unlocks';
 import { InteractionSystem, type Interactable } from '../gameplay/Interaction';
 import { Progress } from '../gameplay/Progress';
+import { DISCOVERIES, Secrets } from '../gameplay/Secrets';
 import { ALL_TASKS } from '../gameplay/tasks/registry';
 import { TaskRunner } from '../gameplay/tasks/TaskRunner';
 import { Player } from '../player/Player';
@@ -50,6 +52,7 @@ export class Game {
   player!: Player;
   tasks!: TaskRunner;
   journal!: Journal;
+  secrets!: Secrets;
   readonly vehicles: Vehicle[] = [];
   driving: Vehicle | null = null;
 
@@ -134,6 +137,12 @@ export class Game {
       },
       this.interactions,
     );
+    this.secrets = new Secrets(this.scene, this.world, this.progress, (local, out) => {
+      const ship = this.vehicles.find((v): v is ShipVehicle => v instanceof ShipVehicle);
+      return ship ? ship.localToWorld(local, out) : null;
+    });
+    this.secrets.onStar = (n, total) => this.hud.toast(`Goldstern gefunden! ${n} / ${total}`);
+    this.secrets.onDiscovery = (d) => this.hud.toast(`Geheimer Ort entdeckt: ${d.name}!`);
     this.journal = new Journal(this.container.querySelector('.hud') ?? this.container, this.tasks, this.progress);
     this.journal.onTarget = (t) => {
       if (!t) return this.hud.setWaypoint(null);
@@ -146,6 +155,7 @@ export class Game {
       this.checkingAchievements = true;
       try {
         for (const a of checkAchievements(this.progress, this.tasks.tasks)) this.hud.toast(`Erfolg: ${a.name}!${a.coins ? ` +${a.coins} Münzen` : ''}`);
+        for (const u of checkUnlocks(this.progress, DISCOVERIES.length)) this.hud.toast(`Freigeschaltet: ${u.name}!`);
       } finally {
         this.checkingAchievements = false;
       }
@@ -289,6 +299,7 @@ export class Game {
     this.world.updateStreaming(dt, [focus]);
     this.world.update(dt, focus, this.camera.position);
     this.tasks.update(dt);
+    this.secrets.update(dt, focus, this.driving ? 4 : 2.4);
     this.cam.update(dt);
     this.env.follow(focus);
     this.env.update(dt);
@@ -428,7 +439,15 @@ export class Game {
       const kind = v instanceof ShipVehicle ? 'ship' : v.def.kind === 'boat' ? 'boat' : v.def.kind === 'helicopter' ? 'heli' : 'vehicle';
       markers.push({ x: v.position.x, z: v.position.z, kind });
     }
+    if (!this.tasks.isRunning) for (const b of this.tasks.boards) markers.push({ x: b.x, z: b.z, kind: 'board' });
     for (const t of this.tasks.mapTargets()) markers.push({ x: t.x, z: t.z, kind: 'target' });
+    // Schatzkarte: übrige Goldsterne (Positionen ändern sich nur auf dem Träger)
+    if (this.progress.hasUnlock('map.stars')) {
+      for (const s of this.secrets.missingStars()) {
+        const p = this.secrets.position(s.spot, this.tmp);
+        if (p) markers.push({ x: p.x, z: p.z, kind: 'star' });
+      }
+    }
     const wp = this.hud.waypointPosition;
     if (wp) markers.push({ x: wp.x, z: wp.z, kind: 'target' });
     const fwd = this.cam.groundForward(this.tmp);
