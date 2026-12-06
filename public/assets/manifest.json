@@ -1701,6 +1701,16 @@
       "source": "https://kenney.nl/assets/city-kit-commercial",
       "texture": "models/kenney/commercial/Textures/variation-b.png"
     },
+    "prop.shop.tower-d.a": {
+      "file": "models/kenney/commercial/building-skyscraper-d.glb",
+      "scale": 12,
+      "license": "CC0 1.0",
+      "author": "Kenney (kenney.nl)",
+      "metalness": 0,
+      "roughness": 0.6,
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "texture": "models/kenney/commercial/Textures/variation-a.png"
+    },
     "prop.shop.awning": {
       "file": "models/kenney/commercial/detail-awning.glb",
       "scale": 12,

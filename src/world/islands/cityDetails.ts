@@ -32,6 +32,13 @@ const SHOP_DIMS: Record<string, [number, number, number]> = {
 };
 const SHOP_SCALE = 12;
 
+/**
+ * Wahrzeichen an der östlichen Stadteinfahrt (freigegebene Variante 3): ein einzelnes Hochhaus
+ * (City Kit Commercial, Apricot) ersetzt das Geschäftshaus auf diesem Grundstück.
+ * Grundfläche 1,28 × 1,39 Modelleinheiten, Höhe 5,47 → bei Maßstab 6 etwa 7,7 × 8,3 m, 33 m hoch.
+ */
+const LANDMARK = { x: 61, z: -7, asset: 'prop.shop.tower-d.a', w: 1.28, d: 1.39, scale: 6 };
+
 const FLOWERS = [
   'prop.nature.flower-red', 'prop.nature.flower-red-b', 'prop.nature.flower-red-c',
   'prop.nature.flower-yellow', 'prop.nature.flower-yellow-b', 'prop.nature.flower-yellow-c',
@@ -202,10 +209,15 @@ export function shopsOnPlots(t: TerrainModel, rand: () => number, put: Put): voi
     const type = pick(Object.keys(SHOP_DIMS));
     const [w, d] = SHOP_DIMS[type];
     const s = Math.min(SHOP_SCALE, (p.w - 0.5) / w, (p.d - 0.5) / d);
-    put(`prop.shop.building-${type}${facade.get(p)}`, p.x, p.z, p.heading, 'mesh', s / SHOP_SCALE, -0.05);
-    const front = (d * s) / 2;
-    const width = w * s;
-    if (rand() < 0.7) {
+    const landmark = Math.hypot(p.x - LANDMARK.x, p.z - LANDMARK.z) < 3;
+    if (landmark) put(LANDMARK.asset, p.x, p.z, p.heading, 'mesh', LANDMARK.scale / SHOP_SCALE, -0.05);
+    else put(`prop.shop.building-${type}${facade.get(p)}`, p.x, p.z, p.heading, 'mesh', s / SHOP_SCALE, -0.05);
+    // Töpfe und Müllcontainer richten sich nach dem tatsächlich gebauten Haus
+    const front = landmark ? (LANDMARK.d * LANDMARK.scale) / 2 : (d * s) / 2;
+    const width = landmark ? LANDMARK.w * LANDMARK.scale : w * s;
+    // rand() wird für jedes Grundstück gleich oft gezogen, damit der Rest der Stadt unverändert bleibt;
+    // das Hochhaus hat einen eigenen Eingang und bekommt keine Markise
+    if (rand() < 0.7 && !landmark) {
       // Markise liegt im Modell bei z = 0.1 … 0.25 vor ihrem Ursprung → Ursprung an die Fassade
       const wide = width > 11;
       const [x, z] = t.plotPoint(p, 0, front - 0.1 * s);
