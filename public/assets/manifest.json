@@ -3069,6 +3069,12 @@
       "source": "Upload des Projektinhabers (nature-flower/fern/mushroom-kit.glb)",
       "metalness": 0,
       "roughness": 0.75
+    },
+    "character.iso": {
+      "file": "models/iso/iso.glb",
+      "license": "eigenes Modell (WobblyIso)",
+      "author": "WobblyIso, nach Isos Konzeptbildern",
+      "source": "tools/blender/iso_draft.py + tools/blender/iso_rig.py"
     }
   }
 }
