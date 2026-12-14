@@ -22,3 +22,28 @@ Alle Dateien liegen nur im Arbeitsordner der Sitzung, **nicht** im Spiel.
 ## Nicht erreichbar
 - **Poly Pizza** und **kenney.nl** blocken automatische Abrufe. Modelle von dort müssten selbst heruntergeladen und hochgeladen werden.
 - **Sketchfab** (viele CC0/CC-BY-Modelle) braucht ein Konto zum Herunterladen.
+
+## Viewer 14.12.2026 – Iso mit Skelett, Car-Kit-Fahrzeuge, Jet (nicht eingebaut)
+
+Bilder: `screenshots-phase1/iso_rig_bewegungen_viewer.png`, `viewer_taxi_muell_feuerwehr.png`, `viewer_jet_kandidaten.png`
+
+**Iso (eigenes Modell, `tools/blender/iso_draft.py` + `iso_rig.py`, Ergebnis `tools/blender/iso_rig.glb`)**
+- Form = Entwurf v3; Arme etwas weiter vom Körper, damit sie sich beim Heben sauber vom Rumpf lösen.
+- 4 299 Dreiecke, 196 KB GLB, 15 Knochen, 1,53 m hoch.
+- Animationen: Idle 2 s, Walk 1 s, Run 0,6 s, Jump 0,5 s (einmalig), Fall 0,5 s, Sit 2 s.
+- Zeilen im Bild: Stehen, Gehen, Laufen, Springen, Fallen, Sitzen (je 4 Zeitpunkte, vorn/seitlich).
+
+| Fahrzeug | Datei | Quelle | Lizenz | Dreiecke | Größe (Datei) |
+|---|---|---|---|---|---|
+| Taxi | `taxi.glb` | Kenney Car Kit (dein Upload) | CC0 | 2 072 | 1,5 × 1,5 × 2,75 |
+| Müllwagen | `garbage-truck.glb` | Kenney Car Kit | CC0 | 3 124 | 1,6 × 1,6 × 3,45 |
+| Feuerwehr | `firetruck.glb` | Kenney Car Kit | CC0 | 2 767 | 1,5 × 1,7 × 3,4 |
+
+Im Bild mit Maßstab 2,1 (Stadtauto im Spiel: 1,57). Rechts zum Vergleich das vorhandene Stadtauto.
+
+| Jet-Kandidat | Quelle | Lizenz | Format | Dreiecke | Einschätzung |
+|---|---|---|---|---|---|
+| Private Jet (weirdybeardyman) | [OpenGameArt](https://opengameart.org/content/private-jet) | CC0 | .blend + PNG → GLB | 1 944 | sauber, Textur „plain“ |
+| Jet airplane / Passagierjet (weirdybeardyman) | [OpenGameArt](https://opengameart.org/content/jet-airplane) | CC0 | .blend + PNG → GLB | 2 264 | sauber, sehr groß |
+| Mig (Sketlux) | [OpenGameArt](https://opengameart.org/content/mig) | CC0 | .blend → GLB | 5 972 | Textur fehlt in der Datei, Form unsauber |
+| Funky aircraft (Savino) | [OpenGameArt](https://opengameart.org/content/funky-aircraft) | CC0 | .obj → GLB | 696 | ohne Farben, grob |

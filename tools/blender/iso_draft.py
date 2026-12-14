@@ -41,9 +41,10 @@ for v in body.data.vertices:
     v.co.x *= 0.285 * w; v.co.y *= 0.24 * w; v.co.z *= 0.31
 parts.append(body)
 for s in (-1, 1):
-    # Arme: kurz und rund, leicht abstehend
-    parts += capsule('arm', (s * 0.24, 0.0, 0.76), (s * 0.355, -0.02, 0.60), 0.088)
-    parts.append(ellipsoid('hand', (s * 0.375, -0.03, 0.535), (0.105, 0.1, 0.108), 32))  # Fäustling
+    # Arme: kurz und rund, leicht abstehend (für das Skelett etwas weiter vom Körper,
+    # damit Arm und Rumpf nur an der Schulter verschmelzen)
+    parts += capsule('arm', (s * 0.25, 0.0, 0.76), (s * 0.40, -0.02, 0.615), 0.088)
+    parts.append(ellipsoid('hand', (s * 0.425, -0.03, 0.55), (0.105, 0.1, 0.108), 32))  # Fäustling
     # Beine: kurz und dick
     parts += capsule('leg', (s * 0.13, 0.0, 0.30), (s * 0.135, 0.0, 0.13), 0.1)
     parts.append(ellipsoid('foot', (s * 0.14, -0.05, 0.072), (0.12, 0.165, 0.075), 32))
